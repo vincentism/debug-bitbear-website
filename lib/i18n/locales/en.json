@@ -1,0 +1,156 @@
+{
+  "payment": {
+    "plan": "Plan",
+    "lemonsqueezy_label": "PayNow(CreditCard/Alipay/Wechat)",
+    "alipay_label": "Use Alipay to pay",
+    "alipay_payment_label": "Aliapy pay",
+    "digital_usdtc_label": "USDT/USDC Payment",
+    "digital_usdtc_complated_label": "USDT/USDC Payment Completed",
+    "digital_completed": "After completing the transfer, please click the “USDT/USDC Payment Completed” button below. Will be processed within 3-30 minutes. Please be patient and do not click repeatedly🫡.",
+    "buy": "Buy",
+    "pay": "Pay",
+    "renew": "Renew",
+    "notice": {
+      "usdt_payment_success": "The USDT/USDC payment request has been submitted. Due to the nature of the blockchain network, it may take some time to complete the payment."
+    }
+  },
+  "unit": "$",
+  "session": {
+    "login": "Login",
+    "logout": "Logout",
+    "password": "Password",
+    "forgot_password": "Forgot password",
+    "user_login": "User",
+    "unauthorized": "Authorization expired, please login again.",
+    
+    "sign_up": {
+      "email_label": "Email address",
+      "password_label": "Create a Password",
+      "email_input_placeholder": "Your email address",
+      "password_input_placeholder": "Your password",
+      "button_label": "Sign up",
+      "loading_button_label": "Signing up ...",
+      "social_provider_text": "Sign in with {{provider}}",
+      "link_text": "Don't have an account? Sign up",
+      "confirmation_text": "Check your email for the confirmation link"
+    },
+    "sign_in": {
+      "email_label": "Email address",
+      "password_label": "Your Password",
+      "email_input_placeholder": "Your email address",
+      "password_input_placeholder": "Your password",
+      "button_label": "Sign in",
+      "loading_button_label": "Signing in ...",
+      "social_provider_text": "Sign in with {{provider}}",
+      "link_text": "Already have an account? Sign in"
+    },
+    "forgotten_password": {
+      "link_text": "Forgot your password?"
+    }
+  },
+  "notice": {
+    "copied_to_clipboard": "Copied to clipboard",
+    "successful": "Successful"
+  },
+  "confirm": {
+    "sure_to_delete": "Are you sure to delete?",
+    "sure_to_unbind": "Are you sure to unbind?",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "unbind": "Unbind"
+  },
+  "platform": {
+    "telegram-group": "Telegram Group",
+    "slack": "Slack",
+    "crisp": "Crisp",
+    "discord": "Discord"
+  },
+  "product": {
+    "common": {
+      "monthly": "Monthly",
+      "annually": "Annually",
+      "total": "Total",
+      "annual_discount": "20% off for annual plan",
+      "expired": "Expired",
+      "expiration_date": "Expiration date",
+      "remaining_days": "{{days}} days left",
+      "buy": "Buy",
+      "bind": "Bind",
+      "close": "Close",
+      "delete": "Delete"
+    },
+    "bot": {
+      "translate": {
+        "name": "TransChat Bot",
+        "description": "Automatic translation of chat content into other languages makes your chat room more international.",
+        "voice_description": "Automatic Speech Recognition & Translation",
+        "supported_languages": "Supported languages",
+        "display_price": {
+          "monthly": "$2.99/month",
+          "annually": "$29.99/year",
+          "actually_monthly": "2.99",
+          "actually_annually": "29.99"
+        },
+        "plans": {
+          "normal": {
+            "label": "normal",
+            "name": "Machine translation",
+            "logo": "/logos/tx_fanyi.png",
+            "description": "Based on machine translation, the translation effect is generally average.",
+            "monthly": "2.99",
+            "annually": "29.99",
+            "format": "${{monthly}}/mo ${{annually}}/yr"
+          },
+          "openai": {
+            "label": "openai",
+            "name": "AI-based translation",
+            "logo": "/logos/openai.svg",
+            "description": "🎉🎉Based on OpenAI, the translation effect is generally good.🎉🎉",
+            "monthly": "6.99",
+            "annually": "69.99",
+            "format": "${{monthly}}/mo ${{annually}}/yr"
+          }
+        },
+        "lang": {
+          "-": "- ignore -",
+          "zh": "Simplified Chinese",
+          "zh-HK": "Traditional Chinese",
+          "zh-TW": "Traditional Chinese",
+          "en": "English",
+          "ja": "Japanese",
+          "ko": "Korean",
+          "fr": "French",
+          "es": "Spanish",
+          "it": "Italian",
+          "de": "German",
+          "tr": "Turkish",
+          "tl": "Filipino",
+          "ru": "Russian",
+          "pt": "Portuguese",
+          "vi": "Vietnamese",
+          "id": "Indonesian",
+          "th": "Thai",
+          "ms": "Malay",
+          "ar": "Arabic",
+          "hi": "Hindi"
+        },
+        "explanation": {
+          "if": "if",
+          "then_translate_to": "then translate to",
+          "bind_target": "Bind bot",
+          "bound_target": "Bound: {{target}}",
+          "bind_step_1": "Add <1>@TransChat_Bot</1>to your Telegram Group",
+          "bind_step_2": "Send the binding command in the group:",
+          "bind_step_3": "The bot will push a message saying \"Binding successful\"",
+          "bind_notice_copy": "Click to copy"
+        }
+      }
+    }
+  },
+  "user": {
+    "products": {
+      "bot": "Bots"
+    }
+  }
+}

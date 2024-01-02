@@ -8,6 +8,7 @@ import {
   AiOutlineLogout,
 } from "react-icons/ai";
 import Link from "next/link";
+import i18n from "@/lib/i18n/i18n";
 
 export default function LoginButton() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -35,15 +36,13 @@ export default function LoginButton() {
           ></IconButton>
         </>
       ) : (
-        <Link href={"/login"}>
-          <Button
-            leftIcon={<AiOutlineUser />}
-            colorScheme="blue"
-            aria-label={"Login"}
-          >
-            sdaf
-          </Button>
-        </Link>
+        <Button
+          leftIcon={<AiOutlineUser />}
+          colorScheme="blue"
+          aria-label={"Login"}
+        >
+          <Link href={"/login"}>{i18n.t("session.login")}</Link>
+        </Button>
       )}
     </div>
   );

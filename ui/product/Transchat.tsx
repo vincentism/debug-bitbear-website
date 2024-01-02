@@ -1,19 +1,16 @@
 import React from "react";
 
+import i18n from "@/lib/i18n/i18n";
+import { AiFillCheckCircle } from "react-icons/ai";
+import { Button } from "@/ui/components/button";
 import {
-  AvatarGroup,
-  Button,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuList,
-} from "@chakra-ui/react";
-
-import { Trans } from "react-i18next";
-import { Link } from "react-router-dom";
-
-import i18n from "../../../i18n/i18n";
-import { AiFillCaretDown, AiFillCheckCircle } from "react-icons/ai";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/ui/components/select";
+import Link from "next/link";
 
 export default function TransChat() {
   const languages = Object.values(
@@ -40,26 +37,21 @@ export default function TransChat() {
               {i18n.t("product.bot.translate.name")} (bot)
             </h1>
             <div color="muted" className="mt-4 text-sm">
-              <Trans>{i18n.t("product.bot.translate.description")}</Trans>
+              {i18n.t("product.bot.translate.description")}
             </div>
             <div className={"mt-2"}>
-              <Menu>
-                <MenuButton
-                  as={Button}
-                  rightIcon={<AiFillCaretDown />}
-                  size="xs"
-                  variant="link"
-                >
-                  {i18n.t("product.bot.translate.supported_languages")}
-                </MenuButton>
-                <MenuList>
+              <Select>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Languages" />
+                </SelectTrigger>
+                <SelectContent>
                   {languages
                     .filter((_, index) => index != 0)
                     .map((lang) => (
-                      <MenuItem>{lang}</MenuItem>
+                      <SelectItem value={lang}>{lang}</SelectItem>
                     ))}
-                </MenuList>
-              </Menu>
+                </SelectContent>
+              </Select>
             </div>
             <div className={"mt-2 text-sm"}>
               <div className={"flex items-center"}>
@@ -92,16 +84,9 @@ export default function TransChat() {
             >
               <div></div>
               <div></div>
-              <Link to={"/user"}>
-                <Button
-                  colorScheme="blue"
-                  className={" w-full"}
-                  variant="outline"
-                  size="sm"
-                >
-                  {i18n.t("payment.buy")}
-                </Button>
-              </Link>
+              <Button className={" w-full"} size="sm" variant="default">
+                <Link href={"/user"}>{i18n.t("payment.buy")}</Link>
+              </Button>
             </div>
             <div className="grid content-end justify-end mt-2">
               <h3 className={"font-semibold text-gray-500"}>

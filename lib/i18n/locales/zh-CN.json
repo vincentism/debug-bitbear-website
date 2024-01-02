@@ -1,0 +1,156 @@
+{
+  "payment": {
+    "plan": "计划",
+    "which_one": "",
+    "lemonsqueezy_label": "在线支付（信用卡/支付宝/微信）",
+    "alipay_label": "支付宝",
+    "alipay_payment_label": "支付宝支付",
+    "digital_usdtc_label": "USDT/USDC 支付",
+    "digital_usdtc_complated_label": "USDT/USDC已完成支付",
+    "digital_completed": "完成转账之后，点击下方「USDT/UDSC已完成支付」按钮，将在3-30分钟内处理完成。请耐心等待，无需重复点击🫡。",
+    "buy": "购买",
+    "pay": "支付",
+    "renew": "续费",
+    "notice": {
+      "usdt_payment_success": "USDT/USDC支付请求已提交，由于区块链网络的原因，可能需要等待一段时间才能完成支付。"
+    }
+  },
+  "unit": "¥",
+  "session": {
+    "login": "登录",
+    "logout": "退出",
+    "password": "密码",
+    "forgot_password": "忘记密码",
+    "user_login": "用户",
+    "unauthorized": "授权失效，请重新登录",
+    
+    "sign_up": {
+      "email_label": "Email",
+      "password_label": "密码",
+      "email_input_placeholder": "你的邮箱地址",
+      "password_input_placeholder": "密码",
+      "button_label": "注册",
+      "loading_button_label": "注册中...",
+      "social_provider_text": "使用 {{provider}} 登录",
+      "link_text": "没有账号？立即注册",
+      "confirmation_text": "请在邮箱中点击「确认链接」"
+    },
+    "sign_in": {
+      "email_label": "Email",
+      "password_label": "密码",
+      "email_input_placeholder": "你的邮箱地址",
+      "password_input_placeholder": "密码",
+      "button_label": "登录",
+      "loading_button_label": "登录中...",
+      "social_provider_text": "使用 {{provider}} 登录",
+      "link_text": "已有账号？登录"
+    },
+    "forgotten_password": {
+      "link_text": "找回密码"
+    }
+  },
+  "notice": {
+    "copied_to_clipboard": "已复制到剪贴板",
+    "successful": "操作成功"
+  },
+  "confirm": {
+    "sure_to_delete": "你确定要删除吗？",
+    "sure_to_unbind": "你确定要解绑吗？",
+    "close": "关闭",
+    "confirm": "确认",
+    "delete": "删除",
+    "unbind": "解除绑定"
+  },
+  "platform": {
+    "telegram-group": "Telegram 群组",
+    "slack": "Slack",
+    "crisp": "Crisp",
+    "discord": "Discord"
+  },
+  "product": {
+    "common": {
+      "monthly": "月付",
+      "annually": "年付",
+      "total": "总计",
+      "annual_discount": "八折优惠",
+      "expired": "已过期",
+      "expiration_date": "到期时间",
+      "remaining_days": "剩余 {{days}} 天",
+      "buy": "购买",
+      "bind": "绑定",
+      "close": "关闭",
+      "delete": "删除"
+    },
+    "bot": {
+      "translate": {
+        "name": "TransChat Bot",
+        "description": "自动翻译聊天内容，让你的聊天室无缝沟通，现已支持 Telegram 群聊！",
+        "voice_description": "语音消息自动识别&翻译",
+        "supported_languages": "支持的语言",
+        "display_price": {
+          "monthly": "¥20/月",
+          "annually": "¥200/年",
+          "actually_monthly": "20",
+          "actually_annually": "200"
+        },
+        "plans": {
+          "normal": {
+            "label": "normal",
+            "name": "机器翻译",
+            "logo": "/logos/tx_fanyi.png",
+            "description": "基于机器翻译，翻译效果不如AI。",
+            "monthly": "20",
+            "annually": "200",
+            "format": "¥{{monthly}}/月 ¥{{annually}}/年"
+          },
+          "openai": {
+            "label": "openai",
+            "name": "OpenAI翻译",
+            "logo": "/logos/openai.svg",
+            "description": "🎉🎉 基于OpenAI，是目前世界上最好的翻译工具。🎉🎉",
+            "monthly": "48",
+            "annually": "480",
+            "format": "¥{{monthly}}/月 ¥{{annually}}/年"
+          }
+        },
+        "lang": {
+          "-": "- 忽略 -",
+          "zh": "简体中文",
+          "zh-TW": "繁体中文",
+          "en": "英语",
+          "ja": "日语",
+          "ko": "韩语",
+          "fr": "法语",
+          "es": "西班牙语",
+          "it": "意大利语",
+          "de": "德语",
+          "tr": "土耳其语",
+          "tl": "菲律宾语",
+          "ru": "俄语",
+          "pt": "葡萄牙语",
+          "vi": "越南语",
+          "id": "印尼语",
+          "th": "泰语",
+          "ms": "马来语",
+          "ar": "阿拉伯语",
+          "hi": "印地语"
+        },
+        "explanation": {
+          "if": "如果是",
+          "then_translate_to": "则翻译为",
+          "bind_target": "绑定机器人",
+          "bound_target": "已绑定: {{target}}",
+          "bind_step_1": "添加机器人<1>@TransChat_Bot</1>到你的 Telegram 群",
+          "bind_step_2": "在群中发送绑定命令：",
+          "bind_step_3": "机器人将推送「绑定成功」的消息",
+          "bind_notice_copy": "点击复制"
+        }
+      }
+    }
+  },
+  "user": {
+    "products": {
+      "bot": "机器人"
+    }
+  }
+}

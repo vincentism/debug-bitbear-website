@@ -4,7 +4,9 @@ import "./globals.css";
 import Link from "next/link";
 import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
-import LoginButton from "../ui/LoginButton";
+import LoginButton from "@/ui/LoginButton";
+import { Button } from "@/ui/components/button";
+import Provider from "@/ui/Provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -38,17 +40,15 @@ export default function RootLayout({
             >
               <div className=" bg-slate-900">
                 <Link href="/">
-                  <button
-                    aria-label="Home"
-                    // icon={<AiFillHome />}
-                    // variant="outline"
-                    // colorScheme="blue"
-                    value={"hello"}
-                  />
+                  <Button aria-label="Home" size={"icon"} variant="outline">
+                    <AiFillHome />
+                  </Button>
                 </Link>
               </div>
               <div>
-                <LoginButton />
+                <Provider>
+                  <LoginButton />
+                </Provider>
               </div>
             </div>
           </div>
