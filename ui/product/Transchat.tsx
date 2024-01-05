@@ -1,6 +1,5 @@
 import React from "react";
 
-import i18n from "@/lib/i18n/i18n";
 import { AiFillCheckCircle } from "react-icons/ai";
 import { Button } from "@/ui/components/button";
 import {
@@ -11,11 +10,15 @@ import {
   SelectValue,
 } from "@/ui/components/select";
 import Link from "next/link";
+import { Locale, getDictionary } from "@/lib/i18n/dictionary";
 
-export default function TransChat() {
-  const languages = Object.values(
-    i18n.t(`product.bot.translate.lang`, { returnObjects: true })
-  );
+interface Props {
+  lang: string;
+}
+
+export default async function TransChat(props: Props) {
+  const dictionary = await getDictionary(props.lang);
+  const languages = Object.values(dictionary.product.bot.translate.lang);
 
   return (
     <div className={""}>
@@ -34,10 +37,10 @@ export default function TransChat() {
           </div>
           <div className="flex-1">
             <h1 className="text-xl font-bold">
-              {i18n.t("product.bot.translate.name")} (bot)
+              {dictionary.product.bot.translate.name} (bot)
             </h1>
             <div color="muted" className="mt-4 text-sm">
-              {i18n.t("product.bot.translate.description")}
+              {dictionary.product.bot.translate.description}
             </div>
             <div className={"mt-2"}>
               <Select>
@@ -60,7 +63,7 @@ export default function TransChat() {
                   color={"green"}
                   className={"mr-1"}
                 />
-                {i18n.t("product.bot.translate.plans.normal.name")}
+                {dictionary.product.bot.translate.plans.normal.name}
               </div>
               <div className={"flex items-center"}>
                 <AiFillCheckCircle
@@ -68,7 +71,7 @@ export default function TransChat() {
                   color={"green"}
                   className={"mr-1"}
                 />
-                {i18n.t("product.bot.translate.plans.openai.name")}
+                {dictionary.product.bot.translate.plans.openai.name}
               </div>
               <div className={"flex items-center"}>
                 <AiFillCheckCircle
@@ -76,7 +79,7 @@ export default function TransChat() {
                   color={"green"}
                   className={"mr-1"}
                 />
-                {i18n.t("product.bot.translate.voice_description")}
+                {dictionary.product.bot.translate.voice_description}
               </div>
             </div>
             <div
@@ -85,13 +88,13 @@ export default function TransChat() {
               <div></div>
               <div></div>
               <Button className={" w-full"} size="sm" variant="default">
-                <Link href={"/user"}>{i18n.t("payment.buy")}</Link>
+                <Link href={"/user"}>{dictionary.payment.buy}</Link>
               </Button>
             </div>
             <div className="grid content-end justify-end mt-2">
               <h3 className={"font-semibold text-gray-500"}>
-                {i18n.t("product.bot.translate.display_price.monthly")}{" "}
-                {i18n.t("product.bot.translate.display_price.annually")}
+                {dictionary.product.bot.translate.display_price.monthly}{" "}
+                {dictionary.product.bot.translate.display_price.annually}
               </h3>
             </div>
           </div>

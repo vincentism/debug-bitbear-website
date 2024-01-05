@@ -7,8 +7,13 @@ import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 import LoginButton from "@/ui/LoginButton";
 import { Button } from "@/ui/components/button";
 import Provider from "@/ui/Provider";
+import { Locale, i18n } from "@/lib/i18n/dictionary";
 
 const inter = Inter({ subsets: ["latin"] });
+
+export async function generateStaticParams() {
+  return i18n.locales.map((locale) => ({ lang: locale }));
+}
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -17,13 +22,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: { lang: Locale };
 }) {
   const year = new Date();
 
   return (
-    <html lang="en">
+    <html lang={params.lang}>
       <body className={inter.className}>
         <>
           <div className={"max-w-4xl container px-2 mx-auto"}>
