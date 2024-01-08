@@ -5,7 +5,6 @@ import Link from "next/link";
 import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
 import LoginButton from "@/ui/LoginButton";
-import { Button } from "@/ui/components/button";
 import Provider from "@/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
 
@@ -30,7 +29,7 @@ export default function RootLayout({
   const year = new Date();
 
   return (
-    <html lang={params.lang}>
+    <html lang={params.lang} data-theme="light">
       <body className={inter.className}>
         <>
           <div className={"max-w-4xl container px-2 mx-auto"}>
@@ -47,9 +46,9 @@ export default function RootLayout({
             >
               <div className=" bg-slate-900">
                 <Link href="/">
-                  <Button aria-label="Home" size={"icon"} variant="outline">
+                  <button className="btn btn-circle btn-outline">
                     <AiFillHome />
-                  </Button>
+                  </button>
                 </Link>
               </div>
               <div>

@@ -35,18 +35,13 @@ export default async function TransChat(props: Props) {
               {dictionary.product.bot.translate.description}
             </div>
             <div className={"mt-2"}>
-              <Select>
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Languages" />
-                </SelectTrigger>
-                <SelectContent>
-                  {languages
-                    .filter((_, index) => index != 0)
-                    .map((lang) => (
-                      <SelectItem value={lang}>{lang}</SelectItem>
-                    ))}
-                </SelectContent>
-              </Select>
+              <select className="select select-bordered select-xs w-full max-w-xs">
+                {languages
+                  .filter((_, index) => index != 0)
+                  .map((lang) => (
+                    <option value={lang}>{lang}</option>
+                  ))}
+              </select>
             </div>
             <div className={"mt-2 text-sm"}>
               <div className={"flex items-center"}>
@@ -79,9 +74,9 @@ export default async function TransChat(props: Props) {
             >
               <div></div>
               <div></div>
-              <Button className={" w-full"} size="sm" variant="default">
+              <button className={"w-full"}>
                 <Link href={"/user"}>{dictionary.payment.buy}</Link>
-              </Button>
+              </button>
             </div>
             <div className="grid content-end justify-end mt-2">
               <h3 className={"font-semibold text-gray-500"}>

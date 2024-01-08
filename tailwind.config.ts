@@ -8,6 +8,9 @@ const config: Config = {
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
   ],
+  daisyui: {
+    themes: ["light"],
+  },
   theme: {
     container: {
       center: true,
@@ -73,6 +76,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate"), require("daisyui")],
 }
 export default config
