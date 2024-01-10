@@ -3,6 +3,7 @@ import React from "react";
 import { AiFillCheckCircle } from "react-icons/ai";
 import Link from "next/link";
 import { Locale, getDictionary } from "@/lib/i18n/dictionary";
+import Image from "next/image";
 
 interface Props {
   lang: string;
@@ -25,6 +26,8 @@ export default async function TransChat(props: Props) {
               className="-mt-5 md:w-auto object-cover"
               src="/assets/transchat-preview.webp"
               alt="translate bot"
+              width={500}
+              height={500}
             />
           </div>
           <div className="flex-1">
