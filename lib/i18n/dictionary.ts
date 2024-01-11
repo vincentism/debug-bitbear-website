@@ -1,4 +1,3 @@
-import { useRouter } from 'next/router'
 import 'server-only'
 
 export const i18n = {
