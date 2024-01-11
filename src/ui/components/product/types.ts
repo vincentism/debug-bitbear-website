@@ -1,0 +1,61 @@
+import React from "react";
+
+export type PeriodLabel = "monthly" | "quarterly" | "annually";
+
+export interface Period {
+  key: PeriodLabel;
+  display: string;
+  discount?: React.ReactNode;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  periods: Period[];
+  price_display: React.ReactNode;
+  platforms: string[];
+  plans: {
+    [plan_name: string | "normal" | "openai"]: {
+      label: string;
+      name: string;
+      description: string;
+      logo: string;
+      display: string;
+      monthly: string;
+      annually: string;
+      doller_monthly: string; // 美元月付，当用户选择美元支付时，显示此价格
+      doller_annually: string; // 美元年付
+    };
+  };
+  actions: {
+    buy: (product: Product) => React.ReactNode;
+    renew: (product: Product, ticket: Ticket) => React.ReactNode;
+    bind?: (product: Product, ticket: Ticket) => React.ReactNode;
+  };
+}
+
+export interface LangTarget {
+  source: string;
+  target: string;
+}
+
+export interface TransChatBotConfig {
+  enabled: boolean | false;
+  plan: "normal" | "openai" | string;
+  platform: "telegram" | string;
+  targets: LangTarget[];
+  bind_target_name?: string;
+}
+
+export interface Ticket {
+  id: number;
+  owner_uuid: string;
+  bind_key: string;
+  bind_target: string | null;
+  goods_schema: string;
+  trade_no: string;
+  config: TransChatBotConfig | null;
+  expire_time: number;
+  create_time: number;
+}

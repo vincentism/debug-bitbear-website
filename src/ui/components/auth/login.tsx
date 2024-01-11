@@ -6,8 +6,8 @@ import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { Auth } from "@supabase/auth-ui-react";
 import { useRouter } from "next/navigation";
 
-import { useTitle } from "../utils/head";
-import { supabase } from "../utils/supabase";
+import { useTitle } from "../../utils/head";
+import { supabase } from "../../utils/supabase";
 
 export default function Login() {
   const { t } = useTranslation();
@@ -21,7 +21,7 @@ export default function Login() {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       switch (_event) {
         case "SIGNED_IN":
-          router.push("/user");
+          router.push("/dashboard");
           break;
       }
     });
@@ -39,7 +39,7 @@ export default function Login() {
         }}
         socialLayout={"vertical"}
         providers={["google", "github"]}
-        redirectTo={"/user"}
+        redirectTo={"/dashboard"}
         localization={{
           variables: {
             sign_in: {

@@ -1,9 +1,9 @@
 import axios from "axios";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 
 import { useNotice } from "../../state/notice";
 import { getSession } from "./supabase";
+import { useRouter } from "next/navigation";
 
 export type Result<T> = {
   data: T;
@@ -14,7 +14,7 @@ export type Result<T> = {
 export function useAxios() {
   const { t } = useTranslation();
   const { sendNotice } = useNotice();
-  const navigate = useNavigate();
+  const router = useRouter();
   var accessToken: string | null = null;
 
   const instance = axios.create({
@@ -56,7 +56,7 @@ export function useAxios() {
             title: t("session.unauthorized"),
             status: "error",
           });
-          navigate("/login");
+          router.push("/login");
         } else {
           sendNotice({
             title: response.data.message,

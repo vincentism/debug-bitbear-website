@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { LangProps } from "@/src/types/props";
-import Login from "@/src/ui/auth/login";
+import Login from "@/src/ui/components/auth/login";
 import { SubPageTitle } from "@/src/types/constant";
 
 interface Props extends LangProps {}

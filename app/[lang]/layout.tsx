@@ -1,12 +1,11 @@
-import { Inter } from "next/font/google";
 import "./globals.css";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
 import LoginButton from "@/src/ui/LoginButton";
 import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
-import Head from "next/head";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -41,7 +40,7 @@ export default function RootLayout({
             >
               <div className=" bg-slate-900">
                 <Link href="/">
-                  <button className="btn btn-circle btn-outline">
+                  <button className="btn btn-circle  btn-primary">
                     <AiFillHome />
                   </button>
                 </Link>
