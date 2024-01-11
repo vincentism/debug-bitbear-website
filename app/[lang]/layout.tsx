@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
-import LoginButton from "@/ui/LoginButton";
-import Provider from "@/ui/Provider";
+import LoginButton from "@/src/ui/LoginButton";
+import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
 import Head from "next/head";
 
@@ -14,13 +13,6 @@ const inter = Inter({ subsets: ["latin"] });
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }
-
-export const metadata: Metadata = {
-  title: "BitBear Studio",
-  description:
-    "BitBear Studio is dedicated to developing fun software and services for users worldwide.",
-  icons: ["/favicon.png"],
-};
 
 export default function RootLayout({
   children,

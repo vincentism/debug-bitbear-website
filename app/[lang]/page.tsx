@@ -1,10 +1,16 @@
-import TransChat from "@/ui/product/Transchat";
+import type { Metadata } from "next";
+import { LangProps } from "@/src/types/props";
+import TransChat from "@/src/ui/product/Transchat";
+import { Title } from "@/src/types/constant";
 
-interface Props {
-  params: {
-    lang: string;
-  };
-}
+interface Props extends LangProps {}
+
+export const metadata: Metadata = {
+  title: Title,
+  description:
+    "BitBear Studio is dedicated to developing fun software and services for users worldwide.",
+  icons: ["/favicon.png"],
+};
 
 export default function Home(props: Props) {
   return (
