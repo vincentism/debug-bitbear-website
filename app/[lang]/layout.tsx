@@ -40,7 +40,7 @@ export default function RootLayout({
             >
               <div className=" bg-slate-900">
                 <Link href="/">
-                  <button className="btn btn-circle  btn-primary">
+                  <button className="btn btn-circle btn-neutral">
                     <AiFillHome />
                   </button>
                 </Link>

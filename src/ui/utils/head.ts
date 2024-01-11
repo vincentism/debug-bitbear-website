@@ -1,10 +1,12 @@
+import { Title } from "@/src/types/constant";
 import { useEffect } from "react";
 
 export function useTitle(title: string) {
+  const websiteTitle = Title;
   useEffect(() => {
-    let t = `${title} - ${(window as any).Title}`;
+    let t = `${title} - ${websiteTitle}`;
     if (title.length === 0) {
-      t = (window as any).Title;
+      t = websiteTitle;
     }
     window.document.title = t;
   }, []);

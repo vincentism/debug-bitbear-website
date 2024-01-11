@@ -12,7 +12,6 @@ import {
   IconButton,
   CloseButton,
 } from "@chakra-ui/react";
-import { AiOutlineDelete } from "react-icons/ai";
 
 import i18n from "@/lib/i18n/i18n";
 import { Time } from "@/src/ui/utils/time";
@@ -175,9 +174,11 @@ export function TicketSetting(props: Props) {
 
     if (langSet[langCondition1.source].indexOf(langCondition1.target) === -1) {
       setLangCondition1({ ...langCondition1, target: "-" });
+      return;
     }
     if (langSet[langCondition2.source].indexOf(langCondition2.target) === -1) {
       setLangCondition2({ ...langCondition2, target: "-" });
+      return;
     }
     onSubmit();
   }, [enabled, langCondition1, langCondition2]);
