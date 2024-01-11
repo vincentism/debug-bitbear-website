@@ -121,7 +121,7 @@ export function Payment(props: Props) {
       >
         <>
           <img
-            src={usdt}
+            src={usdt.src}
             width={"20"}
             alt={"usdt"}
             className={"inline-block mr-2 mb-1"}
@@ -147,7 +147,7 @@ export function Payment(props: Props) {
       <div className={"grid grid-rows-3 gap-2 mt-4"}>
         <Button
           isDisabled={!isDigitalCurrency}
-          leftIcon={<img src={usdt} className={"w-4 mr-1"} />}
+          leftIcon={<img src={usdt.src} className={"w-4 mr-1"} />}
           className={"!mr-2"}
           onClick={() => {
             onPayButtonClick();
