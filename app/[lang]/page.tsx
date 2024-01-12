@@ -9,7 +9,16 @@ export const metadata: Metadata = {
   title: Title,
   description:
     "BitBear Studio is dedicated to developing fun software and services for users worldwide.",
-  icons: ["/favicon.png"],
+  icons: {
+    icon: "/favicon.png",
+  },
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/en-US",
+      "zh-CN": "/zh-CN",
+    },
+  },
 };
 
 export default function Home(props: Props) {
