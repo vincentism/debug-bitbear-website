@@ -42,7 +42,9 @@ export default async function TransChat(props: Props) {
                 {languages
                   .filter((_, index) => index != 0)
                   .map((lang) => (
-                    <option value={lang}>{lang}</option>
+                    <option key={lang} value={lang}>
+                      {lang}
+                    </option>
                   ))}
               </select>
             </div>

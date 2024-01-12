@@ -11,9 +11,7 @@ import i18n from "@/lib/i18n/i18n";
 import { LangProps } from "@/src/types/props";
 import Transbot from "./transbot/transbot";
 
-interface Props extends React.PropsWithChildren, LangProps {
-  defaultChild?: React.ReactElement;
-}
+interface Props extends LangProps {}
 
 interface TabObject {
   icon: React.ReactElement;
@@ -23,7 +21,7 @@ type TabSet = {
   [key: string]: TabObject;
 };
 
-export default function Page(props: Props) {
+export default function Dashboard(props: Props) {
   const router = useRouter();
   const { currentTab, tabs, setTab } = useActiveTab();
   setTab("bot");
@@ -43,6 +41,7 @@ export default function Page(props: Props) {
           <TabList>
             {tabs.map((tabItem, index) => (
               <Tab
+                key={tabItem}
                 aria-controls={`panel-${tabItem}`}
                 value={tabItem}
                 onSelect={() => {
