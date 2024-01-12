@@ -1,3 +1,7 @@
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+    enabled: process.env.ANALYZE === 'true',
+})
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     async rewrites() {
@@ -7,7 +11,9 @@ const nextConfig = {
                 destination: 'http://localhost:8080/api/:path*' // Proxy to Backend
             }
         ]
-    }
+    },
+
+    distDir: 'build',
 }
 
 module.exports = nextConfig
