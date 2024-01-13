@@ -64,6 +64,7 @@ export default function LoginButton() {
             </Button>
           </Link>
           <IconButton
+            onClick={() => logout()}
             colorScheme="yellow"
             variant="outline"
             title={"!23"}

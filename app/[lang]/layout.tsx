@@ -37,7 +37,7 @@ export default function RootLayout({
             </div>
             <div
               className={
-                "flex justify-between p-4 mt-8 rounded-md bg-slate-900"
+                "flex justify-between p-2 pl-4 pr-4 mt-8 rounded-md bg-slate-900"
               }
             >
               <div className=" bg-slate-900">
