@@ -5,6 +5,7 @@ export default function Insights() {
     <>
       {/* crisp */}
       <Script
+        id="crisp-script"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `window.$crisp = []; 
