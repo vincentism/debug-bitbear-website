@@ -6,8 +6,8 @@ import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { Auth } from "@supabase/auth-ui-react";
 import { useRouter } from "next/navigation";
 
-import { useTitle } from "../../utils/head";
-import { supabase } from "../../utils/supabase";
+import { useTitle } from "../../product/utils/head";
+import { supabase } from "../../product/utils/supabase";
 
 export default function Login() {
   const { t } = useTranslation();

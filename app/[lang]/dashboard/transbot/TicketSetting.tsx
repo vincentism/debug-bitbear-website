@@ -14,9 +14,9 @@ import {
 } from "@chakra-ui/react";
 
 import i18n from "@/lib/i18n/i18n";
-import { Time } from "@/src/ui/utils/time";
+import { Time } from "@/src/ui/product/utils/time";
 import React, { useEffect, useRef, useState } from "react";
-import { useAxios } from "@/src/ui/utils/useAxios";
+import { useAxios } from "@/src/ui/product/utils/useAxios";
 import { useNotice } from "@/src/state/notice";
 import { LangTarget, Product, Ticket } from "@/src/ui/components/product/types";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";

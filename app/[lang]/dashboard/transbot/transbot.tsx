@@ -4,10 +4,10 @@ import { Trans } from "react-i18next";
 import { AiFillCheckCircle } from "react-icons/ai";
 
 import { useActiveTab } from "@/src/state/userTabs";
-import { useTitle } from "@/src/ui/utils/head";
+import { useTitle } from "@/src/ui/product/utils/head";
 import BuyBotDialog from "./BuyBotDialog";
 import i18n from "@/lib/i18n/i18n";
-import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import { Result, useAxios } from "@/src/ui/product/utils/useAxios";
 import { TicketSetting } from "./TicketSetting";
 import RenewDialog from "./RenewDialog";
 import BindDialog from "./BindDialog";

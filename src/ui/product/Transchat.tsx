@@ -77,7 +77,7 @@ export default async function TransChat(props: Props) {
             >
               <div></div>
               <div></div>
-              <button className={"w-full"}>
+              <button className={"btn-sm btn-accent"}>
                 <Link href={"/dashboard"}>{dictionary.payment.buy}</Link>
               </button>
             </div>

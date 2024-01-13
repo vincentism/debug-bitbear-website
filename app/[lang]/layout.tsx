@@ -6,6 +6,8 @@ import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 import LoginButton from "@/src/ui/LoginButton";
 import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
+import Script from "next/script";
+import Insights from "@/src/ui/components/insights";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -97,6 +99,7 @@ export default function RootLayout({
           </footer>
         </>
       </body>
+      <Insights />
     </html>
   );
 }

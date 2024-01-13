@@ -15,7 +15,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useNotice } from "@/src/state/notice";
 import { Ticket } from "@/src/ui/components/product/types";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
-import { useAxios } from "@/src/ui/utils/useAxios";
+import { useAxios } from "@/src/ui/product/utils/useAxios";
 
 interface Props {
   ticket: Ticket;

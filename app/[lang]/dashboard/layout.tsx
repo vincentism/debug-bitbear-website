@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { ChakraProvider } from "@chakra-ui/react";
 import { RecoilRoot } from "recoil";
 
-import { getSession } from "@/src/ui/utils/supabase";
+import { getSession } from "@/src/ui/product/utils/supabase";
 
 export default function DashboardLayout({
   children,

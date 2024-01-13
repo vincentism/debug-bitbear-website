@@ -13,9 +13,9 @@ import usdt from "/node_modules/cryptocurrency-icons/32/icon/usdt.png";
 import { Product, Ticket } from "../product/types";
 import { PriceDisplay } from "./PriceDisplay";
 import { AiFillAlipayCircle, AiFillCreditCard } from "react-icons/ai";
-import { Result, useAxios } from "../../utils/useAxios";
+import { Result, useAxios } from "../../product/utils/useAxios";
 import { useNotice } from "../../../state/notice";
-import { getSession } from "../../utils/supabase";
+import { getSession } from "../../product/utils/supabase";
 
 interface PayResponse {
   pay_url: string;
