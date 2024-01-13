@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 
-import { useNotice } from "../../../state/notice";
+import { useNotice } from "@/src/state/notice";
 import { getSession } from "./supabase";
 import { useRouter } from "next/navigation";
 

@@ -5,17 +5,16 @@ import { Button, Checkbox, Divider, Tooltip } from "@chakra-ui/react";
 import { Session } from "@supabase/supabase-js";
 import React, { useEffect, useState } from "react";
 import { useInterval } from "react-use";
+import { AiFillAlipayCircle, AiFillCreditCard } from "react-icons/ai";
 
 import i18n from "@/lib/i18n/i18n";
-
 import DigitalCurrencyPane from "./digitalCurrencyPane";
 import usdt from "/node_modules/cryptocurrency-icons/32/icon/usdt.png";
 import { Product, Ticket } from "../product/types";
 import { PriceDisplay } from "./PriceDisplay";
-import { AiFillAlipayCircle, AiFillCreditCard } from "react-icons/ai";
-import { Result, useAxios } from "../../product/utils/useAxios";
-import { useNotice } from "../../../state/notice";
-import { getSession } from "../../product/utils/supabase";
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import { useNotice } from "@/src/state/notice";
+import { getSession } from "@/src/ui/utils/supabase";
 
 interface PayResponse {
   pay_url: string;

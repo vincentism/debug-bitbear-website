@@ -10,11 +10,7 @@ import {
 } from "react-icons/ai";
 import Link from "next/link";
 import i18n from "@/lib/i18n/i18n";
-import {
-  supabase,
-  onLogout,
-  getSession,
-} from "@/src/ui/product/utils/supabase";
+import { supabase, onLogout, getSession } from "@/src/ui/utils/supabase";
 
 export default function LoginButton() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

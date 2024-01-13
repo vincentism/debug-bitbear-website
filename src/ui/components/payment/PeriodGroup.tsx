@@ -20,7 +20,7 @@ export default function PeriodGroup(props: Props) {
     >
       <Stack direction="row">
         {props.product.periods.map((period) => (
-          <Radio value={period.key}>
+          <Radio key={period.key} value={period.key}>
             {period.display}
             {period.discount ? period.discount : null}
           </Radio>

@@ -7,7 +7,7 @@ const nextConfig = {
                 destination: 'http://localhost:8080/api/:path*' // Proxy to Backend
             }
         ]
-    }
+    },
 }
 
 module.exports = nextConfig

@@ -65,6 +65,7 @@ export default function BuyBotDialog(props: Props) {
           <div defaultValue={planValue} className="text-xs">
             {plans.map((plan) => (
               <Card
+                key={plan.label}
                 className="mt-2 !border"
                 variant={plan.label == planValue ? "filled" : "outline"}
                 onClick={(e) => {

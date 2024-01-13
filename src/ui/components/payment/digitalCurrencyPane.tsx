@@ -110,7 +110,11 @@ export default function DigitalCurrencyPane(props: Props) {
           <Stack direction="column">
             {currentDigitalCurrencys.map((item, i) => {
               return (
-                <Radio value={item.address} isChecked={i === 0}>
+                <Radio
+                  key={`${item.id}`}
+                  value={item.address}
+                  isChecked={i === 0}
+                >
                   <>{item.name}</>
                 </Radio>
               );
