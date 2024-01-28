@@ -41,9 +41,12 @@ export interface LangTarget {
 }
 
 export interface TransChatBotConfig {
-  enabled: boolean | false;
   plan: "normal" | "openai" | string;
   platform: "telegram" | string;
+}
+
+export interface TransChatBotBindConfig {
+  enabled: boolean | false;
   targets: LangTarget[];
   bind_target_name?: string;
 }
@@ -51,11 +54,19 @@ export interface TransChatBotConfig {
 export interface Ticket {
   id: number;
   owner_uuid: string;
-  bind_key: string;
-  bind_target: string | null;
   goods_schema: string;
   trade_no: string;
   config: TransChatBotConfig | null;
   expire_time: number;
   create_time: number;
+  binds: TicketBind[];
+}
+
+export interface TicketBind {
+  id: number;
+  ticket_id: number;
+  bind_key: string;
+  bind_target: string | null;
+  config: TransChatBotBindConfig | null;
+  created_at: number;
 }

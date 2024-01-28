@@ -8,6 +8,7 @@ import { useTitle } from "@/src/ui/utils/head";
 import BuyBotDialog from "./BuyBotDialog";
 import i18n from "@/lib/i18n/i18n";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
+
 import { TicketSetting } from "./TicketSetting";
 import RenewDialog from "./RenewDialog";
 import BindDialog from "./BindDialog";
