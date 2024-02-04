@@ -46,6 +46,7 @@ export default function RenewDialog(props: Props) {
           className={"ml-4"}
           leftIcon={<AiFillDollarCircle />}
           variant="outline"
+          size={"sm"}
         >
           {i18n.t("payment.renew")}
         </Button>

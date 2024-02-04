@@ -79,7 +79,8 @@
       "buy": "购买",
       "bind": "绑定",
       "close": "关闭",
-      "delete": "删除"
+      "delete": "删除",
+      "awaiting_binding": "待绑定..."
     },
     "bot": {
       "translate": {

@@ -172,6 +172,7 @@ export function TicketBindUI(props: Props) {
     });
   };
 
+  // 防抖 500毫秒内不重复提交
   const { run } = useRequest(onSubmit, {
     debounceWait: 500,
     manual: true,
@@ -179,19 +180,6 @@ export function TicketBindUI(props: Props) {
 
   const onModifyConfig = () => {
     run();
-  };
-
-  const onRemoveTicket = () => {
-    axios().then(function (ax) {
-      ax.delete(`/api/trade/tickets/${ticket.id}/remove`).then((res) => {
-        console.debug("removeTicket response ", res);
-        sendNotice({
-          status: "success",
-          title: i18n.t("notice.successful"),
-        });
-        props.onDelete(ticket.id);
-      });
-    });
   };
 
   const selectLangConditionUI = (
@@ -258,9 +246,7 @@ export function TicketBindUI(props: Props) {
 
   return (
     <>
-      <div
-        className={"ml-4 mr-4 mt-2 p-3 border-2 rounded border-200 bg-slate-50"}
-      >
+      <div className={null}>
         <div className="flex flex-col">
           <div className="">
             <div className={"flex"}>
@@ -273,47 +259,16 @@ export function TicketBindUI(props: Props) {
                     onModifyConfig();
                   }}
                 />
-                <Badge>{props.product.plans[ticket.config!.plan].name}</Badge>
-                &nbsp;
-                <Badge>
-                  {i18n.t("product.common.expiration_date")}&nbsp;
-                  {Time.FormatDate(ticket.expire_time)}
-                </Badge>
-                &nbsp;
-                {daysLeft < 0 ? (
-                  <Badge colorScheme="red" variant="solid">
-                    {i18n.t("product.common.expired")}
-                  </Badge>
-                ) : (
-                  <Badge colorScheme="green" variant="solid">
-                    {i18n.t("product.common.remaining_days", {
-                      days: daysLeft,
-                    })}
-                  </Badge>
-                )}
               </div>
-              <div className={"grow"}></div>
-              <div>
-                {daysLeft < 0 && (
-                  <ConfirmDialog
-                    title={i18n.t("confirm.confirm")}
-                    onConfirm={onRemoveTicket}
-                    exposedButton={<CloseButton size="md" />}
-                  >
-                    {i18n.t("confirm.sure_to_delete")}
-                  </ConfirmDialog>
-                )}
+
+              <div className="flex justify-end">
+                <div>{props.product.actions.bind!(props.product, ticket)}</div>
               </div>
             </div>
             <div className={"mt-4"}></div>
             {selectLangConditionUI(1, langCondition1, setLangCondition1)}
             <div className={"mt-4"}></div>
             {selectLangConditionUI(2, langCondition2, setLangCondition2)}
-          </div>
-          <Divider className={"mt-4 mb-4"} />
-          <div className="flex justify-between">
-            <div>{props.product.actions.bind!(props.product, ticket)}</div>
-            <div>{props.product.actions.renew(props.product, ticket)}</div>
           </div>
         </div>
       </div>

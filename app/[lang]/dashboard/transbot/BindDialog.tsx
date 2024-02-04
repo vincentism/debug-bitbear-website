@@ -81,6 +81,7 @@ export default function BindDialog(props: Props) {
           <Button
             isDisabled={ticket.bind_target !== null}
             variant="outline"
+            size={"sm"}
             leftIcon={
               <img
                 src={"/logos/telegram.svg"}

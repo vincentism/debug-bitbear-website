@@ -32,6 +32,7 @@ export interface Product {
     buy: (product: Product) => React.ReactNode;
     renew: (product: Product, ticket: Ticket) => React.ReactNode;
     bind?: (product: Product, ticket: Ticket) => React.ReactNode;
+    addition?: (product: Product, ticket: Ticket) => React.ReactNode;
   };
 }
 

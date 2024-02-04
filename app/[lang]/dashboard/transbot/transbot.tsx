@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Badge, Card, CardBody } from "@chakra-ui/react";
+import { Badge, Card, CardBody, IconButton } from "@chakra-ui/react";
 import { Trans } from "react-i18next";
 import { AiFillCheckCircle } from "react-icons/ai";
 
@@ -13,6 +13,7 @@ import { TicketSetting } from "./TicketSetting";
 import RenewDialog from "./RenewDialog";
 import BindDialog from "./BindDialog";
 import { Product, Ticket } from "@/src/ui/components/product/types";
+import { AddIcon } from "@chakra-ui/icons";
 
 export default function Transbot() {
   useTitle(i18n.t("user.products.bot"));
@@ -130,6 +131,19 @@ export default function Transbot() {
                 ticket={ticket}
                 product={product}
               ></RenewDialog>
+            </>
+          );
+        },
+        addition: function (product: Product, ticket: Ticket) {
+          return (
+            <>
+              <IconButton
+                variant="outline"
+                colorScheme="blue"
+                aria-label="addition binding"
+                icon={<AddIcon />}
+                size={"sm"}
+              />
             </>
           );
         },

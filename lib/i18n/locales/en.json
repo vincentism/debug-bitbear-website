@@ -78,7 +78,8 @@
       "buy": "Buy",
       "bind": "Bind",
       "close": "Close",
-      "delete": "Delete"
+      "delete": "Delete",
+      "awaiting_binding": "Awaiting binding..."
     },
     "bot": {
       "translate": {
