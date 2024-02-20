@@ -143,7 +143,7 @@
           "bound_target": "Bound: {{target}}",
           "bind_step_1": "Add <1>@TransChat_Bot</1>to your Telegram Group",
           "bind_step_2": "Send the binding command in the group:",
-          "bind_step_3": "The bot will push a message saying \"Binding successful\"",
+          "bind_step_3": "Done",
           "bind_notice_copy": "Click to copy"
         }
       }

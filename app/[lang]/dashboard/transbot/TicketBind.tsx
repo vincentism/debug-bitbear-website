@@ -249,7 +249,7 @@ export function TicketBindUI(props: Props) {
       <div className={null}>
         <div className="flex flex-col">
           <div className="">
-            <div className={"flex"}>
+            <div className={"flex justify-between flex-wrap"}>
               <div>
                 <Switch
                   isDisabled={daysLeft < 0}
@@ -261,8 +261,8 @@ export function TicketBindUI(props: Props) {
                 />
               </div>
 
-              <div className="flex justify-end">
-                <div>{props.product.actions.bind!(props.product, ticket)}</div>
+              <div className="order-last">
+                <div>{props.product.actions.bind!(props.product, bind)}</div>
               </div>
             </div>
             <div className={"mt-4"}></div>

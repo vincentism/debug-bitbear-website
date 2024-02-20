@@ -118,7 +118,7 @@ export function TicketSetting(props: Props) {
                                 className={"mr-2"}
                                 color="green.500"
                               />
-                              {bind.bind_target}
+                              {bind.config.bind_target_name}
                             </>
                           ) : (
                             <>

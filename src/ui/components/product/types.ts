@@ -31,7 +31,7 @@ export interface Product {
   actions: {
     buy: (product: Product) => React.ReactNode;
     renew: (product: Product, ticket: Ticket) => React.ReactNode;
-    bind?: (product: Product, ticket: Ticket) => React.ReactNode;
+    bind?: (product: Product, bind: TicketBind) => React.ReactNode;
     addition?: (product: Product, ticket: Ticket) => React.ReactNode;
   };
 }

@@ -143,7 +143,7 @@
           "bound_target": "已绑定: {{target}}",
           "bind_step_1": "添加机器人<1>@TransChat_Bot</1>到你的 Telegram 群",
           "bind_step_2": "在群中发送绑定命令：",
-          "bind_step_3": "机器人将推送「绑定成功」的消息",
+          "bind_step_3": "完成",
           "bind_notice_copy": "点击复制"
         }
       }

@@ -12,7 +12,7 @@ import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { TicketSetting } from "./TicketSetting";
 import RenewDialog from "./RenewDialog";
 import BindDialog from "./BindDialog";
-import { Product, Ticket } from "@/src/ui/components/product/types";
+import { Product, Ticket, TicketBind } from "@/src/ui/components/product/types";
 import { AddIcon } from "@chakra-ui/icons";
 
 export default function Transbot() {
@@ -110,7 +110,7 @@ export default function Transbot() {
             </>
           );
         },
-        bind: function (product: Product, ticket: Ticket) {
+        bind: function (product: Product, bind: TicketBind) {
           return (
             <>
               <BindDialog
@@ -118,7 +118,7 @@ export default function Transbot() {
                 title={`${i18n.t("product.common.bind")} 「${i18n.t(
                   "product.bot.translate.name"
                 )}」`}
-                ticket={ticket}
+                bind={bind}
               ></BindDialog>
             </>
           );
