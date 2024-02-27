@@ -17,7 +17,7 @@ import { useNotice } from "../../../state/notice";
 
 interface DigitalCurrency {
   id: string;
-  kind: "usdt" | "usdc";
+  kind: "usdt";
   name: string;
   address: string;
 }
@@ -28,25 +28,6 @@ const digitalCurrencys: DigitalCurrency[] = [
     kind: "usdt",
     name: "Tron(TRC20)",
     address: "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E",
-  },
-  {
-    id: "usdt-oktc",
-    kind: "usdt",
-    name: "OKTC / Ethereum",
-    address: "0x9bf23a2c970f0b72841681684bf066f76694867b",
-  },
-  // usdc
-  {
-    id: "usdc-tron",
-    kind: "usdc",
-    name: "Tron(TRC20)",
-    address: "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E",
-  },
-  {
-    id: "usdc-oktc",
-    kind: "usdc",
-    name: "OKTC / Ethereum",
-    address: "0x9bf23a2c970f0b72841681684bf066f76694867b",
   },
 ];
 
@@ -85,8 +66,7 @@ export default function DigitalCurrencyPane(props: Props) {
           name={"digitalCurrency"}
         >
           <Stack direction="column">
-            <Radio value="usdt">USDT</Radio>
-            <Radio value="usdc">USDC</Radio>
+            <Radio value="usdt">USDT (TRC20)</Radio>
           </Stack>
         </RadioGroup>
       </div>
@@ -94,39 +74,7 @@ export default function DigitalCurrencyPane(props: Props) {
       <Box position="relative" className={"mb-4 mt-4"}>
         <Divider />
         <AbsoluteCenter px="4">
-          <Badge>step 2 / Network</Badge>
-        </AbsoluteCenter>
-      </Box>
-
-      <div className="mt-3">
-        <RadioGroup
-          name={"network"}
-          className="flex flex-col"
-          defaultValue={currentDigitalCurrencys[0].address}
-          onChange={(v) => {
-            setCurrentAddress(v);
-          }}
-        >
-          <Stack direction="column">
-            {currentDigitalCurrencys.map((item, i) => {
-              return (
-                <Radio
-                  key={`${item.id}`}
-                  value={item.address}
-                  isChecked={i === 0}
-                >
-                  <>{item.name}</>
-                </Radio>
-              );
-            })}
-          </Stack>
-        </RadioGroup>
-      </div>
-
-      <Box position="relative" className={"mb-4 mt-4"}>
-        <Divider />
-        <AbsoluteCenter px="4">
-          <Badge>step 3 / Address</Badge>
+          <Badge>step 2 / Address</Badge>
         </AbsoluteCenter>
       </Box>
 
@@ -151,7 +99,7 @@ export default function DigitalCurrencyPane(props: Props) {
       <Box position="relative" className={"mb-4 mt-4"}>
         <Divider />
         <AbsoluteCenter px="4">
-          <Badge>step 4 / Completed</Badge>
+          <Badge>step 3 / Completed</Badge>
         </AbsoluteCenter>
       </Box>
       <div>

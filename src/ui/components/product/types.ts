@@ -64,7 +64,6 @@ export interface Ticket {
 }
 
 export interface TicketBind {
-  id: number;
   ticket_id: number;
   bind_key: string;
   bind_target: string | null;

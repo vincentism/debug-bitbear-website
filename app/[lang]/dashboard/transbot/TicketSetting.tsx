@@ -138,9 +138,9 @@ export function TicketSetting(props: Props) {
                         product={props.product}
                         ticket={ticket}
                         bind={bind}
-                        onDelete={(ticketID) => {
-                          setBinds(binds.filter((t) => t.id != ticketID));
-                        }}
+                        // onDelete={(ticketID) => {
+                        //   setBinds(binds.filter((t) => t.id != ticketID));
+                        // }}
                       ></TicketBindUI>
                     </AccordionPanel>
                   </AccordionItem>

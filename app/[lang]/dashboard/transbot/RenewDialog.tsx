@@ -27,12 +27,7 @@ export default function RenewDialog(props: Props) {
   const [selectedPeriod, setSelectedPeriod] =
     React.useState<PeriodLabel>("annually"); // 周期
 
-  const title =
-    props.ticket.config?.bind_target_name?.length! > 0
-      ? `${i18n.t("payment.renew")} 「${
-          props.ticket.config?.bind_target_name
-        }」`
-      : i18n.t("payment.renew");
+  const title = i18n.t("payment.renew");
 
   const plan = props.ticket.config!.plan;
 

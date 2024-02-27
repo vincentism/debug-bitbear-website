@@ -127,7 +127,7 @@ interface Props {
   product: Product;
   ticket: Ticket;
   bind: TicketBind;
-  onDelete: (ticketID: number) => void;
+  // onDelete: (ticketID: number) => void;
 }
 
 export function TicketBindUI(props: Props) {
