@@ -12,6 +12,8 @@ import {
   Box,
   CloseButton,
   Divider,
+  Progress,
+  Tooltip,
 } from "@chakra-ui/react";
 import { CheckCircleIcon, WarningIcon } from "@chakra-ui/icons";
 
@@ -53,6 +55,17 @@ export function TicketSetting(props: Props) {
       <div
         className={"ml-4 mr-4 mt-2 p-3 border-2 rounded border-200 bg-slate-50"}
       >
+        <div className={"mb-2"}>
+          <Tooltip label={i18n.t("product.common.remaining_quota")}>
+            <Progress
+              hasStripe
+              value={ticket.used.used}
+              size="xs"
+              max={ticket.plan.limit.monthly_max_unicode}
+              colorScheme="pink"
+            />
+          </Tooltip>
+        </div>
         <div className="flex flex-col">
           <div className="">
             <div className={"flex"}>
@@ -77,27 +90,37 @@ export function TicketSetting(props: Props) {
                     })}
                   </Badge>
                 )}
-                {props.product.actions.renew(props.product, ticket)}
-              </div>
-              <div className={"grow"}></div>
-              <div>
-                {daysLeft < 0 && (
-                  <ConfirmDialog
-                    title={i18n.t("confirm.confirm")}
-                    onConfirm={onRemoveTicket}
-                    exposedButton={
-                      <CloseButton size="md" className={"text-red-600"} />
-                    }
-                  >
-                    {i18n.t("confirm.sure_to_delete")}
-                  </ConfirmDialog>
-                )}
               </div>
 
-              <div className="flex justify-between">
-                <div className="ml-2">
-                  {props.product.actions.addition(props.product, ticket)}
+              <div className={"grow"}></div>
+
+              <div className="flex flex-wrap justify-between">
+                <div className="mr-2">
+                  {props.product.actions.renew(props.product, ticket)}
                 </div>
+
+                <div>
+                  {props.product.actions.addition(
+                    props.product,
+                    ticket,
+                    ticket.binds?.length >= ticket.plan.limit.max_group ||
+                      daysLeft < 0
+                  )}
+                </div>
+
+                {daysLeft < 0 && (
+                  <div className="ml-1">
+                    <ConfirmDialog
+                      title={i18n.t("confirm.confirm")}
+                      onConfirm={onRemoveTicket}
+                      exposedButton={
+                        <CloseButton size="md" className={"text-red-600"} />
+                      }
+                    >
+                      {i18n.t("confirm.sure_to_delete")}
+                    </ConfirmDialog>
+                  </div>
+                )}
               </div>
             </div>
             <div className={"mt-4"}></div>

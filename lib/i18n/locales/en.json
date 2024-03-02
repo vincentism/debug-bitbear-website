@@ -79,7 +79,8 @@
       "bind": "Bind",
       "close": "Close",
       "delete": "Delete",
-      "awaiting_binding": "Awaiting binding..."
+      "awaiting_binding": "Awaiting binding...",
+      "remaining_quota": "Remaining Quota"
     },
     "bot": {
       "translate": {

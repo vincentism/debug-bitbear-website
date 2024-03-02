@@ -80,7 +80,8 @@
       "bind": "绑定",
       "close": "关闭",
       "delete": "删除",
-      "awaiting_binding": "待绑定..."
+      "awaiting_binding": "待绑定...",
+      "remaining_quota": "翻译量剩余额度"
     },
     "bot": {
       "translate": {

@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Badge, Card, CardBody, IconButton } from "@chakra-ui/react";
+import {
+  Badge,
+  Button,
+  ButtonGroup,
+  Card,
+  CardBody,
+  IconButton,
+} from "@chakra-ui/react";
 import { Trans } from "react-i18next";
 import { AiFillCheckCircle } from "react-icons/ai";
 
@@ -134,16 +141,27 @@ export default function Transbot() {
             </>
           );
         },
-        addition: function (product: Product, ticket: Ticket) {
+        addition: function (
+          product: Product,
+          ticket: Ticket,
+          disabled?: boolean
+        ) {
           return (
             <>
-              <IconButton
-                variant="outline"
-                colorScheme="blue"
-                aria-label="addition binding"
-                icon={<AddIcon />}
-                size={"sm"}
-              />
+              <ButtonGroup size="sm" isAttached variant="outline">
+                <Button isDisabled>
+                  {ticket.binds?.length | 0} / {ticket.plan.limit.max_group}{" "}
+                  Groups
+                </Button>
+                <IconButton
+                  isDisabled={disabled}
+                  variant="outline"
+                  colorScheme="blue"
+                  aria-label="addition binding"
+                  icon={<AddIcon />}
+                  size={"sm"}
+                />
+              </ButtonGroup>
             </>
           );
         },

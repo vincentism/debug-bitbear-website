@@ -32,7 +32,7 @@ export interface Product {
     buy: (product: Product) => React.ReactNode;
     renew: (product: Product, ticket: Ticket) => React.ReactNode;
     bind?: (product: Product, bind: TicketBind) => React.ReactNode;
-    addition?: (product: Product, ticket: Ticket) => React.ReactNode;
+    addition?: (product: Product, ticket: Ticket, disabled?: boolean) => React.ReactNode;
   };
 }
 
@@ -52,6 +52,7 @@ export interface TransChatBotBindConfig {
   bind_target_name?: string;
 }
 
+
 export interface Ticket {
   id: number;
   owner_uuid: string;
@@ -61,6 +62,17 @@ export interface Ticket {
   expire_time: number;
   create_time: number;
   binds: TicketBind[];
+  plan: {
+    label: string;
+    limit: {
+      max_group: number; // 最大绑定群数量
+      monthly_max_unicode: number; // 最大消耗翻译字符数
+    }
+  };
+  used: {
+    used_type: string,
+    used: number
+  }
 }
 
 export interface TicketBind {
