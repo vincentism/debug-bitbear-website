@@ -144,6 +144,7 @@ export default function Transbot() {
         addition: function (
           product: Product,
           ticket: Ticket,
+          onClick?: () => void,
           disabled?: boolean
         ) {
           return (
@@ -160,6 +161,7 @@ export default function Transbot() {
                   aria-label="addition binding"
                   icon={<AddIcon />}
                   size={"sm"}
+                  onClick={onClick}
                 />
               </ButtonGroup>
             </>

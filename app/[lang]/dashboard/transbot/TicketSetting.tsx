@@ -50,6 +50,19 @@ export function TicketSetting(props: Props) {
     });
   };
 
+  const onAddTicketBind = () => {
+    axios().then(function (ax) {
+      ax.post(`/api/trade/tickets/${ticket.id}/add_bind`).then((res) => {
+        console.debug("add ticket bind response ", res);
+        sendNotice({
+          status: "success",
+          title: i18n.t("notice.successful"),
+        });
+        setBinds([...binds, res.data.data]); // 追加到binds中
+      });
+    });
+  };
+
   return (
     <>
       <div
@@ -103,6 +116,7 @@ export function TicketSetting(props: Props) {
                   {props.product.actions.addition(
                     props.product,
                     ticket,
+                    onAddTicketBind,
                     ticket.binds?.length >= ticket.plan.limit.max_group ||
                       daysLeft < 0
                   )}
