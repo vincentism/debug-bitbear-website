@@ -8,6 +8,39 @@ export interface Period {
   discount?: React.ReactNode;
 }
 
+export interface Plan {
+  [plan_name: string]: {
+    label: string;
+    name: string;
+    description: string;
+    // logo: string;
+    free: boolean;
+    monthly: {
+      rmb: string;
+      usd: string;
+    },
+    annually: {
+      rmb: string;
+      usd: string;
+    },
+    metadata: {
+      has_ad: false,
+      grade: number, // 翻译效果（星级）
+      limit: {
+        max_group: number,
+        monthly_max_unicode: number,
+        tts: true,
+        tts_trans: true,
+      }
+    }
+    // display: string;
+    // monthly: string;
+    // annually: string;
+    // doller_monthly: string; // 美元月付，当用户选择美元支付时，显示此价格
+    // doller_annually: string; // 美元年付
+  }
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -15,21 +48,8 @@ export interface Product {
   periods: Period[];
   price_display: React.ReactNode;
   platforms: string[];
-  plans: {
-    [plan_name: string | "normal" | "openai"]: {
-      label: string;
-      name: string;
-      description: string;
-      logo: string;
-      display: string;
-      monthly: string;
-      annually: string;
-      doller_monthly: string; // 美元月付，当用户选择美元支付时，显示此价格
-      doller_annually: string; // 美元年付
-    };
-  };
   actions: {
-    buy: (product: Product) => React.ReactNode;
+    buy: (product: Product, plans: Plan) => React.ReactNode;
     renew: (product: Product, ticket: Ticket) => React.ReactNode;
     bind?: (product: Product, bind: TicketBind) => React.ReactNode;
     addition?: (product: Product, ticket: Ticket, onClick?: () => void, disabled?: boolean) => React.ReactNode;

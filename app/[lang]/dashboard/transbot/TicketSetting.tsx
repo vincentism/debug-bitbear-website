@@ -84,7 +84,8 @@ export function TicketSetting(props: Props) {
             <div className={"flex"}>
               <div className={null}>
                 <Badge colorScheme="green" variant="solid">
-                  {props.product.plans[ticket.config!.plan].name}
+                  {ticket.config!.plan}
+                  {/* {props.product.plans[ticket.config!.plan].name} */}
                 </Badge>
                 &nbsp;
                 <Badge>

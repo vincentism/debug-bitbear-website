@@ -10,7 +10,7 @@ import { AiFillAlipayCircle, AiFillCreditCard } from "react-icons/ai";
 import i18n from "@/lib/i18n/i18n";
 import DigitalCurrencyPane from "./digitalCurrencyPane";
 import usdt from "/node_modules/cryptocurrency-icons/32/icon/usdt.png";
-import { Product, Ticket } from "../product/types";
+import { Plan, Product, Ticket } from "../product/types";
 import { PriceDisplay } from "./PriceDisplay";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { useNotice } from "@/src/state/notice";
@@ -35,6 +35,7 @@ interface Props {
   paymentAction: paymentActionEnum; // 购买还是续费
   defaultPayment: paymentEnum; // 默认支付方式
   product: Product; // 产品
+  plans: Plan;
   selectedPlan: string; // 选择的套餐
   selectedPeriod: string; // 选择的周期
   ticket?: Ticket; // 续费时需要传入ticket
@@ -141,6 +142,7 @@ export function Payment(props: Props) {
         product={props.product}
         selectedPlan={selectedPlan}
         selectedPeriod={selectedPeriod}
+        plans={props.plans}
       ></PriceDisplay>
 
       <div className={"grid grid-rows-3 gap-2 mt-4"}>

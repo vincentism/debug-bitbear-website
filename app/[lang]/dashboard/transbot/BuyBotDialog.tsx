@@ -13,12 +13,12 @@ import {
   useId,
 } from "@chakra-ui/react";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BsCartCheck } from "react-icons/bs";
 
 import BuyDialog from "@/src/ui/components/BuyDialog";
-import { PeriodLabel, Product } from "@/src/ui/components/product/types";
+import { PeriodLabel, Product, Plan } from "@/src/ui/components/product/types";
 import PeriodGroup from "@/src/ui/components/payment/PeriodGroup";
 import {
   Payment,
@@ -26,21 +26,38 @@ import {
   paymentEnum,
 } from "@/src/ui/components/payment/Payment";
 
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/src/ui/components/ui/tabs";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/src/ui/components/ui/table";
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
+
 interface Props {
   title: string;
   product: Product;
+  plans: Plan;
 }
 
 export default function BuyBotDialog(props: Props) {
   const { t } = useTranslation();
   const planID = useId("bot");
   const [open, setOpen] = useState(false);
-
-  const plans = Object.values(props.product.plans);
+  const axios = useAxios();
 
   const [selectedPeriod, setSelectedPeriod] =
     React.useState<PeriodLabel>("annually"); // 周期
-  const [planValue, setPlanValue] = React.useState(plans[0].label); // 普通翻译、openai翻译
+  const [planValue, setPlanValue] = useState("normal"); // 普通翻译、openai翻译
 
   return (
     <div>
@@ -56,6 +73,47 @@ export default function BuyBotDialog(props: Props) {
         open={open}
         onOpenDialog={(op: boolean) => setOpen(op)}
       >
+        <Tabs
+          defaultValue="account"
+          className="w-full"
+          onChange={(e) => {
+            console.info("000--- ", e);
+          }}
+        >
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="account">机翻</TabsTrigger>
+            <TabsTrigger value="password">机翻(多群)</TabsTrigger>
+            <TabsTrigger value="password2">AI翻译</TabsTrigger>
+            <TabsTrigger value="password3">AI翻译(多群)</TabsTrigger>
+          </TabsList>
+          <TabsContent value="account" className={"border rounded-md"}>
+            <Table>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="p-2">翻译水平</TableCell>
+                  <TableCell className="p-2">🌟🌟</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="p-2">月付</TableCell>
+                  <TableCell className="p-2">¥20 / $3.99</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="p-2">年付</TableCell>
+                  <TableCell className="p-2">¥200 / $123</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="p-2">月翻译数</TableCell>
+                  <TableCell className="p-2">30W字符</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="p-2">可绑群数</TableCell>
+                  <TableCell className="p-2">1</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TabsContent>
+        </Tabs>
+
         <RadioGroup
           aria-labelledby={planID}
           className="!block"
@@ -63,7 +121,7 @@ export default function BuyBotDialog(props: Props) {
           value={planValue}
         >
           <div defaultValue={planValue} className="text-xs">
-            {plans.map((plan) => (
+            {/* {plans.map((plan) => (
               <Card
                 key={plan.label}
                 className="mt-2 !border"
@@ -92,7 +150,7 @@ export default function BuyBotDialog(props: Props) {
                   </div>
                 </CardFooter>
               </Card>
-            ))}
+            ))} */}
           </div>
         </RadioGroup>
 
@@ -133,6 +191,7 @@ export default function BuyBotDialog(props: Props) {
           selectedPeriod={selectedPeriod}
           paymentAction={paymentActionEnum.Buy}
           onPayButtonClick={() => setOpen(false)}
+          plans={props.plans}
         ></Payment>
       </BuyDialog>
     </div>

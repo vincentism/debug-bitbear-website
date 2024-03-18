@@ -19,12 +19,18 @@ import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { TicketSetting } from "./TicketSetting";
 import RenewDialog from "./RenewDialog";
 import BindDialog from "./BindDialog";
-import { Product, Ticket, TicketBind } from "@/src/ui/components/product/types";
+import {
+  Plan,
+  Product,
+  Ticket,
+  TicketBind,
+} from "@/src/ui/components/product/types";
 import { AddIcon } from "@chakra-ui/icons";
 
 export default function Transbot() {
   useTitle(i18n.t("user.products.bot"));
 
+  const [plans, setPlans] = useState<Plan>(null);
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const { setTab } = useActiveTab();
   setTab("bot");
@@ -38,46 +44,20 @@ export default function Transbot() {
     });
   }, []);
 
+  useEffect(() => {
+    axios().then(function (ax) {
+      ax.get<Result<Plan>>(`/api/goods/TransChat/plans`).then((res) => {
+        setPlans(res.data.data);
+      });
+    });
+  }, []);
+
   const products: Product[] = [
     {
       id: "TransChat",
       name: i18n.t("product.bot.translate.name"),
       description: i18n.t("product.bot.translate.description"),
       platforms: ["telegram"],
-      plans: {
-        normal: {
-          label: i18n.t("product.bot.translate.plans.normal.label"),
-          name: i18n.t("product.bot.translate.plans.normal.name"),
-          description: i18n.t("product.bot.translate.plans.normal.description"),
-          logo: i18n.t("product.bot.translate.plans.normal.logo"),
-          monthly: i18n.t("product.bot.translate.plans.normal.monthly"),
-          annually: i18n.t("product.bot.translate.plans.normal.annually"),
-          display: "product.bot.translate.plans.normal.format",
-          doller_monthly: i18n.t("product.bot.translate.plans.normal.monthly", {
-            lng: "en",
-          }),
-          doller_annually: i18n.t(
-            "product.bot.translate.plans.normal.annually",
-            { lng: "en" }
-          ),
-        },
-        openai: {
-          label: i18n.t("product.bot.translate.plans.openai.label"),
-          name: i18n.t("product.bot.translate.plans.openai.name"),
-          description: i18n.t("product.bot.translate.plans.openai.description"),
-          logo: i18n.t("product.bot.translate.plans.openai.logo"),
-          display: "product.bot.translate.plans.openai.format",
-          monthly: i18n.t("product.bot.translate.plans.openai.monthly"),
-          annually: i18n.t("product.bot.translate.plans.openai.annually"),
-          doller_monthly: i18n.t("product.bot.translate.plans.openai.monthly", {
-            lng: "en",
-          }),
-          doller_annually: i18n.t(
-            "product.bot.translate.plans.openai.annually",
-            { lng: "en" }
-          ),
-        },
-      },
       periods: [
         {
           key: "monthly",
@@ -104,7 +84,7 @@ export default function Transbot() {
         </div>
       ),
       actions: {
-        buy: function (product: Product) {
+        buy: function (product: Product, plans: Plan) {
           return (
             <>
               <BuyBotDialog
@@ -113,6 +93,7 @@ export default function Transbot() {
                   "product.bot.translate.name"
                 )}」`}
                 product={product}
+                plans={plans}
               ></BuyBotDialog>
             </>
           );
@@ -219,7 +200,7 @@ export default function Transbot() {
                 </div>
                 <div className="mt-4 flex justify-between">
                   <div className="text-sm text-gray-500"></div>
-                  {product.actions.buy(product)}
+                  {product.actions.buy(product, plans)}
                 </div>
               </div>
             </CardBody>
