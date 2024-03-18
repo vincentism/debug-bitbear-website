@@ -8,6 +8,7 @@ import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
 import Script from "next/script";
 import Insights from "@/src/ui/components/insights";
+import { Button, IconButton } from "@chakra-ui/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -37,14 +38,12 @@ export default function RootLayout({
             </div>
             <div
               className={
-                "flex justify-between p-2 pl-4 pr-4 mt-8 rounded-md bg-slate-900"
+                "flex items-center justify-between p-2 pl-6 pr-4 mt-8 rounded-md bg-slate-900"
               }
             >
-              <div className=" bg-slate-900">
-                <Link href="/">
-                  <button className="btn btn-circle btn-neutral">
-                    <AiFillHome />
-                  </button>
+              <div className="bg-slate-900">
+                <Link href="/" className={"text-white font-bold "}>
+                  Home
                 </Link>
               </div>
               <div>
