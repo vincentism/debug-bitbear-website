@@ -1,9 +1,9 @@
 import React from "react";
-
 import { AiFillCheckCircle } from "react-icons/ai";
 import Link from "next/link";
+
 import { Locale, getDictionary } from "@/lib/i18n/dictionary";
-import Image from "next/image";
+import { Button } from "@/src/ui/components/ui/button";
 
 interface Props {
   lang: string;
@@ -79,9 +79,9 @@ export default async function TransChat(props: Props) {
             >
               <div></div>
               <div></div>
-              <button className={"btn-sm btn-accent"}>
+              <Button asChild variant="secondary">
                 <Link href={"/dashboard"}>{dictionary.payment.buy}</Link>
-              </button>
+              </Button>
             </div>
             <div className="grid content-end justify-end mt-2">
               <h3 className={"font-semibold text-gray-500"}>
