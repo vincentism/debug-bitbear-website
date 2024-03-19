@@ -81,10 +81,11 @@ export default function BuyBotDialog(props: Props) {
           }}
         >
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="account">机翻</TabsTrigger>
-            <TabsTrigger value="password">机翻(多群)</TabsTrigger>
-            <TabsTrigger value="password2">AI翻译</TabsTrigger>
-            <TabsTrigger value="password3">AI翻译(多群)</TabsTrigger>
+            {Object.entries(props.plans).map((plan) => (
+              <TabsTrigger key={plan[0]} value={plan[1].label}>
+                {plan[1].name}
+              </TabsTrigger>
+            ))}
           </TabsList>
           <TabsContent value="account" className={"border rounded-md"}>
             <Table>

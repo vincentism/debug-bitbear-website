@@ -7,6 +7,7 @@ import {
   CardBody,
   IconButton,
 } from "@chakra-ui/react";
+import useSWR, { Fetcher } from "swr";
 import { Trans } from "react-i18next";
 import { AiFillCheckCircle } from "react-icons/ai";
 
@@ -29,28 +30,35 @@ import { AddIcon } from "@chakra-ui/icons";
 
 export default function Transbot() {
   useTitle(i18n.t("user.products.bot"));
+  const axios = useAxios();
 
-  const [plans, setPlans] = useState<Plan>(null);
-  const [tickets, setTickets] = useState<Ticket[]>([]);
   const { setTab } = useActiveTab();
   setTab("bot");
 
-  const axios = useAxios();
-  useEffect(() => {
-    axios().then(function (ax) {
-      ax.get<Result<Ticket[]>>(`/api/trade/tickets`).then((res) => {
-        setTickets(res.data.data);
-      });
-    });
-  }, []);
+  const {
+    data: tickets,
+    error: ticketsError,
+    // isLoading: ticketIsLoading,
+  } = useSWR<Result<Ticket[]>>("/api/trade/tickets", (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<Ticket[]>>(url))
+      .then((res) => res.data)
+  );
+  if (ticketsError) return <div>failed to load</div>;
+  // if (ticketIsLoading) return <div>loading...</div>;
 
-  useEffect(() => {
-    axios().then(function (ax) {
-      ax.get<Result<Plan>>(`/api/goods/TransChat/plans`).then((res) => {
-        setPlans(res.data.data);
-      });
-    });
-  }, []);
+  const {
+    data: plans,
+    error: plansError,
+    isLoading: plansIsLoading,
+  } = useSWR<Result<Plan>>(`/api/goods/TransChat/plans`, (url: string) =>
+    axios()
+      .then((ax) => ax.get(url))
+      .then((res) => res.data)
+  );
+  if (plansError) return <div>failed to load</div>;
+  if (plansIsLoading) return <div>loading...</div>;
+  delete plans.data.trial; // 删除试用版
 
   const products: Product[] = [
     {
@@ -200,20 +208,18 @@ export default function Transbot() {
                 </div>
                 <div className="mt-4 flex justify-between">
                   <div className="text-sm text-gray-500"></div>
-                  {product.actions.buy(product, plans)}
+                  {product.actions.buy(product, plans?.data)}
                 </div>
               </div>
             </CardBody>
           </Card>
 
-          {tickets.map((ticket) => (
+          {tickets?.data.map((ticket) => (
             <TicketSetting
               key={"ticket-" + ticket.id}
               ticket={ticket}
               product={product}
-              onDelete={(ticketID) => {
-                setTickets(tickets.filter((t) => t.id != ticketID));
-              }}
+              onDelete={(ticketID) => {}}
             />
           ))}
         </>

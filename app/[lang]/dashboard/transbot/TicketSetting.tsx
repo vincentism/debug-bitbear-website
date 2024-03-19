@@ -34,6 +34,7 @@ export function TicketSetting(props: Props) {
   const axios = useAxios();
   const { sendNotice } = useNotice();
   const [binds, setBinds] = useState<TicketBind[]>(ticket.binds);
+  const [hide, setHide] = useState(false);
 
   const daysLeft = Time.GetDaysLeft(ticket.expire_time);
 
@@ -45,10 +46,14 @@ export function TicketSetting(props: Props) {
           status: "success",
           title: i18n.t("notice.successful"),
         });
+        setHide(true);
         props.onDelete(ticket.id);
       });
     });
   };
+  if (hide) {
+    return <></>;
+  }
 
   const onAddTicketBind = () => {
     axios().then(function (ax) {
