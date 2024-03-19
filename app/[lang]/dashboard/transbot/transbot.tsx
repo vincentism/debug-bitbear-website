@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import {
-  Badge,
   Button,
   ButtonGroup,
   Card,
@@ -27,6 +26,7 @@ import {
   TicketBind,
 } from "@/src/ui/components/product/types";
 import { AddIcon } from "@chakra-ui/icons";
+import { Badge } from "@/src/ui/components/ui/badge";
 
 export default function Transbot() {
   useTitle(i18n.t("user.products.bot"));
@@ -76,12 +76,19 @@ export default function Transbot() {
           display: i18n.t("product.common.annually"),
           discount: (
             <Badge
-              colorScheme="green"
               variant="outline"
-              className={"mb-3 ml-1"}
+              className={"border-green-600 text-green-700 relative ml-1"}
             >
               {i18n.t("product.common.annual_discount")}
             </Badge>
+
+            // <Badge
+            //   colorScheme="green"
+            //   variant="outline"
+            //   className={"mb-3 ml-1"}
+            // >
+            //   {i18n.t("product.common.annual_discount")}
+            // </Badge>
           ),
         },
       ],

@@ -42,6 +42,8 @@ import {
   TableRow,
 } from "@/src/ui/components/ui/table";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import { Checkbox } from "@/src/ui/components/ui/checkbox";
+import { Label } from "@/src/ui/components/ui/label";
 
 interface Props {
   title: string;
@@ -74,10 +76,10 @@ export default function BuyBotDialog(props: Props) {
         onOpenDialog={(op: boolean) => setOpen(op)}
       >
         <Tabs
-          defaultValue="account"
+          defaultValue={"normal"}
           className="w-full"
-          onChange={(e) => {
-            console.info("000--- ", e);
+          onValueChange={(val) => {
+            setPlanValue(val);
           }}
         >
           <TabsList className="grid w-full grid-cols-4">
@@ -87,87 +89,42 @@ export default function BuyBotDialog(props: Props) {
               </TabsTrigger>
             ))}
           </TabsList>
-          <TabsContent value="account" className={"border rounded-md"}>
-            <Table>
-              <TableBody>
-                <TableRow>
-                  <TableCell className="p-2">翻译水平</TableCell>
-                  <TableCell className="p-2">🌟🌟</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="p-2">月付</TableCell>
-                  <TableCell className="p-2">¥20 / $3.99</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="p-2">年付</TableCell>
-                  <TableCell className="p-2">¥200 / $123</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="p-2">月翻译数</TableCell>
-                  <TableCell className="p-2">30W字符</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="p-2">可绑群数</TableCell>
-                  <TableCell className="p-2">1</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </TabsContent>
+          {Object.entries(props.plans).map((plan) => (
+            <TabsContent value={plan[1].label} className={"border rounded-md"}>
+              <Table>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="p-2">翻译水平</TableCell>
+                    <TableCell className="p-2">🌟🌟</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="p-2">月付</TableCell>
+                    <TableCell className="p-2">¥20 / $3.99</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="p-2">年付</TableCell>
+                    <TableCell className="p-2">¥200 / $123</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="p-2">月翻译数</TableCell>
+                    <TableCell className="p-2">30W字符</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="p-2">可绑群数</TableCell>
+                    <TableCell className="p-2">1</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </TabsContent>
+          ))}
         </Tabs>
-
-        <RadioGroup
-          aria-labelledby={planID}
-          className="!block"
-          defaultValue={planValue}
-          value={planValue}
-        >
-          <div defaultValue={planValue} className="text-xs">
-            {/* {plans.map((plan) => (
-              <Card
-                key={plan.label}
-                className="mt-2 !border"
-                variant={plan.label == planValue ? "filled" : "outline"}
-                onClick={(e) => {
-                  setPlanValue(plan.label);
-                }}
-              >
-                <CardHeader className={"!p-2"}>
-                  <div className={"flex"}>
-                    <div className={"flex flex-grow"}>
-                      <Text className={"font-bold"}>
-                        <img src={plan.logo} className={"w-28"} alt={"logo"} />
-                      </Text>
-                    </div>
-                    <Radio value={plan.label}></Radio>
-                  </div>
-                </CardHeader>
-                <CardFooter className={"!p-2 !block"}>
-                  <div>{plan.description}</div>
-                  <div>
-                    {t(plan.display, {
-                      monthly: plan.monthly,
-                      annually: plan.annually,
-                    })}
-                  </div>
-                </CardFooter>
-              </Card>
-            ))} */}
-          </div>
-        </RadioGroup>
 
         <Divider className="mt-4 mb-4" />
         <div className={"!text-sm"}>
-          <Radio isChecked name={"platform"} value={"telegram"}>
-            <>
-              <img
-                src={"/logos/telegram.svg"}
-                width={"20"}
-                alt={"telegram"}
-                className={"inline-block mr-2"}
-              />
-              {t("platform.telegram-group")}
-            </>
-          </Radio>
+          <div className="flex items-center space-x-2">
+            <Checkbox id="platform" checked value={"telegram"} />
+            <Label htmlFor="terms">{t("platform.telegram-group")}</Label>
+          </div>
         </div>
 
         <Divider className="mt-4 mb-4" />

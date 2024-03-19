@@ -1,6 +1,8 @@
-import { Radio, RadioGroup, Stack, useId } from "@chakra-ui/react";
+import { Stack, useId } from "@chakra-ui/react";
 
 import { Product } from "../product/types";
+import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { Label } from "../ui/label";
 
 interface Props {
   defaultOption: string;
@@ -12,20 +14,21 @@ export default function PeriodGroup(props: Props) {
   const key = useId("bot");
 
   return (
-    <RadioGroup
-      aria-labelledby={key}
-      defaultValue={props.defaultOption}
-      onChange={props.onChange}
-      // value={props.defaultOption}
-    >
-      <Stack direction="row">
+    <>
+      <RadioGroup
+        key={key}
+        defaultValue={props.defaultOption}
+        onValueChange={props.onChange}
+        className={`flex w-full ${"grid-cols-" + props.product.periods.length}`}
+      >
         {props.product.periods.map((period) => (
-          <Radio key={period.key} value={period.key}>
-            {period.display}
+          <div className=" inline-flex items-center space-x-1 pr-2">
+            <RadioGroupItem value={period.key} id={period.key} />
+            <Label htmlFor={period.key}>{period.display}</Label>
             {period.discount ? period.discount : null}
-          </Radio>
+          </div>
         ))}
-      </Stack>
-    </RadioGroup>
+      </RadioGroup>
+    </>
   );
 }
