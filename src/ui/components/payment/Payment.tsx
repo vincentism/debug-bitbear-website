@@ -1,7 +1,7 @@
 // 该组件主要是为了实现支付功能，包装支付的实现
 // 避免重复实现支付的能力
 
-import { Button, Checkbox, Divider, Tooltip } from "@chakra-ui/react";
+import { Button, Divider, Tooltip } from "@chakra-ui/react";
 import { Session } from "@supabase/supabase-js";
 import React, { useEffect, useState } from "react";
 import { useInterval } from "react-use";
@@ -15,6 +15,8 @@ import { PriceDisplay } from "./PriceDisplay";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { useNotice } from "@/src/state/notice";
 import { getSession } from "@/src/ui/utils/supabase";
+import { Checkbox } from "../ui/checkbox";
+import { Label } from "../ui/label";
 
 interface PayResponse {
   pay_url: string;
@@ -112,28 +114,21 @@ export function Payment(props: Props) {
 
   return (
     <>
-      <Checkbox
-        defaultChecked={false}
-        onChange={(ev) => {
-          setUsdtChecked(ev.target.checked);
-          SetIsDigitalCurrency(ev.target.checked as boolean);
-        }}
-      >
-        <>
-          <img
-            src={usdt.src}
-            width={"20"}
-            alt={"usdt"}
-            className={"inline-block mr-2 mb-1"}
-          />
+      <div className="flex items-center space-x-2">
+        <Checkbox
+          id="usdt-checkbox"
+          defaultChecked={false}
+          onCheckedChange={(ev) => {
+            setUsdtChecked(ev as boolean);
+            SetIsDigitalCurrency(ev as boolean);
+          }}
+        />
+        <Label htmlFor="usdt-checkbox">
           {i18n.t("payment.digital_usdtc_label")}
-        </>
-      </Checkbox>
+        </Label>
+      </div>
 
-      <div
-        hidden={!usdtChecked}
-        className="border-1 p-2 shadow-xs border bg-blue-50"
-      >
+      <div hidden={!usdtChecked} className="m-1 p-1">
         <DigitalCurrencyPane />
       </div>
 

@@ -4,14 +4,14 @@
     "lemonsqueezy_label": "PayNow(CreditCard/Alipay/Wechat)",
     "alipay_label": "Use Alipay to pay",
     "alipay_payment_label": "Aliapy pay",
-    "digital_usdtc_label": "USDT/USDC Payment",
-    "digital_usdtc_complated_label": "USDT/USDC Payment Completed",
-    "digital_completed": "After completing the transfer, please click the “USDT/USDC Payment Completed” button below. Will be processed within 3-30 minutes. Please be patient and do not click repeatedly🫡.",
+    "digital_usdtc_label": "USDT Payment",
+    "digital_usdtc_complated_label": "USDT Payment Completed",
+    "digital_completed": "After completing the transfer, please click the “USDT Payment Completed” button below. Will be processed within 3-30 minutes. Please be patient and do not click repeatedly🫡.",
     "buy": "Buy",
     "pay": "Pay",
     "renew": "Renew",
     "notice": {
-      "usdt_payment_success": "The USDT/USDC payment request has been submitted. Due to the nature of the blockchain network, it may take some time to complete the payment."
+      "usdt_payment_success": "The USDT payment request has been submitted. Due to the nature of the blockchain network, it may take some time to complete the payment."
     }
   },
   "unit": "$",
@@ -93,6 +93,13 @@
           "annually": "$29.99/year",
           "actually_monthly": "2.99",
           "actually_annually": "29.99"
+        },
+        "plan": {
+          "translation_level": "Translation Level",
+          "monthly_translation_limit": "Monthly Translation Limit",
+          "bytes": "Bytes",
+          "group_binding_limit": "Group Binding Limit",
+          "speech_to_text_translation": "Speech-to-Text Translation"
         },
         "plans": {
           "normal": {

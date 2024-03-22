@@ -1,6 +1,5 @@
 import React from "react";
 
-import { Alert } from "@chakra-ui/alert";
 import { useTranslation } from "react-i18next";
 import { Plan, Product } from "../product/types";
 import i18n from "@/lib/i18n/i18n";
@@ -36,9 +35,9 @@ export function PriceDisplay(props: Props) {
 
   return (
     <>
-      <Alert status="info" variant="left-accent">
+      <div className={"p-3 text-white bg-black text-center"}>
         {i18n.t("product.common.total")}: {format}
-      </Alert>
+      </div>
     </>
   );
 }

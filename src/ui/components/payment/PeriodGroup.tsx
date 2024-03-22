@@ -11,7 +11,7 @@ interface Props {
 }
 
 export default function PeriodGroup(props: Props) {
-  const key = useId("bot");
+  const key = useId("bot-period");
 
   return (
     <>
@@ -22,7 +22,7 @@ export default function PeriodGroup(props: Props) {
         className={`flex w-full ${"grid-cols-" + props.product.periods.length}`}
       >
         {props.product.periods.map((period) => (
-          <div className=" inline-flex items-center space-x-1 pr-2">
+          <div className="inline-flex items-center space-x-1 pr-2">
             <RadioGroupItem value={period.key} id={period.key} />
             <Label htmlFor={period.key}>{period.display}</Label>
             {period.discount ? period.discount : null}

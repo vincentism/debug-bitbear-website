@@ -5,14 +5,14 @@
     "lemonsqueezy_label": "在线支付（信用卡/支付宝/微信）",
     "alipay_label": "支付宝",
     "alipay_payment_label": "支付宝支付",
-    "digital_usdtc_label": "USDT/USDC 支付",
-    "digital_usdtc_complated_label": "USDT/USDC已完成支付",
-    "digital_completed": "完成转账之后，点击下方「USDT/UDSC已完成支付」按钮，将在3-30分钟内处理完成。请耐心等待，无需重复点击🫡。",
+    "digital_usdtc_label": "USDT (TRC20) 支付",
+    "digital_usdtc_complated_label": "USDT 已完成支付",
+    "digital_completed": "完成转账之后，点击下方「USDT已完成支付」按钮，将在3-30分钟内处理完成。请耐心等待，无需重复点击🫡。",
     "buy": "购买",
     "pay": "支付",
     "renew": "续费",
     "notice": {
-      "usdt_payment_success": "USDT/USDC支付请求已提交，由于区块链网络的原因，可能需要等待一段时间才能完成支付。"
+      "usdt_payment_success": "USDT支付请求已提交，由于区块链网络的原因，可能需要等待一段时间才能完成支付。"
     }
   },
   "unit": "¥",
@@ -94,6 +94,13 @@
           "annually": "¥200/年",
           "actually_monthly": "20",
           "actually_annually": "200"
+        },
+        "plan": {
+          "translation_level": "翻译水平",
+          "monthly_translation_limit": "每月翻译量",
+          "bytes": "字符",
+          "group_binding_limit": "群绑定数量",
+          "speech_to_text_translation": "语音识别并翻译"
         },
         "plans": {
           "normal": {
