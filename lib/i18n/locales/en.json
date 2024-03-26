@@ -99,7 +99,8 @@
           "monthly_translation_limit": "Monthly Translation Limit",
           "bytes": "Bytes",
           "group_binding_limit": "Group Binding Limit",
-          "speech_to_text_translation": "Speech-to-Text Translation"
+          "speech_to_text_translation": "Speech-to-Text Translation",
+          "daily_ads": "Daily Ads"
         },
         "plans": {
           "normal": {

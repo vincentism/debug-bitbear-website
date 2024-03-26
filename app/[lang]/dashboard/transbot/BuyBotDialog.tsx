@@ -34,7 +34,6 @@ import {
   AiOutlineClose,
   AiOutlineStar,
 } from "react-icons/ai";
-import { PriceDisplay } from "@/src/ui/components/payment/PriceDisplay";
 import i18n from "@/lib/i18n/i18n";
 
 interface Props {
@@ -57,7 +56,7 @@ export default function BuyBotDialog(props: Props) {
     let stars = [];
     for (let i = 0; i < 5; i++) {
       i < grade
-        ? stars.push(<AiFillStar className="inline" />)
+        ? stars.push(<AiFillStar className={"inline text-yellow-600"} />)
         : stars.push(<AiOutlineStar className="inline" />);
     }
     return stars;
@@ -88,6 +87,7 @@ export default function BuyBotDialog(props: Props) {
             {Object.entries(props.plans).map((plan) => (
               <TabsTrigger key={plan[0]} value={plan[1].label}>
                 {plan[1].name}
+                {plan[1].name.includes("AI") ? " 🎉" : ""}
               </TabsTrigger>
             ))}
           </TabsList>
@@ -96,7 +96,7 @@ export default function BuyBotDialog(props: Props) {
               <Table>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="p-2">
+                    <TableCell className="p-2 w-1/2">
                       {i18n.t("product.bot.translate.plan.translation_level")}
                     </TableCell>
                     <TableCell className="p-2">
@@ -150,6 +150,14 @@ export default function BuyBotDialog(props: Props) {
                       ) : (
                         <AiOutlineClose />
                       )}
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="p-2">
+                      {i18n.t("product.bot.translate.plan.daily_ads")}
+                    </TableCell>
+                    <TableCell className="p-2">
+                      <AiOutlineClose />
                     </TableCell>
                   </TableRow>
                 </TableBody>

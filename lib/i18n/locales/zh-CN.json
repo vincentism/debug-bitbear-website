@@ -100,7 +100,8 @@
           "monthly_translation_limit": "每月翻译量",
           "bytes": "字符",
           "group_binding_limit": "群绑定数量",
-          "speech_to_text_translation": "语音识别并翻译"
+          "speech_to_text_translation": "语音识别并翻译",
+          "daily_ads": "每日广告"
         },
         "plans": {
           "normal": {
