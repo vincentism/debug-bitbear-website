@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  Badge,
-  Button,
-  ButtonGroup,
-  IconButton,
-  Tooltip,
-} from "@chakra-ui/react";
+import { Button, IconButton, Tooltip } from "@chakra-ui/react";
 import { useCopyToClipboard } from "react-use";
 import { AiOutlineDisconnect } from "react-icons/ai";
 
@@ -16,6 +10,7 @@ import { useNotice } from "@/src/state/notice";
 import { TicketBind } from "@/src/ui/components/product/types";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
 import { useAxios } from "@/src/ui/utils/useAxios";
+import { Badge } from "@/src/ui/components/ui/badge";
 
 interface Props {
   bind: TicketBind;
@@ -153,10 +148,9 @@ export default function BindDialog(props: Props) {
             <span>
               {t("product.bot.translate.explanation.bind_step_2")}
               <br />
-              <div
-                className={
-                  "mr-1 ml-6 mt-2 break-all text-xs border-solid border border-blue-600 rounded-md p-1 bg-blue-100 text-blue-600"
-                }
+              <Badge
+                variant="outline"
+                className={"mt-2 ml-2 bg-blue-500 text-white"}
                 onClick={() => {
                   copyToClipboard(bindCommand);
                   sendNotice({
@@ -166,7 +160,7 @@ export default function BindDialog(props: Props) {
                 }}
               >
                 {bindCommand}
-              </div>
+              </Badge>
               <div className={"ml-6 mt-2 text-gray-400 text-xs"}>
                 * {t("product.bot.translate.explanation.bind_notice_copy")}
               </div>

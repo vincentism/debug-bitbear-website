@@ -26,6 +26,7 @@ import {
   TicketBind,
 } from "@/src/ui/components/product/types";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
+import { Label } from "@/src/ui/components/ui/label";
 
 const langSet: {
   [key: string]: string[];
@@ -190,9 +191,9 @@ export function TicketBindUI(props: Props) {
     return (
       <div className={"flex md:flex-row flex-col md:items-center"}>
         <FormControl>
-          <FormLabel>
+          <Label>
             {index}. {i18n.t("product.bot.translate.explanation.if")}
-          </FormLabel>
+          </Label>
           <Select
             variant="outline"
             size="sm"
@@ -216,9 +217,9 @@ export function TicketBindUI(props: Props) {
         </FormControl>
 
         <FormControl>
-          <FormLabel>
+          <Label>
             {i18n.t("product.bot.translate.explanation.then_translate_to")}
-          </FormLabel>
+          </Label>
           <Select
             variant="outline"
             size="sm"
