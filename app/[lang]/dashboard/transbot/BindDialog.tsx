@@ -56,7 +56,7 @@ export default function BindDialog(props: Props) {
     return (
       <>
         <div className={"mt-4"}>
-          <Badge color="success" size="medium" className={"mr-2"}>
+          <Badge color="success" className={"mr-2"}>
             {stepNum}
           </Badge>
           <h3 className={"inline"}>{desc}</h3>
