@@ -1,6 +1,11 @@
 import { useState } from "react";
 
-import { Product, Ticket, TicketBind } from "@/src/ui/components/product/types";
+import {
+  Plan,
+  Product,
+  Ticket,
+  TicketBind,
+} from "@/src/ui/components/product/types";
 import { TicketBindUI } from "./TicketBind";
 import {
   Accordion,
@@ -26,6 +31,7 @@ import { useNotice } from "@/src/state/notice";
 interface Props {
   product: Product;
   ticket: Ticket;
+  plans: Plan;
   onDelete: (ticketID: number) => void;
 }
 
@@ -115,7 +121,11 @@ export function TicketSetting(props: Props) {
 
               <div className="flex flex-wrap justify-between">
                 <div className="mr-2">
-                  {props.product.actions.renew(props.product, ticket)}
+                  {props.product.actions.renew(
+                    props.product,
+                    ticket,
+                    props.plans
+                  )}
                 </div>
 
                 <div>

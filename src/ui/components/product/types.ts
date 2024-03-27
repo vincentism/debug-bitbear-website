@@ -50,7 +50,7 @@ export interface Product {
   platforms: string[];
   actions: {
     buy: (product: Product, plans: Plan) => React.ReactNode;
-    renew: (product: Product, ticket: Ticket) => React.ReactNode;
+    renew: (product: Product, ticket: Ticket, plans: Plan) => React.ReactNode;
     bind?: (product: Product, bind: TicketBind) => React.ReactNode;
     addition?: (product: Product, ticket: Ticket, onClick?: () => void, disabled?: boolean) => React.ReactNode;
   };

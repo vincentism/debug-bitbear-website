@@ -6,6 +6,7 @@ import i18n from "@/lib/i18n/i18n";
 import BuyDialog from "@/src/ui/components/BuyDialog";
 import {
   PeriodLabel,
+  Plan,
   Product,
   Ticket,
 } from "@/src/ui/components/product/types";
@@ -19,6 +20,7 @@ import {
 interface Props {
   ticket: Ticket;
   product: Product;
+  plans: Plan;
 }
 
 export default function RenewDialog(props: Props) {
@@ -62,6 +64,7 @@ export default function RenewDialog(props: Props) {
           selectedPeriod={selectedPeriod}
           ticket={props.ticket}
           onPayButtonClick={() => setOpen(false)}
+          plans={props.plans}
         ></Payment>
       </div>
     </BuyDialog>

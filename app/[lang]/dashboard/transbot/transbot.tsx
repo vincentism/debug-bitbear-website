@@ -126,13 +126,14 @@ export default function Transbot() {
             </>
           );
         },
-        renew: function (product: Product, ticket: Ticket) {
+        renew: function (product: Product, ticket: Ticket, plans: Plan) {
           return (
             <>
               <RenewDialog
                 key={"renew-" + product.id}
                 ticket={ticket}
                 product={product}
+                plans={plans}
               ></RenewDialog>
             </>
           );
@@ -226,6 +227,7 @@ export default function Transbot() {
               key={"ticket-" + ticket.id}
               ticket={ticket}
               product={product}
+              plans={plans?.data}
               onDelete={(ticketID) => {}}
             />
           ))}
