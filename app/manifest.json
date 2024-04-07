@@ -1,0 +1,16 @@
+{
+  "name": "BitBear Studio",
+  "short_name": "BitBear",
+  "description": "BitBear Studio is dedicated to developing fun software and services for users worldwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff",
+  "theme_color": "#fff",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/x-png"
+    }
+  ]
+}

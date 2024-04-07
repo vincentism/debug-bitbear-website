@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   title: Title,
   description:
     "BitBear Studio is dedicated to developing fun software and services for users worldwide.",
-  icons: {
-    icon: "/favicon.png",
-  },
   alternates: {
     canonical: "/",
     languages: {

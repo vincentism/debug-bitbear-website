@@ -32,7 +32,10 @@ export function middleware(request: NextRequest) {
   if (
     [
       '/manifest.json',
+      '/favicon.png',
       '/favicon.ico',
+      '/robots.txt',
+      '/sitemap.xml',
       // Your other files in `public`
     ].includes(pathname)
   )

@@ -26,6 +26,9 @@ export default function RootLayout({
 
   return (
     <html lang={params.lang} data-theme="light">
+      <head>
+        <link rel="icon" href="/favicon.png" sizes="any" />
+      </head>
       <body className={inter.className}>
         <>
           <div className={"max-w-4xl container px-2 mx-auto"}>
