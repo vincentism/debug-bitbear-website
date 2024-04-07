@@ -23,6 +23,9 @@ export default function Insights() {
         src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "58f34c2803b249e7a010b8bc64951c9d"}'
       ></script>
+
+      {/* lemonsqueezy payment */}
+      <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
     </>
   );
 }
