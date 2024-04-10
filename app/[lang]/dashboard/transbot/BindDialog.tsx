@@ -150,7 +150,7 @@ export default function BindDialog(props: Props) {
               <br />
               <Badge
                 variant="outline"
-                className={"mt-2 ml-2 bg-blue-500 text-white"}
+                className={"mt-2 ml-2 bg-slate-50"}
                 onClick={() => {
                   copyToClipboard(bindCommand);
                   sendNotice({

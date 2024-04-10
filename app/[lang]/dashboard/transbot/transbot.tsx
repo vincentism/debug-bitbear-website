@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from "react";
-import {
-  Button,
-  ButtonGroup,
-  Card,
-  CardBody,
-  IconButton,
-} from "@chakra-ui/react";
+import { Button, ButtonGroup, IconButton } from "@chakra-ui/react";
+import { Card, CardContent } from "@/src/ui/components/ui/card";
+
 import useSWR, { Fetcher } from "swr";
 import { Trans } from "react-i18next";
 import { AiFillCheckCircle } from "react-icons/ai";
@@ -173,8 +169,8 @@ export default function Transbot() {
       <div className="mt-4"></div>
       {products.map((product) => (
         <>
-          <Card>
-            <CardBody className="p-4">
+          <Card className=" ">
+            <CardContent className="p-4 shadow-sm">
               <div className={""}>
                 <div>
                   <h1 className=" font-bold text-lg">
@@ -219,7 +215,7 @@ export default function Transbot() {
                   {product.actions.buy(product, plans?.data)}
                 </div>
               </div>
-            </CardBody>
+            </CardContent>
           </Card>
 
           {tickets?.data.map((ticket) => (

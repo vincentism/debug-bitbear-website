@@ -7,19 +7,16 @@ import {
   TicketBind,
 } from "@/src/ui/components/product/types";
 import { TicketBindUI } from "./TicketBind";
+import { CloseButton } from "@chakra-ui/react";
+import { Badge } from "@/src/ui/components/ui/badge";
+
 import {
   Accordion,
-  AccordionButton,
-  AccordionIcon,
+  AccordionContent,
   AccordionItem,
-  AccordionPanel,
-  Badge,
-  Box,
-  CloseButton,
-  Divider,
-  Progress,
-  Tooltip,
-} from "@chakra-ui/react";
+  AccordionTrigger,
+} from "@/src/ui/components/ui/accordion";
+
 import { CheckCircleIcon, WarningIcon } from "@chakra-ui/icons";
 
 import { Time } from "@/src/ui/utils/time";
@@ -27,6 +24,13 @@ import i18n from "@/lib/i18n/i18n";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { useNotice } from "@/src/state/notice";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/src/ui/components/ui/tooltip";
+import { Progress } from "@/src/ui/components/ui/progress";
 
 interface Props {
   product: Product;
@@ -74,133 +78,125 @@ export function TicketSetting(props: Props) {
     });
   };
 
+  const progres =
+    (ticket.used.used / ticket.plan.limit.monthly_max_unicode) * 100;
+
   return (
     <>
-      <div
-        className={"ml-4 mr-4 mt-2 p-3 border-2 rounded border-200 bg-slate-50"}
-      >
+      <div className={"mt-4 p-3 border-2 rounded border-200"}>
         <div className={"mb-2"}>
-          <Tooltip label={i18n.t("product.common.remaining_quota")}>
-            <Progress
-              hasStripe
-              value={ticket.used.used}
-              size="xs"
-              max={ticket.plan.limit.monthly_max_unicode}
-              colorScheme="pink"
-            />
-          </Tooltip>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipContent>
+                <p>{i18n.t("product.common.remaining_quota")}</p>
+              </TooltipContent>
+              <TooltipTrigger asChild>
+                <Progress
+                  value={progres}
+                  className="w-[100%]"
+                  getValueLabel={(value, max) => {
+                    return `${value}/${max}`;
+                  }}
+                />
+              </TooltipTrigger>
+            </Tooltip>
+          </TooltipProvider>
         </div>
         <div className="flex flex-col">
-          <div className="">
-            <div className={"flex"}>
-              <div className={null}>
-                <Badge colorScheme="green" variant="solid">
-                  {ticket.config!.plan}
-                  {/* {props.product.plans[ticket.config!.plan].name} */}
+          <div className={"flex"}>
+            <div className={null}>
+              <Badge>{ticket.config!.plan}</Badge>
+              &nbsp;
+              <Badge variant="outline">
+                {i18n.t("product.common.expiration_date")}&nbsp;
+                {Time.FormatDate(ticket.expire_time)}
+              </Badge>
+              &nbsp;
+              {daysLeft < 0 ? (
+                <Badge variant="destructive">
+                  {i18n.t("product.common.expired")}
                 </Badge>
-                &nbsp;
-                <Badge>
-                  {i18n.t("product.common.expiration_date")}&nbsp;
-                  {Time.FormatDate(ticket.expire_time)}
+              ) : (
+                <Badge variant="outline">
+                  {i18n.t("product.common.remaining_days", {
+                    days: daysLeft,
+                  })}
                 </Badge>
-                &nbsp;
-                {daysLeft < 0 ? (
-                  <Badge colorScheme="red">
-                    {i18n.t("product.common.expired")}
-                  </Badge>
-                ) : (
-                  <Badge>
-                    {i18n.t("product.common.remaining_days", {
-                      days: daysLeft,
-                    })}
-                  </Badge>
-                )}
-              </div>
-
-              <div className={"grow"}></div>
-
-              <div className="flex flex-wrap justify-between">
-                <div className="mr-2">
-                  {props.product.actions.renew(
-                    props.product,
-                    ticket,
-                    props.plans
-                  )}
-                </div>
-
-                <div>
-                  {props.product.actions.addition(
-                    props.product,
-                    ticket,
-                    onAddTicketBind,
-                    ticket.binds?.length >= ticket.plan.limit.max_group ||
-                      daysLeft < 0
-                  )}
-                </div>
-
-                {daysLeft < 0 && (
-                  <div className="ml-1">
-                    <ConfirmDialog
-                      title={i18n.t("confirm.confirm")}
-                      onConfirm={onRemoveTicket}
-                      exposedButton={
-                        <CloseButton size="md" className={"text-red-600"} />
-                      }
-                    >
-                      {i18n.t("confirm.sure_to_delete")}
-                    </ConfirmDialog>
-                  </div>
-                )}
-              </div>
+              )}
             </div>
-            <div className={"mt-4"}></div>
-            <Accordion allowToggle>
-              {binds.map((bind) => (
-                <>
-                  <AccordionItem className={"border-1 border"}>
-                    <h2>
-                      <AccordionButton
-                        _expanded={{
-                          fontWeight: "bold",
-                        }}
-                      >
-                        <Box as="span" flex="1" textAlign="left">
-                          {bind.bind_target ? (
-                            <>
-                              <CheckCircleIcon
-                                className={"mr-2"}
-                                color="green.500"
-                              />
-                              {bind.config.bind_target_name}
-                            </>
-                          ) : (
-                            <>
-                              <WarningIcon
-                                className={"mr-2 "}
-                                color="yellow.500"
-                              />
-                              {i18n.t("product.common.awaiting_binding")}
-                            </>
-                          )}
-                        </Box>
-                        <AccordionIcon />
-                      </AccordionButton>
-                    </h2>
-                    <AccordionPanel pb={4}>
-                      <TicketBindUI
-                        product={props.product}
-                        ticket={ticket}
-                        bind={bind}
-                        // onDelete={(ticketID) => {
-                        //   setBinds(binds.filter((t) => t.id != ticketID));
-                        // }}
-                      ></TicketBindUI>
-                    </AccordionPanel>
-                  </AccordionItem>
-                </>
-              ))}
-            </Accordion>
+
+            <div className={"grow"}></div>
+
+            <div className="flex flex-wrap justify-between">
+              <div className="mr-2">
+                {props.product.actions.renew(
+                  props.product,
+                  ticket,
+                  props.plans
+                )}
+              </div>
+
+              <div>
+                {props.product.actions.addition(
+                  props.product,
+                  ticket,
+                  onAddTicketBind,
+                  ticket.binds?.length >= ticket.plan.limit.max_group ||
+                    daysLeft < 0
+                )}
+              </div>
+
+              {daysLeft < 0 && (
+                <div className="ml-1">
+                  <ConfirmDialog
+                    title={i18n.t("confirm.confirm")}
+                    onConfirm={onRemoveTicket}
+                    exposedButton={
+                      <CloseButton size="md" className={"text-red-600"} />
+                    }
+                  >
+                    {i18n.t("confirm.sure_to_delete")}
+                  </ConfirmDialog>
+                </div>
+              )}
+            </div>
           </div>
+          <div className={"mt-4"}></div>
+          <Accordion
+            type={"single"}
+            collapsible
+            className="w-full border-1 border rounded-sm"
+          >
+            {binds.map((bind) => (
+              <AccordionItem value={bind.bind_key}>
+                <AccordionTrigger className="py-2 px-2">
+                  <div className={"text-left"}>
+                    {bind.bind_target ? (
+                      <>
+                        <CheckCircleIcon className={"mr-2"} color="green.500" />
+                        {bind.config.bind_target_name}
+                      </>
+                    ) : (
+                      <>
+                        <WarningIcon className={"mr-2 "} color="yellow.500" />
+                        {i18n.t("product.common.awaiting_binding")}
+                      </>
+                    )}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="p-2">
+                  <TicketBindUI
+                    product={props.product}
+                    ticket={ticket}
+                    bind={bind}
+                    // onDelete={(ticketID) => {
+                    //   setBinds(binds.filter((t) => t.id != ticketID));
+                    // }}
+                  ></TicketBindUI>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </>
