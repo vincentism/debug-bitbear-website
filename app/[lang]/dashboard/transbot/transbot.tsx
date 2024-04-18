@@ -40,8 +40,6 @@ export default function Transbot() {
       .then((ax) => ax.get<Result<Ticket[]>>(url))
       .then((res) => res.data)
   );
-  if (ticketsError) return <div>failed to load</div>;
-  // if (ticketIsLoading) return <div>loading...</div>;
 
   const {
     data: plans,
@@ -52,6 +50,9 @@ export default function Transbot() {
       .then((ax) => ax.get(url))
       .then((res) => res.data)
   );
+
+  if (ticketsError) return <div>failed to load</div>;
+  // if (ticketIsLoading) return <div>loading...</div>;
   if (plansError) return <div>failed to load</div>;
   if (plansIsLoading) return <div>loading...</div>;
   delete plans.data.trial; // 删除试用版

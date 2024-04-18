@@ -168,7 +168,10 @@ export function TicketSetting(props: Props) {
             className="w-full border-1 border rounded-sm"
           >
             {binds.map((bind) => (
-              <AccordionItem value={bind.bind_key}>
+              <AccordionItem
+                key={`bind-${bind.bind_key}`}
+                value={bind.bind_key}
+              >
                 <AccordionTrigger className="py-2 px-2">
                   <div className={"text-left"}>
                     {bind.bind_target ? (

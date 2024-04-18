@@ -92,7 +92,11 @@ export default function BuyBotDialog(props: Props) {
             ))}
           </TabsList>
           {Object.entries(props.plans).map((plan) => (
-            <TabsContent value={plan[1].label} className={"border rounded-md"}>
+            <TabsContent
+              key={`tab-${plan[1].label}`}
+              value={plan[1].label}
+              className={"border rounded-md"}
+            >
               <Table>
                 <TableBody>
                   <TableRow>

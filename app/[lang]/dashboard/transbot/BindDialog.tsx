@@ -11,6 +11,7 @@ import { TicketBind } from "@/src/ui/components/product/types";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { Badge } from "@/src/ui/components/ui/badge";
+import Image from "next/image";
 
 interface Props {
   bind: TicketBind;
@@ -80,9 +81,10 @@ export default function BindDialog(props: Props) {
             variant="outline"
             size={"sm"}
             leftIcon={
-              <img
+              <Image
                 src={"/logos/telegram.svg"}
                 width={"20"}
+                height={"20"}
                 alt={"telegram"}
                 className={"inline-block mr-2"}
               />
