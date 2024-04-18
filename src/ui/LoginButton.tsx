@@ -67,7 +67,7 @@ export default function LoginButton() {
             onClick={() => logout()}
             colorScheme="yellow"
             variant="outline"
-            title={"!23"}
+            title={"Logout"}
             icon={<AiOutlineLogout />}
             aria-label={"Logout"}
           ></IconButton>

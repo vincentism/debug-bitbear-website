@@ -1,0 +1,16 @@
+{
+    "style": "new-york",
+    "tailwind": {
+      "config": "tailwind.config.ts",
+      "css": "app/[lang]/globals.css",
+      "baseColor": "zinc",
+      "cssVariables": true
+    },
+    "rsc": true,
+    "tsx": true,
+    "aliases": {
+      "utils": "lib/utils",
+      "components": "src/ui/components"
+    }
+  }
+  

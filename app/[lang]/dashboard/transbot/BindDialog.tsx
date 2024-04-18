@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  Badge,
-  Button,
-  ButtonGroup,
-  IconButton,
-  Tooltip,
-} from "@chakra-ui/react";
+import { Button, IconButton, Tooltip } from "@chakra-ui/react";
 import { useCopyToClipboard } from "react-use";
 import { AiOutlineDisconnect } from "react-icons/ai";
 
@@ -13,17 +7,19 @@ import i18n from "@/lib/i18n/i18n";
 import SettingDialog from "@/src/ui/components/SettingDialog";
 import { Trans, useTranslation } from "react-i18next";
 import { useNotice } from "@/src/state/notice";
-import { Ticket } from "@/src/ui/components/product/types";
+import { TicketBind } from "@/src/ui/components/product/types";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
 import { useAxios } from "@/src/ui/utils/useAxios";
+import { Badge } from "@/src/ui/components/ui/badge";
+import Image from "next/image";
 
 interface Props {
-  ticket: Ticket;
+  bind: TicketBind;
   title: string;
 }
 
 export default function BindDialog(props: Props) {
-  const { ticket } = props;
+  const { bind } = props;
   const { t } = useTranslation();
   const [state, copyToClipboard] = useCopyToClipboard();
   const { sendNotice } = useNotice();
@@ -32,11 +28,13 @@ export default function BindDialog(props: Props) {
   // 提交到后端
   // const submit = (payment: string) => {};
 
-  const bindCommand = `/bind@TransChat_bot ${ticket.bind_key}`;
+  const bindCommand = `/bind@TransChat_bot ${bind.bind_key}`;
 
-  const onUnbindTicket = (ticket: Ticket) => {
+  const onUnbindTicket = (bind: TicketBind) => {
     axios().then(function (ax) {
-      ax.post(`/api/trade/tickets/${ticket.id}/unbind`).then((res) => {
+      ax.post(
+        `/api/trade/tickets/${bind.ticket_id}/unbind/${bind.bind_key}`
+      ).then((res) => {
         console.debug("removeTicket response ", res);
         sendNotice({
           status: "success",
@@ -59,7 +57,7 @@ export default function BindDialog(props: Props) {
     return (
       <>
         <div className={"mt-4"}>
-          <Badge color="success" size="medium" className={"mr-2"}>
+          <Badge color="success" className={"mr-2"}>
             {stepNum}
           </Badge>
           <h3 className={"inline"}>{desc}</h3>
@@ -79,28 +77,30 @@ export default function BindDialog(props: Props) {
       exposedButton={
         <>
           <Button
-            isDisabled={ticket.bind_target !== null}
+            isDisabled={bind.bind_target !== null}
             variant="outline"
+            size={"sm"}
             leftIcon={
-              <img
+              <Image
                 src={"/logos/telegram.svg"}
                 width={"20"}
+                height={"20"}
                 alt={"telegram"}
                 className={"inline-block mr-2"}
               />
             }
           >
-            {ticket.bind_target === null
+            {bind.bind_target === null
               ? i18n.t("product.bot.translate.explanation.bind_target")
               : i18n.t("product.bot.translate.explanation.bound_target", {
-                  target: ticket.config?.bind_target_name,
+                  target: bind.config?.bind_target_name,
                 })}
           </Button>{" "}
-          {ticket.bind_target?.length > 0 && (
+          {bind.bind_target?.length > 0 && (
             <span onClick={(e) => e.stopPropagation()}>
               <ConfirmDialog
                 title={i18n.t("confirm.confirm")}
-                onConfirm={() => onUnbindTicket(ticket)}
+                onConfirm={() => onUnbindTicket(bind)}
                 exposedButton={
                   <Tooltip
                     label={i18n.t("confirm.unbind")}
@@ -109,6 +109,7 @@ export default function BindDialog(props: Props) {
                   >
                     <IconButton
                       variant="outline"
+                      size={"sm"}
                       icon={<AiOutlineDisconnect />}
                       aria-label={""}
                     ></IconButton>
@@ -149,10 +150,9 @@ export default function BindDialog(props: Props) {
             <span>
               {t("product.bot.translate.explanation.bind_step_2")}
               <br />
-              <div
-                className={
-                  "mr-1 ml-6 mt-2 break-all text-xs border-solid border border-blue-600 rounded-md p-1 bg-blue-100 text-blue-600"
-                }
+              <Badge
+                variant="outline"
+                className={"mt-2 ml-2 bg-slate-50"}
                 onClick={() => {
                   copyToClipboard(bindCommand);
                   sendNotice({
@@ -162,7 +162,7 @@ export default function BindDialog(props: Props) {
                 }}
               >
                 {bindCommand}
-              </div>
+              </Badge>
               <div className={"ml-6 mt-2 text-gray-400 text-xs"}>
                 * {t("product.bot.translate.explanation.bind_notice_copy")}
               </div>

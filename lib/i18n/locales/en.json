@@ -4,14 +4,14 @@
     "lemonsqueezy_label": "PayNow(CreditCard/Alipay/Wechat)",
     "alipay_label": "Use Alipay to pay",
     "alipay_payment_label": "Aliapy pay",
-    "digital_usdtc_label": "USDT/USDC Payment",
-    "digital_usdtc_complated_label": "USDT/USDC Payment Completed",
-    "digital_completed": "After completing the transfer, please click the “USDT/USDC Payment Completed” button below. Will be processed within 3-30 minutes. Please be patient and do not click repeatedly🫡.",
+    "digital_usdtc_label": "USDT Payment",
+    "digital_usdtc_complated_label": "USDT Payment Completed",
+    "digital_completed": "After completing the transfer, please click the “USDT Payment Completed” button below. Will be processed within 3-30 minutes. Please be patient and do not click repeatedly🫡.",
     "buy": "Buy",
     "pay": "Pay",
     "renew": "Renew",
     "notice": {
-      "usdt_payment_success": "The USDT/USDC payment request has been submitted. Due to the nature of the blockchain network, it may take some time to complete the payment."
+      "usdt_payment_success": "The USDT payment request has been submitted. Due to the nature of the blockchain network, it may take some time to complete the payment."
     }
   },
   "unit": "$",
@@ -78,7 +78,9 @@
       "buy": "Buy",
       "bind": "Bind",
       "close": "Close",
-      "delete": "Delete"
+      "delete": "Delete",
+      "awaiting_binding": "Awaiting binding...",
+      "remaining_quota": "Remaining Quota"
     },
     "bot": {
       "translate": {
@@ -91,6 +93,14 @@
           "annually": "$29.99/year",
           "actually_monthly": "2.99",
           "actually_annually": "29.99"
+        },
+        "plan": {
+          "translation_level": "Translation Level",
+          "monthly_translation_limit": "Monthly Translation Limit",
+          "bytes": "Bytes",
+          "group_binding_limit": "Group Binding Limit",
+          "speech_to_text_translation": "Speech-to-Text Translation",
+          "daily_ads": "Daily Ads"
         },
         "plans": {
           "normal": {
@@ -114,8 +124,7 @@
         },
         "lang": {
           "-": "- ignore -",
-          "zh": "Simplified Chinese",
-          "zh-HK": "Traditional Chinese",
+          "zh": "Chinese",
           "zh-TW": "Traditional Chinese",
           "en": "English",
           "ja": "Japanese",
@@ -142,7 +151,7 @@
           "bound_target": "Bound: {{target}}",
           "bind_step_1": "Add <1>@TransChat_Bot</1>to your Telegram Group",
           "bind_step_2": "Send the binding command in the group:",
-          "bind_step_3": "The bot will push a message saying \"Binding successful\"",
+          "bind_step_3": "Done",
           "bind_notice_copy": "Click to copy"
         }
       }

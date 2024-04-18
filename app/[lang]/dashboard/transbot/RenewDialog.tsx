@@ -6,6 +6,7 @@ import i18n from "@/lib/i18n/i18n";
 import BuyDialog from "@/src/ui/components/BuyDialog";
 import {
   PeriodLabel,
+  Plan,
   Product,
   Ticket,
 } from "@/src/ui/components/product/types";
@@ -19,6 +20,7 @@ import {
 interface Props {
   ticket: Ticket;
   product: Product;
+  plans: Plan;
 }
 
 export default function RenewDialog(props: Props) {
@@ -27,12 +29,7 @@ export default function RenewDialog(props: Props) {
   const [selectedPeriod, setSelectedPeriod] =
     React.useState<PeriodLabel>("annually"); // 周期
 
-  const title =
-    props.ticket.config?.bind_target_name?.length! > 0
-      ? `${i18n.t("payment.renew")} 「${
-          props.ticket.config?.bind_target_name
-        }」`
-      : i18n.t("payment.renew");
+  const title = i18n.t("payment.renew");
 
   const plan = props.ticket.config!.plan;
 
@@ -42,11 +39,7 @@ export default function RenewDialog(props: Props) {
       actions={null}
       closeActions={null}
       exposedButton={
-        <Button
-          className={"ml-4"}
-          leftIcon={<AiFillDollarCircle />}
-          variant="outline"
-        >
+        <Button leftIcon={<AiFillDollarCircle />} variant="outline" size={"sm"}>
           {i18n.t("payment.renew")}
         </Button>
       }
@@ -71,6 +64,7 @@ export default function RenewDialog(props: Props) {
           selectedPeriod={selectedPeriod}
           ticket={props.ticket}
           onPayButtonClick={() => setOpen(false)}
+          plans={props.plans}
         ></Payment>
       </div>
     </BuyDialog>

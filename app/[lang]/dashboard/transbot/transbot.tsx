@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Badge, Card, CardBody } from "@chakra-ui/react";
+import { Button, ButtonGroup, IconButton } from "@chakra-ui/react";
+import { Card, CardContent } from "@/src/ui/components/ui/card";
+
+import useSWR, { Fetcher } from "swr";
 import { Trans } from "react-i18next";
 import { AiFillCheckCircle } from "react-icons/ai";
 
@@ -8,26 +11,51 @@ import { useTitle } from "@/src/ui/utils/head";
 import BuyBotDialog from "./BuyBotDialog";
 import i18n from "@/lib/i18n/i18n";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
+
 import { TicketSetting } from "./TicketSetting";
 import RenewDialog from "./RenewDialog";
 import BindDialog from "./BindDialog";
-import { Product, Ticket } from "@/src/ui/components/product/types";
+import {
+  Plan,
+  Product,
+  Ticket,
+  TicketBind,
+} from "@/src/ui/components/product/types";
+import { AddIcon } from "@chakra-ui/icons";
+import { Badge } from "@/src/ui/components/ui/badge";
 
 export default function Transbot() {
   useTitle(i18n.t("user.products.bot"));
+  const axios = useAxios();
 
-  const [tickets, setTickets] = useState<Ticket[]>([]);
   const { setTab } = useActiveTab();
   setTab("bot");
 
-  const axios = useAxios();
-  useEffect(() => {
-    axios().then(function (ax) {
-      ax.get<Result<Ticket[]>>(`/api/trade/tickets`).then((res) => {
-        setTickets(res.data.data);
-      });
-    });
-  }, []);
+  const {
+    data: tickets,
+    error: ticketsError,
+    // isLoading: ticketIsLoading,
+  } = useSWR<Result<Ticket[]>>("/api/trade/tickets", (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<Ticket[]>>(url))
+      .then((res) => res.data)
+  );
+
+  const {
+    data: plans,
+    error: plansError,
+    isLoading: plansIsLoading,
+  } = useSWR<Result<Plan>>(`/api/goods/TransChat/plans`, (url: string) =>
+    axios()
+      .then((ax) => ax.get(url))
+      .then((res) => res.data)
+  );
+
+  if (ticketsError) return <div>failed to load</div>;
+  // if (ticketIsLoading) return <div>loading...</div>;
+  if (plansError) return <div>failed to load</div>;
+  if (plansIsLoading) return <div>loading...</div>;
+  delete plans.data.trial; // 删除试用版
 
   const products: Product[] = [
     {
@@ -35,40 +63,6 @@ export default function Transbot() {
       name: i18n.t("product.bot.translate.name"),
       description: i18n.t("product.bot.translate.description"),
       platforms: ["telegram"],
-      plans: {
-        normal: {
-          label: i18n.t("product.bot.translate.plans.normal.label"),
-          name: i18n.t("product.bot.translate.plans.normal.name"),
-          description: i18n.t("product.bot.translate.plans.normal.description"),
-          logo: i18n.t("product.bot.translate.plans.normal.logo"),
-          monthly: i18n.t("product.bot.translate.plans.normal.monthly"),
-          annually: i18n.t("product.bot.translate.plans.normal.annually"),
-          display: "product.bot.translate.plans.normal.format",
-          doller_monthly: i18n.t("product.bot.translate.plans.normal.monthly", {
-            lng: "en",
-          }),
-          doller_annually: i18n.t(
-            "product.bot.translate.plans.normal.annually",
-            { lng: "en" }
-          ),
-        },
-        openai: {
-          label: i18n.t("product.bot.translate.plans.openai.label"),
-          name: i18n.t("product.bot.translate.plans.openai.name"),
-          description: i18n.t("product.bot.translate.plans.openai.description"),
-          logo: i18n.t("product.bot.translate.plans.openai.logo"),
-          display: "product.bot.translate.plans.openai.format",
-          monthly: i18n.t("product.bot.translate.plans.openai.monthly"),
-          annually: i18n.t("product.bot.translate.plans.openai.annually"),
-          doller_monthly: i18n.t("product.bot.translate.plans.openai.monthly", {
-            lng: "en",
-          }),
-          doller_annually: i18n.t(
-            "product.bot.translate.plans.openai.annually",
-            { lng: "en" }
-          ),
-        },
-      },
       periods: [
         {
           key: "monthly",
@@ -79,12 +73,19 @@ export default function Transbot() {
           display: i18n.t("product.common.annually"),
           discount: (
             <Badge
-              colorScheme="green"
               variant="outline"
-              className={"mb-3 ml-1"}
+              className={"border-green-600 text-green-700 relative ml-1"}
             >
               {i18n.t("product.common.annual_discount")}
             </Badge>
+
+            // <Badge
+            //   colorScheme="green"
+            //   variant="outline"
+            //   className={"mb-3 ml-1"}
+            // >
+            //   {i18n.t("product.common.annual_discount")}
+            // </Badge>
           ),
         },
       ],
@@ -95,7 +96,7 @@ export default function Transbot() {
         </div>
       ),
       actions: {
-        buy: function (product: Product) {
+        buy: function (product: Product, plans: Plan) {
           return (
             <>
               <BuyBotDialog
@@ -104,11 +105,12 @@ export default function Transbot() {
                   "product.bot.translate.name"
                 )}」`}
                 product={product}
+                plans={plans}
               ></BuyBotDialog>
             </>
           );
         },
-        bind: function (product: Product, ticket: Ticket) {
+        bind: function (product: Product, bind: TicketBind) {
           return (
             <>
               <BindDialog
@@ -116,19 +118,46 @@ export default function Transbot() {
                 title={`${i18n.t("product.common.bind")} 「${i18n.t(
                   "product.bot.translate.name"
                 )}」`}
-                ticket={ticket}
+                bind={bind}
               ></BindDialog>
             </>
           );
         },
-        renew: function (product: Product, ticket: Ticket) {
+        renew: function (product: Product, ticket: Ticket, plans: Plan) {
           return (
             <>
               <RenewDialog
                 key={"renew-" + product.id}
                 ticket={ticket}
                 product={product}
+                plans={plans}
               ></RenewDialog>
+            </>
+          );
+        },
+        addition: function (
+          product: Product,
+          ticket: Ticket,
+          onClick?: () => void,
+          disabled?: boolean
+        ) {
+          return (
+            <>
+              <ButtonGroup size="sm" isAttached variant="outline">
+                <Button isDisabled>
+                  {ticket.binds?.length | 0} / {ticket.plan.limit.max_group}{" "}
+                  Groups
+                </Button>
+                <IconButton
+                  isDisabled={disabled}
+                  variant="outline"
+                  colorScheme="blue"
+                  aria-label="addition binding"
+                  icon={<AddIcon />}
+                  size={"sm"}
+                  onClick={onClick}
+                />
+              </ButtonGroup>
             </>
           );
         },
@@ -141,8 +170,8 @@ export default function Transbot() {
       <div className="mt-4"></div>
       {products.map((product) => (
         <>
-          <Card>
-            <CardBody className="p-4">
+          <Card className=" ">
+            <CardContent className="p-4 shadow-sm">
               <div className={""}>
                 <div>
                   <h1 className=" font-bold text-lg">
@@ -184,20 +213,19 @@ export default function Transbot() {
                 </div>
                 <div className="mt-4 flex justify-between">
                   <div className="text-sm text-gray-500"></div>
-                  {product.actions.buy(product)}
+                  {product.actions.buy(product, plans?.data)}
                 </div>
               </div>
-            </CardBody>
+            </CardContent>
           </Card>
 
-          {tickets.map((ticket) => (
+          {tickets?.data.map((ticket) => (
             <TicketSetting
               key={"ticket-" + ticket.id}
               ticket={ticket}
               product={product}
-              onDelete={(ticketID) => {
-                setTickets(tickets.filter((t) => t.id != ticketID));
-              }}
+              plans={plans?.data}
+              onDelete={(ticketID) => {}}
             />
           ))}
         </>
