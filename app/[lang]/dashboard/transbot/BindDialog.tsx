@@ -81,7 +81,7 @@ export default function BindDialog(props: Props) {
             variant="outline"
             size={"sm"}
             leftIcon={
-              <Image
+              <img
                 src={"/logos/telegram.svg"}
                 width={"20"}
                 height={"20"}
