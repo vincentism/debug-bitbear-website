@@ -1,4 +1,7 @@
 {
+  "navbar": {
+    "dashboard": "控制台"
+  },
   "payment": {
     "plan": "计划",
     "which_one": "",

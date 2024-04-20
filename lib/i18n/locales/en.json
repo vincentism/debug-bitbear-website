@@ -1,4 +1,7 @@
 {
+  "navbar": {
+    "dashboard": "Dashboard"
+  },
   "payment": {
     "plan": "Plan",
     "lemonsqueezy_label": "PayNow(CreditCard/Alipay/Wechat)",

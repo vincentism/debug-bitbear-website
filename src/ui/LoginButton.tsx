@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Button, IconButton } from "@chakra-ui/react";
 import {
   AiFillDashboard,
   AiOutlineUser,
@@ -11,6 +10,7 @@ import {
 import Link from "next/link";
 import i18n from "@/lib/i18n/i18n";
 import { supabase, onLogout, getSession } from "@/src/ui/utils/supabase";
+import { Button } from "./components/ui/button";
 
 export default function LoginButton() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -55,31 +55,34 @@ export default function LoginButton() {
         <>
           <Link href={"/dashboard"}>
             <Button
-              className={"!mr-4 !text-white"}
-              // color={"white"}
-              colorScheme="blue"
-              leftIcon={<AiFillDashboard />}
+              className={"text-blue font-bold !mr-4 rounded-[20px]"}
+              variant="secondary"
             >
-              Dashboard
+              <AiFillDashboard size={16} className="mr-1" />
+              {i18n.t("navbar.dashboard")}
             </Button>
           </Link>
-          <IconButton
+          <Button
+            variant={"ghost"}
             onClick={() => logout()}
-            colorScheme="yellow"
-            variant="outline"
-            title={"Logout"}
-            icon={<AiOutlineLogout />}
-            aria-label={"Logout"}
-          ></IconButton>
+            className={"text-white rounded-[20px] "}
+          >
+            <AiOutlineLogout />
+          </Button>
         </>
       ) : (
-        <Button
-          leftIcon={<AiOutlineUser />}
-          colorScheme="blue"
-          aria-label={"Login"}
-        >
-          <Link href={"/login"}>{i18n.t("session.login")}</Link>
-        </Button>
+        <>
+          <Link href={"/login"}>
+            <Button
+              variant="ghost"
+              aria-label={"Login"}
+              className="text-white rounded-[20px] "
+            >
+              <AiOutlineUser />
+              {i18n.t("session.login")}
+            </Button>
+          </Link>
+        </>
       )}
     </div>
   );

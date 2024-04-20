@@ -6,9 +6,8 @@ import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 import LoginButton from "@/src/ui/LoginButton";
 import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
-import Script from "next/script";
 import Insights from "@/src/ui/components/insights";
-import { Button, IconButton } from "@chakra-ui/react";
+import { Button } from "@/src/ui/components/ui/button";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -32,7 +31,7 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <>
-          <div className={"max-w-4xl container px-2 mx-auto"}>
+          <div className={"max-w-4xl lg:container px-2 mx-auto"}>
             <div className="items-center justify-between flex-col flex mt-8">
               <h1 className="text-5xl font-mono font-semibold">
                 <Link href="/">BitBear🐻</Link>
@@ -41,12 +40,17 @@ export default function RootLayout({
             </div>
             <div
               className={
-                "flex items-center justify-between p-2 pl-6 pr-4 mt-8 rounded-md bg-slate-900"
+                "flex items-center justify-between p-3 pl-6 pr-4 mt-8 rounded-[36px] bg-slate-800"
               }
             >
-              <div className="bg-slate-900">
-                <Link href="/" className={"text-white font-bold "}>
-                  Home
+              <div className="">
+                <Link href="/">
+                  <Button
+                    variant="ghost"
+                    className="text-white font-bold rounded-[20px] hover:bg-opacity-50"
+                  >
+                    Home
+                  </Button>
                 </Link>
               </div>
               <div>
@@ -56,13 +60,13 @@ export default function RootLayout({
               </div>
             </div>
           </div>
-          <div className={"max-w-4xl px-2 container mx-auto"}>
+          <div className={"max-w-4xl px-2 lg:container mx-auto"}>
             <main className="flex flex-col justify-between">{children}</main>
           </div>
           <footer>
             <div
               className={
-                "max-w-4xl px-4 container mx-auto mt-9 text-center text-xs"
+                "max-w-4xl px-4 lg:container mx-auto mt-9 text-center text-xs"
               }
             >
               <div className={"mt-2"}></div>
