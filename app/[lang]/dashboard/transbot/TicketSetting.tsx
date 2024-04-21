@@ -83,7 +83,7 @@ export function TicketSetting(props: Props) {
 
   return (
     <>
-      <div className={"mt-4 p-3 border-2 rounded border-200"}>
+      <div className={"mt-4 p-3 border-2 rounded-md border-200 bg-white"}>
         <div className={"mb-2"}>
           <TooltipProvider>
             <Tooltip>

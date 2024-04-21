@@ -17,7 +17,7 @@ export default async function TransChat(props: Props) {
     <div className={""}>
       <div
         className={
-          "shadow-lg hover:shadow-2xl border-2 transition duration-300 ease-in-out bg-local overflow-hidden w-full md:h-80 xs:h-auto p-8 bg-white rounded-md"
+          "shadow-lg hover:shadow-2xl border-2 transition duration-300 ease-in-out bg-local overflow-hidden w-full md:h-96 xs:h-auto p-8 bg-white rounded-md"
         }
       >
         <div className="md:flex">
@@ -38,7 +38,7 @@ export default async function TransChat(props: Props) {
               {dictionary.product.bot.translate.description}
             </div>
             <div className={"mt-2"}>
-              <select className="select select-bordered select-xs w-full max-w-xs">
+              <select className="select select-bordered select-xs w-full max-w-xs p-2 px-2 border">
                 {languages
                   .filter((_, index) => index != 0)
                   .map((lang) => (
@@ -74,20 +74,20 @@ export default async function TransChat(props: Props) {
                 {dictionary.product.bot.translate.voice_description}
               </div>
             </div>
-            <div
-              className={"mt-2 grid grid-cols-3 gap-3 content-end justify-end"}
-            >
-              <div></div>
-              <div></div>
-              <Button asChild variant="secondary">
-                <Link href={"/dashboard"}>{dictionary.payment.buy}</Link>
-              </Button>
-            </div>
-            <div className="grid content-end justify-end mt-2">
+            <div className="mt-4">
               <h3 className={"font-semibold text-gray-500"}>
                 {dictionary.product.bot.translate.display_price.monthly}{" "}
                 {dictionary.product.bot.translate.display_price.annually}
               </h3>
+            </div>
+            <div
+              className={"mt-4 grid grid-cols-3 gap-3 content-end justify-end"}
+            >
+              <Button asChild>
+                <Link href={"/dashboard"}>{dictionary.payment.buy}</Link>
+              </Button>
+              <div></div>
+              <div></div>
             </div>
           </div>
         </div>

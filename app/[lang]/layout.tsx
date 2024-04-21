@@ -8,6 +8,7 @@ import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
 import Insights from "@/src/ui/components/insights";
 import { Button } from "@/src/ui/components/ui/button";
+import Navbar from "@/src/ui/components/navbar/Navbar";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -29,36 +30,10 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.png" sizes="any" />
       </head>
-      <body className={inter.className}>
+      <body className={inter.className + " bg-neutral-200"}>
         <>
-          <div className={"max-w-4xl lg:container px-2 mx-auto"}>
-            <div className="items-center justify-between flex-col flex mt-8">
-              <h1 className="text-5xl font-mono font-semibold">
-                <Link href="/">BitBear🐻</Link>
-              </h1>
-              <hr />
-            </div>
-            <div
-              className={
-                "flex items-center justify-between p-3 pl-6 pr-4 mt-8 rounded-[36px] bg-slate-800"
-              }
-            >
-              <div className="">
-                <Link href="/">
-                  <Button
-                    variant="ghost"
-                    className="text-white font-bold rounded-[20px] hover:bg-opacity-50"
-                  >
-                    Home
-                  </Button>
-                </Link>
-              </div>
-              <div>
-                <Provider>
-                  <LoginButton />
-                </Provider>
-              </div>
-            </div>
+          <div className={"max-w-4xl lg:container px-2 mx-auto mt-4"}>
+            <Navbar />
           </div>
           <div className={"max-w-4xl px-2 lg:container mx-auto"}>
             <main className="flex flex-col justify-between">{children}</main>

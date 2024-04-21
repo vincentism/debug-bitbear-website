@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  AiFillDashboard,
+  AiOutlineDashboard,
   AiOutlineUser,
   AiOutlineLogout,
 } from "react-icons/ai";
@@ -50,40 +50,44 @@ export default function LoginButton() {
   };
 
   return (
-    <div>
+    <>
+      <div
+        className={
+          "md:border md:border-r-0 md:border-t-0 md:border-b-0 md:border-l-slate-200 md:h-8"
+        }
+      ></div>
       {isAuthenticated ? (
         <>
-          <Link href={"/dashboard"}>
-            <Button
-              className={"text-blue font-bold !mr-4 rounded-[20px]"}
-              variant="secondary"
-            >
-              <AiFillDashboard size={16} className="mr-1" />
-              {i18n.t("navbar.dashboard")}
-            </Button>
+          <Link
+            href={"/dashboard"}
+            className="rounded-lg text-base font-medium text-neutral-600 outline-none ring-zinc-500 hover:text-neutral-500 focus-visible:ring dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-500 dark:focus:outline-none md:py-3 md:text-sm 2xl:text-base"
+          >
+            <AiOutlineDashboard className="mr-1 inline" />
+            {i18n.t("navbar.dashboard")}
           </Link>
-          <Button
-            variant={"ghost"}
+          <Link
+            href={"#"}
             onClick={() => logout()}
-            className={"text-white rounded-[20px] "}
+            className={
+              "rounded-lg text-base font-medium text-neutral-600 outline-none ring-zinc-500 hover:text-neutral-500 focus-visible:ring dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-500 dark:focus:outline-none md:py-3 md:text-sm 2xl:text-base"
+            }
           >
             <AiOutlineLogout />
-          </Button>
+          </Link>
         </>
       ) : (
         <>
-          <Link href={"/login"}>
-            <Button
-              variant="ghost"
-              aria-label={"Login"}
-              className="text-white rounded-[20px] "
-            >
-              <AiOutlineUser />
-              {i18n.t("session.login")}
-            </Button>
+          <Link
+            href={"/login"}
+            className={
+              "rounded-lg text-base font-medium text-neutral-600 outline-none ring-zinc-500 hover:text-neutral-500 focus-visible:ring dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-500 dark:focus:outline-none md:py-3 md:text-sm 2xl:text-base"
+            }
+          >
+            <AiOutlineUser className="mr-1 inline" />
+            {i18n.t("session.login")}
           </Link>
         </>
       )}
-    </div>
+    </>
   );
 }
