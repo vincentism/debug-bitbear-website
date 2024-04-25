@@ -30,7 +30,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.png" sizes="any" />
       </head>
-      <body className={inter.className + " bg-neutral-200"}>
+      <body className={inter.className}>
         <>
           <div className={"max-w-4xl lg:container px-2 mx-auto mt-4"}>
             <Navbar />
