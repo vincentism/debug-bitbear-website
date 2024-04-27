@@ -1,28 +1,27 @@
-"use client";
+import { Metadata, ResolvingMetadata } from "next";
 
-import { useChat } from "ai/react";
+import AIReports from "@/src/ui/product/AIReports";
+import { SubPageTitle } from "@/src/types/constant";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { LangProps } from "@/src/types/props";
 
-export default function Chat() {
-  const { messages, input, handleInputChange, handleSubmit } = useChat({
-    api: "/api/chat/reports",
-  });
+interface Props extends LangProps {}
 
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const dictionary = await getDictionary(params.lang);
+  return {
+    title: SubPageTitle(dictionary.product.ai.reports.name),
+    description: dictionary.product.ai.reports.description,
+  };
+}
+
+export default function Page() {
   return (
-    <div>
-      {messages.map((m) => (
-        <div key={m.id}>
-          {m.role === "user" ? "User: " : "AI: "}
-          {m.content}
-        </div>
-      ))}
-
-      <form onSubmit={handleSubmit}>
-        <input
-          value={input}
-          placeholder="Say something..."
-          onChange={handleInputChange}
-        />
-      </form>
-    </div>
+    <>
+      <AIReports />
+    </>
   );
 }

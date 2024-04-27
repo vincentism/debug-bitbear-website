@@ -3,12 +3,22 @@ import React, { useEffect, useState } from "react";
 import ThemeIcon from "./togger";
 import Provider from "@/src/ui/Provider";
 import LoginButton from "@/src/ui/LoginButton";
+import { LangProps } from "@/src/types/props";
+import { getDictionary } from "@/lib/i18n/dictionary";
 
-export default function Navbar() {
+interface Props extends LangProps {}
+
+export default async function Navbar({ params: { lang } }) {
+  const dictionary = await getDictionary(lang);
+
   const navBarLinks = [
     {
-      name: "Home",
+      name: dictionary.navbar.home,
       url: "/",
+    },
+    {
+      name: dictionary.product.ai.reports.name,
+      url: "/app/reports",
     },
   ];
 

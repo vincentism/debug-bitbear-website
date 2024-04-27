@@ -1,5 +1,6 @@
 {
   "navbar": {
+    "home": "主页",
     "dashboard": "控制台"
   },
   "payment": {
@@ -159,11 +160,12 @@
           "bind_notice_copy": "点击复制"
         }
       }
-    }
-  },
-  "user": {
-    "products": {
-      "bot": "机器人"
+    },
+    "ai": {
+      "reports": {
+        "name": "AI 简报",
+        "description": "通过简短的AI 提示，即可生成一份简报，提高您的工作效率。"
+      }
     }
   }
 }

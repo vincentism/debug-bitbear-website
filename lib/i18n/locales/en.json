@@ -1,5 +1,6 @@
 {
   "navbar": {
+    "home": "Home",
     "dashboard": "Dashboard"
   },
   "payment": {
@@ -158,11 +159,12 @@
           "bind_notice_copy": "Click to copy"
         }
       }
-    }
-  },
-  "user": {
-    "products": {
-      "bot": "Bots"
+    },
+    "ai": {
+      "reports": {
+        "name": "AI Reports",
+        "description": "With a brief AI prompt, you can generate a report to enhance your work efficiency."
+      }
     }
   }
 }

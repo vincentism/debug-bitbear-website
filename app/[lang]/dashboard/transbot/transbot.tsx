@@ -25,7 +25,7 @@ import { AddIcon } from "@chakra-ui/icons";
 import { Badge } from "@/src/ui/components/ui/badge";
 
 export default function Transbot() {
-  useTitle(i18n.t("user.products.bot"));
+  useTitle(i18n.t("product.bot.translate.name"));
   const axios = useAxios();
 
   const { setTab } = useActiveTab();

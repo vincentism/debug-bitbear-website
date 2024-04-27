@@ -1,13 +1,10 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
 import Link from "next/link";
-import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
+import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
-import LoginButton from "@/src/ui/LoginButton";
-import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
 import Insights from "@/src/ui/components/insights";
-import { Button } from "@/src/ui/components/ui/button";
 import Navbar from "@/src/ui/components/navbar/Navbar";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -16,7 +13,7 @@ export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
   params,
 }: {
@@ -33,7 +30,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <>
           <div className={"max-w-4xl lg:container px-2 mx-auto mt-4"}>
-            <Navbar />
+            <Navbar params={params} />
           </div>
           <div className={"max-w-4xl px-2 lg:container mx-auto"}>
             <main className="flex flex-col justify-between">{children}</main>
@@ -60,7 +57,7 @@ export default function RootLayout({
                   Telegram channel
                 </Link>
                 &nbsp;&nbsp;&nbsp;
-                <Link href={"https://twitter.com/moli520"} target={"_blank"}>
+                <Link href={"https://x.com/moli520"} target={"_blank"}>
                   <AiFillTwitterCircle
                     className={"inline-block mr-1"}
                     size={20}

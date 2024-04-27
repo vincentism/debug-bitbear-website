@@ -2,7 +2,7 @@ import React from "react";
 import { AiFillCheckCircle } from "react-icons/ai";
 import Link from "next/link";
 
-import { Locale, getDictionary } from "@/lib/i18n/dictionary";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { Button } from "@/src/ui/components/ui/button";
 
 interface Props {
