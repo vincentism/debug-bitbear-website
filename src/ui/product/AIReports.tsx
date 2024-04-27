@@ -15,8 +15,9 @@ import { Form, FormControl } from "@/src/ui/components/ui/form";
 export default function AIReports() {
   const form = useForm();
 
-  const { messages, input, handleInputChange, handleSubmit } = useChat({
+  const { messages, input, handleInputChange, handleSubmit, data } = useChat({
     api: "/api/chat/reports",
+    streamMode: "stream-data",
   });
 
   return (
