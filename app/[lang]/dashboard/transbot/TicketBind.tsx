@@ -1,22 +1,11 @@
 // 语言支持的文档
 // https://cloud.tencent.com/document/api/551/15619
-import {
-  Badge,
-  Button,
-  Divider,
-  FormControl,
-  Select,
-  Switch,
-  Tooltip,
-  FormLabel,
-  IconButton,
-  CloseButton,
-} from "@chakra-ui/react";
+import { FormControl, Select, Switch } from "@chakra-ui/react";
 import { useRequest } from "ahooks";
 
 import i18n from "@/lib/i18n/i18n";
 import { Time } from "@/src/ui/utils/time";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { useNotice } from "@/src/state/notice";
 import {
@@ -25,7 +14,6 @@ import {
   Ticket,
   TicketBind,
 } from "@/src/ui/components/product/types";
-import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
 import { Label } from "@/src/ui/components/ui/label";
 
 const langSet: {
@@ -203,6 +191,26 @@ const langSet: {
   ms: ["-", "zh", "zh-TW", "en", "tl", "km"],
   ar: ["-", "zh", "zh-TW", "en", "tl", "km"],
   hi: ["-", "en", "tl", "km"],
+  km: [
+    "-",
+    "zh",
+    "zh-TW",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "es",
+    "it",
+    "de",
+    "tr",
+    "tl",
+    "ru",
+    "pt",
+    "vi",
+    "id",
+    "th",
+    "ms",
+  ],
 };
 const langSetKeys = Object.keys(langSet);
 
