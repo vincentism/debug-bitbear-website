@@ -146,7 +146,8 @@
           "th": "Thai",
           "ms": "Malay",
           "ar": "Arabic",
-          "hi": "Hindi"
+          "hi": "Hindi",
+          "km": "Khmer"
         },
         "explanation": {
           "if": "if",
