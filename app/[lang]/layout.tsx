@@ -1,4 +1,5 @@
 import "./globals.css";
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
@@ -6,12 +7,78 @@ import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
 import Insights from "@/src/ui/components/insights";
 import Navbar from "@/src/ui/components/navbar/Navbar";
+import { Title } from "@/src/types/constant";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }
+
+export const metadata: Metadata = {
+  title: {
+    template: `%s | ${Title}`,
+    default: Title,
+  },
+  description:
+    "BitBear Studio is dedicated to developing fun software and services for users worldwide.",
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/en-US",
+      "zh-CN": "/zh-CN",
+    },
+  },
+  icons: {
+    icon: "/favicon.png",
+  },
+  keywords: ["ai", "openai", "telegram", "translator", "bot"],
+  openGraph: {
+    type: "website",
+    locale: "zh-CN",
+    determiner: "a",
+    title: Title,
+    emails: "admin@bitbear.net",
+    siteName: Title,
+    alternateLocale: "en_US",
+    images: "https://assets.bitbear.net/bitbear-ogimage.jpg",
+    url: "https://bitbear.net",
+    countryName: Title,
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@site",
+    creator: "@creator",
+    images: "https://assets.bitbear.net/bitbear-ogimage.jpg",
+  },
+  appleWebApp: {
+    statusBarStyle: "black-translucent",
+    capable: true,
+    title: Title,
+  },
+  formatDetection: {
+    telephone: true,
+    date: true,
+    address: true,
+    email: true,
+    url: true,
+  },
+  creator: Title,
+  publisher: Title,
+  // robots: {
+  //   googleBot: {},
+  // },
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+  },
+  generator: "Next.js",
+  authors: {
+    name: Title,
+    url: "https://bitbear.net",
+  },
+  applicationName: Title,
+};
 
 export default async function RootLayout({
   children,
@@ -24,9 +91,7 @@ export default async function RootLayout({
 
   return (
     <html lang={params.lang} data-theme="light">
-      <head>
-        <link rel="icon" href="/favicon.png" sizes="any" />
-      </head>
+      <head></head>
       <body className={inter.className}>
         <>
           <div className={"max-w-4xl lg:container px-2 mx-auto mt-4"}>

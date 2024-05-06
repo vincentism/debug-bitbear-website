@@ -13,8 +13,10 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const dictionary = await getDictionary(params.lang);
   return {
-    title: SubPageTitle(dictionary.product.ai.reports.name),
+    title: dictionary.product.ai.reports.name,
     description: dictionary.product.ai.reports.description,
+    keywords: ["generate", "reports", "ai", "openai"],
+    category: "ai-reports",
   };
 }
 
