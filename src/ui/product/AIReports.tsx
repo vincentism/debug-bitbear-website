@@ -4,8 +4,6 @@ import { useChat } from "ai/react";
 import { useForm } from "react-hook-form";
 
 import { Card, CardContent } from "@/src/ui/components/ui/card";
-import { useTitle } from "@/src/ui/utils/head";
-import i18n from "@/lib/i18n/i18n";
 import { ScrollArea } from "@/src/ui/components/ui/scroll-area";
 import { Textarea } from "@/src/ui/components/ui/textarea";
 import { Label } from "@/src/ui/components/ui/label";
