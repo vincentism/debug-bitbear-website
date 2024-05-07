@@ -32,7 +32,7 @@ export default async function Navbar({ params: { lang } }) {
 
   return (
     <>
-      <header className="sticky inset-x-0 top-4 z-50 flex w-full flex-wrap text-sm md:flex-nowrap md:justify-start">
+      <header className="sticky inset-x-0 top-4 z-50 flex w-full flex-wrap text-sm md:flex-nowrap md:justify-start max-w-4xl lg:container px-2 mx-auto mt-4">
         <nav
           className="relative mx-2 w-full rounded-[36px] border px-4 py-3 backdrop-blur-md dark:border-neutral-700/40 dark:bg-neutral-800/80 dark:backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-0 lg:px-8 xl:mx-auto shadow-md border-gray-200 bg-slate-50 "
           aria-label="Global"

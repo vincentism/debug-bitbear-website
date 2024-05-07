@@ -94,9 +94,7 @@ export default async function RootLayout({
       <head></head>
       <body className={inter.className}>
         <>
-          <div className={"max-w-4xl lg:container px-2 mx-auto mt-4"}>
-            <Navbar params={params} />
-          </div>
+          <Navbar params={params} />
           <div className={"max-w-4xl px-2 lg:container mx-auto"}>
             <main className="flex flex-col justify-between">{children}</main>
           </div>

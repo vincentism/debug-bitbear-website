@@ -62,7 +62,7 @@ export default function LoginButton() {
             href={"/dashboard"}
             className="rounded-lg text-base font-medium text-neutral-600 outline-none ring-zinc-500 hover:text-neutral-500 focus-visible:ring dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-500 dark:focus:outline-none md:py-3 md:text-sm 2xl:text-base"
           >
-            <AiOutlineDashboard className="mr-1 inline" />
+            <AiOutlineDashboard className="mr-1 mb-1 inline" />
             {i18n.t("navbar.dashboard")}
           </Link>
           <Link
