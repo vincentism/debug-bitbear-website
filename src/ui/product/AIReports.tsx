@@ -1,6 +1,6 @@
 "use client";
 
-import Chat from "@/src/ui/components/ai/chat";
+import Chat from "@/src/ui/components/ai/reports/chat";
 
 export default function AIReports() {
   // const form = useForm();

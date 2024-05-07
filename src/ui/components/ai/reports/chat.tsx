@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { ChatCompletionStream } from "openai/lib/ChatCompletionStream";
 import Markdown from "react-markdown";
+import { useForm } from "react-hook-form";
 import { RequiredActionFunctionToolCall } from "openai/resources/beta/threads/runs/runs";
 import {
   fetchEventSource,
@@ -14,10 +14,16 @@ import { ScrollArea } from "@/src/ui/components/ui/scroll-area";
 import { Textarea } from "@/src/ui/components/ui/textarea";
 import { Label } from "@/src/ui/components/ui/label";
 import { Button } from "@/src/ui/components/ui/button";
-import { Form, FormControl } from "@/src/ui/components/ui/form";
-
-import styles from "./chat.module.css";
-import { useForm } from "react-hook-form";
+import { Form, FormControl, FormItem } from "@/src/ui/components/ui/form";
+import { Input } from "@/src/ui/components/ui/input";
+import { Skeleton } from "@/src/ui/components/ui/skeleton";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/src/ui/components/ui/alert";
+import { LanguageSelector } from "./Language";
+import { RocketIcon } from "@radix-ui/react-icons";
 
 type MessageProps = {
   role: "user" | "assistant" | "code";
@@ -28,7 +34,7 @@ const UserMessage = ({ text }: { text: string }) => {
   return (
     <div
       className={
-        "flex md:max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm ml-auto bg-primary text-primary-foreground"
+        "flex w-fit md:max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm ml-auto bg-primary text-primary-foreground"
       }
     >
       {text}
@@ -40,7 +46,7 @@ const AssistantMessage = ({ text }: { text: string }) => {
   return (
     <div
       className={
-        "flex md:max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm bg-muted"
+        "flex w-fit md:max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm bg-muted"
       }
     >
       <Markdown>{text}</Markdown>
@@ -52,7 +58,7 @@ const CodeMessage = ({ text }: { text: string }) => {
   return (
     <div
       className={
-        "flex md:max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm bg-muted"
+        "flex w-fit md:max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm bg-muted"
       }
     >
       {text.split("\n").map((line, index) => (
@@ -91,6 +97,8 @@ const Chat = ({
   const [userInput, setUserInput] = useState("");
   const [messages, setMessages] = useState([]);
   const [inputDisabled, setInputDisabled] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = React.useState<string>("");
+  const [words, setWords] = React.useState<number>(300);
 
   // automitcally scroll to bottom of chat
   const messagesEndRef = useRef(null);
@@ -120,8 +128,10 @@ const Chat = ({
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        role: "user",
+        // role: "user",
         content: text,
+        language: selectedLanguage,
+        words: words,
       }),
       fetch: (input, init) => {
         const controller = new AbortController();
@@ -176,7 +186,7 @@ const Chat = ({
       ...prevMessages,
       { role: "user", text: userInput },
     ]);
-    setUserInput("");
+    // setUserInput("");
     setInputDisabled(true);
     scrollToBottom();
   };
@@ -262,37 +272,86 @@ const Chat = ({
   };
 
   return (
-    <div>
-      <ScrollArea className="rounded-md border md:px-8 p-4 h-5/6">
-        <div className="space-y-4">
-          {messages.map((m, index) => (
-            <div key={index} className="">
-              <Message key={index} role={m.role} text={m.text} />
+    <div
+      className={"bg-no-repeat bg-cover backdrop-opacity-10"}
+      style={{ backgroundImage: `url("/assets/success.svg")` }}
+    >
+      <ScrollArea className="rounded-md md:px-8 p-4 h-5/6 border-2">
+        {messages.length > 0 ? (
+          <div className="space-y-4">
+            {messages.map((m, index) => (
+              <div key={index} className="">
+                <Message key={index} role={m.role} text={m.text} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className={"flex justify-center"}>
+              <Alert className={"md:w-1/3"}>
+                <RocketIcon className="h-4 w-4" />
+                <AlertTitle>AI简报生成服务!</AlertTitle>
+                <AlertDescription>
+                  输入您的事件背景，我们将为您生成标准的简报，提高工作效率，更多时间陪伴家人和朋友。
+                </AlertDescription>
+              </Alert>
             </div>
-          ))}
-        </div>
+            <Skeleton className="md:w-1/3 h-[50px] rounded-full flex md:max-w-[75%] flex-col gap-2 ml-auto" />
+            <Skeleton className="md:w-1/2 h-[50px] rounded-full flex md:max-w-[75%] flex-col gap-2 bg-muted" />
+          </div>
+        )}
         <div ref={messagesEndRef} />
       </ScrollArea>
 
-      <div className={"flex flex-nowrap flex-row mt-4"}>
+      <div className={"flex flex-nowrap flex-row mt-4 pb-12"}>
         <div className={"md:basis-1/4"}></div>
         <div className={"md:basis-2/4 w-full"}>
           <Card className={"shadow-md pt-4"}>
             <CardContent>
               <Form {...form}>
                 <form onSubmit={handleSubmit}>
-                  <div className="grid w-full gap-2">
-                    <Label htmlFor="input-message">Your Message</Label>
-                    <FormControl>
-                      <Textarea
-                        id="input-message"
-                        value={userInput}
-                        placeholder="简报背景..."
-                        onChange={(e) => setUserInput(e.target.value)}
-                        className="resize-none"
-                      />
-                    </FormControl>
-                    <Button disabled={inputDisabled}>Submit</Button>
+                  <div className="grid grid-cols-2  w-full gap-2">
+                    <FormItem className={"col-span-2"}>
+                      <Label htmlFor="input-message">背景故事</Label>
+                      <FormControl>
+                        <Textarea
+                          id="input-message"
+                          value={userInput}
+                          placeholder="简报背景。事情的背景越清晰丰富，越能帮助您生成符合您预期的简报。如果对结果不满意，您可以在这里不断修改您的预期描述。"
+                          onChange={(e) => setUserInput(e.target.value)}
+                          className="resize-none"
+                          wrap="soft"
+                          rows={5}
+                          required
+                        />
+                      </FormControl>
+                    </FormItem>
+                    <FormItem>
+                      <Label htmlFor="words">字数限制</Label>
+                      <FormControl>
+                        <Input
+                          id="words"
+                          type="number"
+                          defaultValue={words}
+                          placeholder="字数限制"
+                          required
+                          onChange={(e) => {
+                            setWords(Number.parseInt(e.target.value));
+                          }}
+                        />
+                      </FormControl>
+                    </FormItem>
+                    <FormItem>
+                      <Label htmlFor="language">语言</Label>
+                      <div>
+                        <LanguageSelector
+                          onSelect={(val: string) => setSelectedLanguage(val)}
+                        ></LanguageSelector>
+                      </div>
+                    </FormItem>
+                    <Button disabled={inputDisabled} className={"col-span-2"}>
+                      提交
+                    </Button>
                   </div>
                 </form>
               </Form>
