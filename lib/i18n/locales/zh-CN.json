@@ -110,9 +110,9 @@
         "plans": {
           "normal": {
             "label": "normal",
-            "name": "机器翻译",
+            "name": "初级AI翻译",
             "logo": "/logos/tx_fanyi.png",
-            "description": "基于机器翻译，翻译效果不如AI。",
+            "description": "基于中等模型AI翻译，翻译效果不如高级AI。",
             "monthly": "20",
             "annually": "200",
             "format": "¥{{monthly}}/月 ¥{{annually}}/年"

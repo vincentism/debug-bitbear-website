@@ -111,7 +111,7 @@
             "label": "normal",
             "name": "Machine translation",
             "logo": "/logos/tx_fanyi.png",
-            "description": "Based on machine translation, the translation effect is generally average.",
+            "description": "Based on a mid-tier model, the translation is not as effective as that of a high-end AI.",
             "monthly": "2.99",
             "annually": "29.99",
             "format": "${{monthly}}/mo ${{annually}}/yr"
