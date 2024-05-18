@@ -93,7 +93,7 @@ export function TicketSetting(props: Props) {
               <TooltipTrigger asChild>
                 <Progress
                   value={progres}
-                  className="w-[100%]"
+                  className="w-[100%] h-2"
                   getValueLabel={(value, max) => {
                     return `${value}/${max}`;
                   }}
