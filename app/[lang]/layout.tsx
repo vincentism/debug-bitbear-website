@@ -1,13 +1,10 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
 import Link from "next/link";
-import { AiFillHome, AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
+import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
-import LoginButton from "@/src/ui/LoginButton";
-import Provider from "@/src/ui/Provider";
 import { Locale, i18n } from "@/lib/i18n/dictionary";
 import Insights from "@/src/ui/components/insights";
-import { Button } from "@/src/ui/components/ui/button";
 import Navbar from "@/src/ui/components/navbar/Navbar";
 
 const inter = Inter({ subsets: ["latin"] });
