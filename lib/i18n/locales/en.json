@@ -18,7 +18,7 @@
       "usdt_payment_success": "The USDT payment request has been submitted. Due to the nature of the blockchain network, it may take some time to complete the payment."
     }
   },
-  "unit": "$",
+  "unit": "¥",
   "session": {
     "login": "Login",
     "logout": "Logout",
