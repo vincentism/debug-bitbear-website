@@ -8,6 +8,7 @@ import { Locale, i18n } from "@/lib/i18n/dictionary";
 import Insights from "@/src/ui/components/insights";
 import Navbar from "@/src/ui/components/navbar/Navbar";
 import { Title } from "@/src/types/constant";
+import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -89,6 +90,10 @@ export default async function RootLayout({
 }) {
   const year = new Date();
 
+  const CardIcon = ({ src, className }: { src: string; className?: any }) => {
+    return <img src={src} className={cn("h-12", className)}></img>;
+  };
+
   return (
     <html lang={params.lang} data-theme="light">
       <head></head>
@@ -134,6 +139,23 @@ export default async function RootLayout({
                 <span color="muted">
                   Copyright © {year.getFullYear()} BitBear Studio
                 </span>
+              </div>
+
+              <div className="mt-2 flex gap-1 content-start">
+                <div className="grow"></div>
+                <div className="grow-0">
+                  <CardIcon src="/assets/alipay.png" />
+                </div>
+                <div className="grow-0">
+                  <CardIcon src="/assets/mastercard.png" />
+                </div>
+                <div className="grow-0">
+                  <CardIcon src="/assets/visacard.png" />
+                </div>
+                <div className="grow-0">
+                  <CardIcon src="/assets/usdt.png" className={"h-8 mt-2"} />
+                </div>
+                <div className="grow"></div>
               </div>
             </div>
             <div></div>

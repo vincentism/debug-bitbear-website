@@ -17,15 +17,36 @@ export default function Insights() {
         src="https://client.crisp.chat/l.js"
         strategy="lazyOnload"
       />
-      {/* cloudflare insights */}
-      <script
-        defer
-        src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "58f34c2803b249e7a010b8bc64951c9d"}'
-      ></script>
 
       {/* lemonsqueezy payment */}
       <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+
+      {/* Google tag (gtag.js) */}
+      <script
+        async
+        src="https://www.googletagmanager.com/gtag/js?id=G-YH3QVGBDT8"
+      ></script>
+      <Script
+        id="google-as"
+        dangerouslySetInnerHTML={{
+          __html: `window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-YH3QVGBDT8');`,
+        }}
+      />
+
+      {/* clarity */}
+      <Script
+        id="clarity"
+        dangerouslySetInnerHTML={{
+          __html: `(function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "mg2ka1n5c6");`,
+        }}
+      ></Script>
     </>
   );
 }

@@ -91,7 +91,7 @@ export function Payment(props: Props) {
         .then((resp) => {
           switch (payment) {
             case paymentEnum.Alipay:
-              window.open(resp.data.data.pay_url, "_blank");
+              location.href = resp.data.data.pay_url;
               break;
             case paymentEnum.Lemonsqueezy:
               //@ts-ignore 通过js引入，忽略类型检查
