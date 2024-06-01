@@ -25,6 +25,10 @@ import {
 import { LanguageSelector } from "./Language";
 import { RocketIcon } from "@radix-ui/react-icons";
 
+import { getSession } from "@/src/ui/utils/supabase";
+import { useNotice } from "@/src/state/notice";
+import { useAxios } from "@/src/ui/utils/useAxios";
+
 type MessageProps = {
   role: "user" | "assistant" | "code";
   text: string;
@@ -100,6 +104,10 @@ const Chat = ({
   const [selectedLanguage, setSelectedLanguage] = React.useState<string>("");
   const [words, setWords] = React.useState<number>(300);
 
+  const axios = useAxios();
+
+  const { sendNotice } = useNotice();
+
   // automitcally scroll to bottom of chat
   const messagesEndRef = useRef(null);
   const scrollToBottom = () => {
@@ -109,17 +117,12 @@ const Chat = ({
     scrollToBottom();
   }, [messages]);
 
-  // create a new threadID when chat component created
-  // useEffect(() => {
-  //   const createThread = async () => {
-  //     const res = await fetch(`/api/assistants/threads`, {
-  //       method: "POST",
-  //     });
-  //     const data = await res.json();
-  //     setThreadId(data.threadId);
-  //   };
-  //   createThread();
-  // }, []);
+  const [loged, setLoged] = React.useState<boolean>(false);
+  getSession().then((session) => {
+    if (session) setLoged(true);
+  });
+
+  const controller = new AbortController();
 
   const sendMessage = async (text) => {
     await fetchEventSource(`/api/chat/reports`, {
@@ -128,17 +131,29 @@ const Chat = ({
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        // role: "user",
         content: text,
         language: selectedLanguage,
         words: words,
       }),
+      signal: controller.signal,
       fetch: (input, init) => {
-        const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 30000); // 30s timeout
-        return fetch(input, { ...init, signal: controller.signal }).finally(
-          () => clearTimeout(timeoutId)
-        );
+
+        return fetch(input, { ...init, signal: controller.signal })
+          .then(async (resp) => {
+            if (resp.status > 300) {
+              const value = await resp.json();
+              const msg = value?.msg;
+              const code = value?.code;
+              sendNotice({
+                title: code + ":" + msg,
+                status: "error",
+              });
+              controller.abort();
+            }
+            return resp;
+          })
+          .finally(() => clearTimeout(timeoutId));
       },
       async onopen(res) {
         if (
@@ -180,6 +195,14 @@ const Chat = ({
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!loged) {
+      sendNotice({
+        title: "请先登陆账号",
+        status: "error",
+      });
+      return;
+    }
+
     if (!userInput.trim()) return;
     sendMessage(userInput);
     setMessages((prevMessages) => [
@@ -187,7 +210,7 @@ const Chat = ({
       { role: "user", text: userInput },
     ]);
     // setUserInput("");
-    setInputDisabled(true);
+    // setInputDisabled(true);
     scrollToBottom();
   };
 
@@ -317,7 +340,11 @@ const Chat = ({
                         <Textarea
                           id="input-message"
                           value={userInput}
-                          placeholder="简报背景。事情的背景越清晰丰富，越能帮助您生成符合您预期的简报。如果对结果不满意，您可以在这里不断修改您的预期描述。"
+                          placeholder={
+                            "简报背景。事情的背景越清晰丰富，越能帮助您生成符合您预期的简报。如果对结果不满意，您可以在这里不断修改您的预期描述。\n" +
+                            "例如：\n" +
+                            "今天中国银行深圳福田支行在社区举办了一次活动，主要是帮助老人避免电信诈骗。模拟电诈场景，并发放了礼物。"
+                          }
                           onChange={(e) => setUserInput(e.target.value)}
                           className="resize-none"
                           wrap="soft"
@@ -332,11 +359,16 @@ const Chat = ({
                         <Input
                           id="words"
                           type="number"
-                          defaultValue={words}
+                          // defaultValue={words}
+                          value={words}
                           placeholder="字数限制"
                           required
                           onChange={(e) => {
-                            setWords(Number.parseInt(e.target.value));
+                            let val = e.target.valueAsNumber;
+                            if (val > 1000) {
+                              val = 1000;
+                            }
+                            setWords(val);
                           }}
                         />
                       </FormControl>

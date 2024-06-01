@@ -167,5 +167,10 @@
         "description": "With a brief AI prompt, you can generate a report to enhance your work efficiency."
       }
     }
+  },
+  "user": {
+    "products": {
+      "bot": "Bots"
+    }
   }
 }

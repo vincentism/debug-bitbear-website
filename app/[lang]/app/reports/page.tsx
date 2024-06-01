@@ -1,7 +1,6 @@
 import { Metadata, ResolvingMetadata } from "next";
 
 import AIReports from "@/src/ui/product/AIReports";
-import { SubPageTitle } from "@/src/types/constant";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { LangProps } from "@/src/types/props";
 
