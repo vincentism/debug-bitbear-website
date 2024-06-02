@@ -117,9 +117,11 @@ const Chat = ({
     scrollToBottom();
   }, [messages]);
 
+  let accessToken = "";
   const [loged, setLoged] = React.useState<boolean>(false);
   getSession().then((session) => {
     if (session) setLoged(true);
+    accessToken = session.access_token;
   });
 
   const controller = new AbortController();
@@ -129,6 +131,7 @@ const Chat = ({
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({
         content: text,
