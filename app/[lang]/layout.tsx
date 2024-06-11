@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Link from "next/link";
+import Script from "next/script";
 import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
 import { Locale, i18n } from "@/lib/i18n/dictionary";
@@ -96,7 +97,19 @@ export default async function RootLayout({
 
   return (
     <html lang={params.lang} data-theme="light">
-      <head></head>
+      <head>
+        {/* clarity */}
+        <Script
+          id="clarity"
+          dangerouslySetInnerHTML={{
+            __html: `(function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "mg2ka1n5c6");`,
+          }}
+        ></Script>
+      </head>
       <body className={inter.className}>
         <>
           <Navbar params={params} />
