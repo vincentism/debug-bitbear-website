@@ -35,6 +35,8 @@ import {
   AiOutlineStar,
 } from "react-icons/ai";
 import i18n from "@/lib/i18n/i18n";
+import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
+import { cn } from "@/lib/utils";
 
 interface Props {
   title: string;
@@ -76,99 +78,40 @@ export default function BuyBotDialog(props: Props) {
         open={open}
         onOpenDialog={(op: boolean) => setOpen(op)}
       >
-        <Tabs
-          defaultValue={"normal"}
-          className="w-full"
+        <h3 className={" font-bold"}>{i18n.t("payment.which_one")}</h3>
+        <RadioGroup
+          defaultValue="normal"
           onValueChange={(val) => {
             setPlanValue(val);
           }}
+          value={planValue}
         >
-          <TabsList className="grid w-full grid-cols-4">
-            {Object.entries(props.plans).map((plan) => (
-              <TabsTrigger key={plan[0]} value={plan[1].label}>
-                {plan[1].name}
-                {plan[1].name.includes("AI") ? " 🎉" : ""}
-              </TabsTrigger>
-            ))}
-          </TabsList>
           {Object.entries(props.plans).map((plan) => (
-            <TabsContent
-              key={`tab-${plan[1].label}`}
-              value={plan[1].label}
-              className={"border rounded-md"}
+            <div
+              className={cn(
+                "items-top flex space-x-2 mt-2 !border rounded-sm p-2 cursor-pointer",
+                planValue == plan[0] ? "bg-slate-200" : ""
+              )}
+              key={plan[0]}
+              onClick={() => setPlanValue(plan[0])}
             >
-              <Table>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="p-2 w-1/2">
-                      {i18n.t("product.bot.translate.plan.translation_level")}
-                    </TableCell>
-                    <TableCell className="p-2">
-                      {gradeStars(plan[1].metadata.grade)}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="p-2">
-                      {i18n.t("product.common.monthly")}
-                    </TableCell>
-                    <TableCell className="p-2">
-                      ¥{plan[1].monthly.rmb} / ${plan[1].monthly.usd}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="p-2">
-                      {i18n.t("product.common.annually")}
-                    </TableCell>
-                    <TableCell className="p-2">
-                      ¥{plan[1].annually.rmb} / ${plan[1].annually.usd}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="p-2">
-                      {i18n.t("product.bot.translate.plan.group_binding_limit")}
-                    </TableCell>
-                    <TableCell className="p-2">
-                      {plan[1].metadata.limit.max_group}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="p-2">
-                      {i18n.t(
-                        "product.bot.translate.plan.monthly_translation_limit"
-                      )}
-                    </TableCell>
-                    <TableCell className="p-2">
-                      {plan[1].metadata.limit.monthly_max_unicode / 10000}W
-                      &nbsp;{i18n.t("product.bot.translate.plan.bytes")}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="p-2">
-                      {i18n.t(
-                        "product.bot.translate.plan.speech_to_text_translation"
-                      )}
-                    </TableCell>
-                    <TableCell className="p-2">
-                      {plan[1].metadata.limit.tts_trans ? (
-                        <AiOutlineCheck />
-                      ) : (
-                        <AiOutlineClose />
-                      )}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="p-2">
-                      {i18n.t("product.bot.translate.plan.daily_ads")}
-                    </TableCell>
-                    <TableCell className="p-2">
-                      <AiOutlineClose />
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </TabsContent>
+              <RadioGroupItem
+                value={plan[0]}
+                id={"plan-" + plan[0]}
+                className={"mt-1"}
+              />
+              <div>
+                <Label htmlFor={"plan-" + plan[0]}>
+                  {plan[1].name}
+                  {plan[1].label.endsWith("openai") ? " 🎉🎉" : ""}
+                </Label>
+                <p className="text-sm text-muted-foreground">
+                  {plan[1].description}
+                </p>
+              </div>
+            </div>
           ))}
-        </Tabs>
+        </RadioGroup>
 
         <Divider className="mt-4 mb-4" />
         <div className={"!text-sm"}>

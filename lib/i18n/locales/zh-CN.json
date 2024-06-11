@@ -4,8 +4,8 @@
     "dashboard": "控制台"
   },
   "payment": {
-    "plan": "计划",
-    "which_one": "",
+    "plan": "套餐",
+    "which_one": "选择套餐",
     "lemonsqueezy_label": "在线支付（信用卡/支付宝/微信）",
     "alipay_label": "支付宝",
     "alipay_payment_label": "支付宝支付",

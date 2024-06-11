@@ -5,6 +5,7 @@
   },
   "payment": {
     "plan": "Plan",
+    "which_one": "Choice plan",
     "lemonsqueezy_label": "PayNow(CreditCard/Alipay/Wechat)",
     "alipay_label": "Use Alipay to pay",
     "alipay_payment_label": "Aliapy pay",
