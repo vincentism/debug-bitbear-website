@@ -110,7 +110,7 @@
         "plans": {
           "normal": {
             "label": "normal",
-            "name": "初级AI翻译",
+            "name": "机器翻译",
             "logo": "/logos/tx_fanyi.png",
             "description": "基于中等模型AI翻译，翻译效果不如高级AI。",
             "monthly": "20",
