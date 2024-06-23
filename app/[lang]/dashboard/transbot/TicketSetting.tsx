@@ -24,13 +24,6 @@ import i18n from "@/lib/i18n/i18n";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { useNotice } from "@/src/state/notice";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/src/ui/components/ui/tooltip";
-import { Progress } from "@/src/ui/components/ui/progress";
 
 interface Props {
   product: Product;
@@ -78,30 +71,9 @@ export function TicketSetting(props: Props) {
     });
   };
 
-  const progres =
-    (ticket.used.used / ticket.plan.limit.monthly_max_unicode) * 100;
-
   return (
     <>
       <div className={"mt-4 p-3 border-2 rounded-md border-200 bg-white"}>
-        <div className={"mb-2"}>
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipContent>
-                <p>{i18n.t("product.common.remaining_quota")}</p>
-              </TooltipContent>
-              <TooltipTrigger asChild>
-                <Progress
-                  value={progres}
-                  className="w-[100%] h-2"
-                  getValueLabel={(value, max) => {
-                    return `${value}/${max}`;
-                  }}
-                />
-              </TooltipTrigger>
-            </Tooltip>
-          </TooltipProvider>
-        </div>
         <div className="flex flex-col">
           <div className={"flex"}>
             <div className={null}>
