@@ -15,6 +15,11 @@ import { Button } from "./components/ui/button";
 export default function LoginButton() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     getSession()
@@ -84,7 +89,7 @@ export default function LoginButton() {
             }
           >
             <AiOutlineUser className="mr-1 inline" />
-            {i18n.t("session.login")}
+            {isClient ? i18n.t("session.login") : "Login"}
           </Link>
         </>
       )}
