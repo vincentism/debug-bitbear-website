@@ -1,4 +1,8 @@
 {
+  "common_no_groups_available": "无任何群组",
+  "common_no_groups_added": "点击下方「将机器人添加到群聊」按钮完成添加。",
+  "common_add_group": "将机器人添加到群聊",
+
   "navbar": {
     "home": "主页",
     "dashboard": "控制台"
