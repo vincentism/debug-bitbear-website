@@ -59,7 +59,7 @@ export function useAxios() {
           router.push("/login");
         } else {
           sendNotice({
-            title: response.data.msg,
+            title: response?.data?.msg || 'Unknow Error',
             status: "error",
           });
         }
