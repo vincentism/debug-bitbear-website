@@ -101,7 +101,7 @@ export function Payment(props: Props) {
         })
         .catch((err) => {
           sendNotice({
-            title: err,
+            title: err?.message || "Unknow Error",
             status: "error",
           });
         });
