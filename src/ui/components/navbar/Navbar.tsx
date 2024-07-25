@@ -16,10 +16,10 @@ export default async function Navbar({ params: { lang } }) {
       name: dictionary.navbar.home,
       url: "/",
     },
-    {
-      name: dictionary.product.ai.reports.name,
-      url: "/app/reports",
-    },
+    // {
+    //   name: dictionary.product.ai.reports.name,
+    //   url: "/app/reports",
+    // },
   ];
 
   const BrandLogo = () => {
