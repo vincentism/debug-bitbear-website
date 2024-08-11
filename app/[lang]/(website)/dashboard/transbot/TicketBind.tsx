@@ -38,6 +38,7 @@ const langSet: {
     "th",
     "ms",
     "km",
+    "hi",
   ],
   "zh-TW": [
     "-",
@@ -77,6 +78,7 @@ const langSet: {
     "th",
     "ms",
     "km",
+    "hi",
   ],
   tl: [
     "-",
@@ -97,6 +99,7 @@ const langSet: {
     "th",
     "ms",
     "km",
+    "hi",
   ],
   ja: ["-", "zh", "zh-TW", "en", "ko", "tl", "km"],
   ko: ["-", "zh", "zh-TW", "en", "ja", "tl", "km"],
@@ -190,7 +193,7 @@ const langSet: {
   th: ["-", "zh", "zh-TW", "en", "tl", "km"],
   ms: ["-", "zh", "zh-TW", "en", "tl", "km"],
   ar: ["-", "zh", "zh-TW", "en", "tl", "km"],
-  hi: ["-", "en", "tl", "km"],
+  hi: ["-", "en", "tl", "km", "zh"],
   km: [
     "-",
     "zh",
@@ -210,6 +213,7 @@ const langSet: {
     "id",
     "th",
     "ms",
+    "hi",
   ],
 };
 const langSetKeys = Object.keys(langSet);
