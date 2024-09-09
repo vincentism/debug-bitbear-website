@@ -169,7 +169,7 @@ export function Payment(props: Props) {
           {i18n.t("payment.alipay_payment_label")}
         </Button>
 
-        <Tooltip label="Credit card / Alipay / WeChat">
+        {/* <Tooltip label="Credit card / Alipay / WeChat">
           <Button
             isDisabled={
               temporaryDisable || isDigitalCurrency || session === null
@@ -184,7 +184,7 @@ export function Payment(props: Props) {
           >
             {i18n.t("payment.lemonsqueezy_label")}
           </Button>
-        </Tooltip>
+        </Tooltip> */}
       </div>
     </>
   );
