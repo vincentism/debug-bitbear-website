@@ -1,4 +1,5 @@
-// `app/page.tsx` is the UI for the `/` URL
-export default function Page() {
-  return <h1>Hello, Home page!</h1>;
+"use client";
+
+export default function Page({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

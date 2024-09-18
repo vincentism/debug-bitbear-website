@@ -11,7 +11,6 @@ import { TicketBind } from "@/src/ui/components/product/types";
 import ConfirmDialog from "@/src/ui/components/ConfirmDialog";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { Badge } from "@/src/ui/components/ui/badge";
-import Image from "next/image";
 
 interface Props {
   bind: TicketBind;

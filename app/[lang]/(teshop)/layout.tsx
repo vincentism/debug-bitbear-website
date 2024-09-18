@@ -1,3 +1,7 @@
+"use client";
+
+import "../../globals.css";
+
 export default function RootLayout({
   children,
 }: {
@@ -5,8 +9,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head></head>
       <body>
-        <main>{children}hello</main>
+        <script src="https://telegram.org/js/telegram-web-app.js"></script>
+        <main>{children}</main>
       </body>
     </html>
   );

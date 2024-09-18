@@ -1,4 +1,8 @@
 {
+  "common_no_groups_available": "Not available groups",
+  "common_no_groups_added": "tap the \"Add bot to group chat\" button below to add.",
+  "common_add_group": "Add bot to group chat",
+
   "navbar": {
     "home": "Home",
     "dashboard": "Dashboard"
