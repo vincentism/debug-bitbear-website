@@ -121,7 +121,7 @@ export default function GroupPage({ params }: { params: { group: number } }) {
 
         <div className="space-y-4 mt-6">
           <Button
-            variant="outline"
+            variant="destructive"
             className="w-full justify-between text-left"
             onClick={() => {}}
           >
