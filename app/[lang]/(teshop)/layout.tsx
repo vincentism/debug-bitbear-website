@@ -1,6 +1,7 @@
 "use client";
 
 import "../../globals.css";
+import Script from "next/script";
 
 export default function RootLayout({
   children,
@@ -11,7 +12,11 @@ export default function RootLayout({
     <html lang="en">
       <head></head>
       <body>
-        <script src="https://telegram.org/js/telegram-web-app.js"></script>
+        <Script
+          src="https://telegram.org/js/telegram-web-app.js"
+          strategy="beforeInteractive"
+        />
+
         <main>{children}</main>
       </body>
     </html>
