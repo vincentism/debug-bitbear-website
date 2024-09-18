@@ -110,14 +110,20 @@ export default function PlanPage() {
           <span className="inline-block truncate ">当前套餐</span>
         </h1>
       </div>
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle>{plan.name}</CardTitle>
-          <CardDescription>到期时间: {plan.expiryDate}</CardDescription>
+      <Card className="mb-6 bg-gradient-to-br from-white to-gray-100 shadow-lg border border-gray-200">
+        <CardHeader className="bg-opacity-60 backdrop-filter backdrop-blur-sm">
+          <CardTitle className="text-2xl font-bold text-gray-800">
+            {plan.name}
+          </CardTitle>
+          <CardDescription className="text-gray-600">
+            到期时间: {plan.expiryDate}
+          </CardDescription>
         </CardHeader>
-        <CardContent>
-          <span className="text-sm text-gray-500">
-            已绑定群: {plan.usage.used}/{plan.usage.total}
+        <CardContent className=" bg-opacity-70">
+          <span className="text-sm text-gray-700 font-medium">
+            已绑定群:{" "}
+            <span className="font-bold text-blue-600">{plan.usage.used}</span>/
+            <span className="text-gray-500">{plan.usage.total}</span>
           </span>
         </CardContent>
       </Card>
