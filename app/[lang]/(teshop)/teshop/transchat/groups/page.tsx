@@ -86,7 +86,7 @@ export default function GroupsPage() {
         {groups.map((group) => (
           <li key={group.id}>
             <Link
-              href={`/group/${group.id}`}
+              href={`/teshop/transchat/groups/${group.id}`}
               className="flex items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200"
             >
               <img
@@ -97,20 +97,7 @@ export default function GroupsPage() {
                 className="rounded-full"
               />
               <span className="flex-grow ml-4 text-lg">{group.name}</span>
-              <svg
-                className="w-6 h-6 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
+              <ChevronRight className="h-6 w-6 inline" />
             </Link>
           </li>
         ))}
