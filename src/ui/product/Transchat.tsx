@@ -11,7 +11,8 @@ interface Props {
 
 export default async function TransChat(props: Props) {
   const dictionary = await getDictionary(props.lang);
-  const languages = Object.values(dictionary?.product.bot.translate.lang);
+  const languages =
+    dictionary && Object.values(dictionary?.product.bot.translate.lang);
 
   return (
     <div className={""}>

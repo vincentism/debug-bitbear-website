@@ -13,7 +13,7 @@ export default async function Navbar({ params: { lang } }) {
 
   const navBarLinks = [
     {
-      name: dictionary.navbar.home,
+      name: dictionary?.navbar.home,
       url: "/",
     },
     // {
