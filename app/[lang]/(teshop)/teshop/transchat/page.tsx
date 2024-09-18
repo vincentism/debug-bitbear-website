@@ -53,7 +53,10 @@ export default function Page() {
   }
 
   const list = data.map((item) => (
-    <a className="w-full rounded-xl border bg-card text-card-foreground shadow p-2 hover:bg-slate-300/20 flex items-center justify-between">
+    <a
+      key={item.id}
+      className="w-full rounded-xl border bg-card text-card-foreground shadow p-2 hover:bg-slate-300/20 flex items-center justify-between"
+    >
       <div className="flex items-center space-x-4">
         <Avatar>
           <AvatarImage src="/placeholder-user.jpg" />
