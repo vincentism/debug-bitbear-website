@@ -10,6 +10,7 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
+import { useRouter } from "next/navigation";
 
 interface Plan {
   id: number;
@@ -25,6 +26,7 @@ interface Plan {
 export default function PlansPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   var data: Plan[] = [
     {
@@ -87,7 +89,13 @@ export default function PlansPage() {
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">我的套餐</h1>
-        <Button variant="outline" size="sm">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            router.push("/teshop/transchat/plans/checkout");
+          }}
+        >
           <Plus className="mr-2 h-4 w-4" /> 购买套餐
         </Button>
       </div>

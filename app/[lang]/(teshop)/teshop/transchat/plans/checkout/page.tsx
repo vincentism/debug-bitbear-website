@@ -28,7 +28,7 @@ interface Plan {
   features: PlanFeature[];
 }
 
-export default function PurchasePage() {
+export default function CheckoutPage() {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
@@ -99,7 +99,7 @@ export default function PurchasePage() {
           <a onClick={() => router.back()} className="absolute left-4">
             <ChevronLeft className="h-6 w-6 inline" />
           </a>
-          <span className="inline-block truncate ">套餐详情</span>
+          <span className="inline-block truncate ">购买套餐</span>
         </h1>
       </div>
 

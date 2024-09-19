@@ -106,13 +106,25 @@ export default function GroupPage({ params }: { params: { group: number } }) {
           <div className="flex justify-between items-center p-4 bg-white shadow">
             <span className="text-sm font-medium text-gray-500">退出套餐</span>
             <span className="text-sm font-semibold">
-              <Unlink className="h-4 w-4" />
+              <Button
+                variant="default"
+                size="sm"
+                onClick={() => console.log("退出套餐")}
+              >
+                <Unlink className="h-4 w-4" />
+              </Button>
             </span>
           </div>
           <div className="flex justify-between items-center p-4 bg-white shadow">
             <span className="text-sm font-medium text-gray-500">加入套餐</span>
             <span className="text-sm font-semibold">
-              <LinkIcon className="h-4 w-4" />
+              <Button
+                variant="default"
+                size="sm"
+                onClick={() => console.log("加入套餐")}
+              >
+                <LinkIcon className="h-4 w-4" />
+              </Button>
             </span>
           </div>
 

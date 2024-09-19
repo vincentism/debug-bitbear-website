@@ -10,6 +10,7 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
+import { Skeleton } from "@/src/ui/components/ui/skeleton";
 
 interface Group {
   id: number;
@@ -58,8 +59,25 @@ export default function GroupsPage() {
   }, []);
 
   if (loading) {
+    // 骨架
     return (
-      <div className="flex justify-center items-center h-screen">加载中...</div>
+      <div className="container mx-auto px-4 py-8">
+        <div className="flex justify-between items-center mb-6">
+          <Skeleton className="h-8 w-32" />
+          <Skeleton className="h-8 w-24" />
+        </div>
+        <ul className="space-y-4">
+          {[1, 2, 3].map((index) => (
+            <li key={index}>
+              <div className="flex items-center p-4 bg-white rounded-lg shadow">
+                <Skeleton className="w-12 h-12 rounded-full" />
+                <Skeleton className="flex-grow ml-4 h-6 w-32" />
+                <Skeleton className="h-6 w-6" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     );
   }
 
