@@ -16,6 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  console.log("------", pathname);
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
@@ -28,8 +29,8 @@ export default function RootLayout({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center p-2 rounded-lg transition-colors duration-200 ${
-                  pathname === item.href
+                className={`flex flex-col items-center p-2 px-6 rounded-lg transition-colors duration-200 ${
+                  pathname.includes(item.href)
                     ? "bg-gray-800 text-blue-400"
                     : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
                 }`}

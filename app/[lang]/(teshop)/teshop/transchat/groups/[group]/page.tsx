@@ -19,8 +19,6 @@ export default function GroupPage({ params }: { params: { group: number } }) {
   const groupId = params.group;
   const [loading, setLoading] = useState(true);
 
-  console.info(groupId);
-
   const group = {
     id: 1,
     name: "群聊名称实力对抗肌肤实力对抗肌肤",
