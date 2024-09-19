@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Loading from "./loading";
 import { useRouter } from "next/navigation";
 import {
@@ -17,6 +17,8 @@ import { Button } from "@/src/ui/components/ui/button";
 export default function GroupPage({ params }: { params: { group: number } }) {
   const router = useRouter();
   const groupId = params.group;
+  const [loading, setLoading] = useState(true);
+
   console.info(groupId);
 
   const group = {
@@ -38,6 +40,30 @@ export default function GroupPage({ params }: { params: { group: number } }) {
       expire: "2024-01-01",
     },
   };
+
+  useEffect(() => {
+    // 模拟从后端获取数据
+    const fetchGroups = async () => {
+      try {
+        // 这里应替换为实际的API调用
+        // const response = await fetch("/api/groups");
+        // const data = await response.json();
+        // setGroups(data);
+      } catch (error) {
+        console.error("Failed to fetch groups:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchGroups();
+  }, []);
+
+  // 如果 loding 则显示 loading
+  if (loading) {
+    // 骨架
+    return <Loading />;
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">

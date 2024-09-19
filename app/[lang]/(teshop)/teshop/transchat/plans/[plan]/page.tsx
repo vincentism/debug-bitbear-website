@@ -138,7 +138,10 @@ export default function PlanPage() {
         <Card key={plan.id} className="mb-4">
           <CardContent className="flex items-center justify-between p-4">
             <div className="flex items-center flex-grow">
-              <Link href={`/groups/${plan.id}`} className="flex items-center">
+              <Link
+                href={`/teshop/transchat/groups/${plan.id}`}
+                className="flex items-center"
+              >
                 <img
                   src={plan.avatar}
                   alt={`${plan.name} avatar`}
