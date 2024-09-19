@@ -13,6 +13,7 @@ import {
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
 import { ChevronLeft, ChevronRight, Plus, Unlink } from "lucide-react";
 import Link from "next/link";
+import ChoiceGroup from "./choice_group";
 
 interface BoundGroup {
   id: number;
@@ -129,10 +130,12 @@ export default function PlanPage() {
       </Card>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-semibold">绑定的群聊</h2>
-        <Button variant="outline" size="sm">
-          <Plus className="h-4 w-4 mr-2" />
-          绑定群
-        </Button>
+        <ChoiceGroup onChoice={() => {}}>
+          <Button variant="outline" size="sm" onClick={() => {}}>
+            <Plus className="h-4 w-4 mr-2" />
+            绑定群
+          </Button>
+        </ChoiceGroup>
       </div>
       {plan.boundGroups.map((plan) => (
         <Card key={plan.id} className="mb-4">
