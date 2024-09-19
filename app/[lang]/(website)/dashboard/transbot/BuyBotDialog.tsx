@@ -41,7 +41,7 @@ import { cn } from "@/lib/utils";
 interface Props {
   title: string;
   product: Product;
-  plans: Plan;
+  plans: Plan[];
 }
 
 export default function BuyBotDialog(props: Props) {

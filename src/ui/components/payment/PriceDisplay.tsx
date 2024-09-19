@@ -6,14 +6,14 @@ import i18n from "@/lib/i18n/i18n";
 
 interface Props {
   product: Product;
-  plans: Plan;
+  plans: Plan[];
   selectedPlan: string;
   selectedPeriod: string;
 }
 
 export function PriceDisplay(props: Props) {
   const { t } = useTranslation();
-  const plan = props.plans[props.selectedPlan];
+  const plan = props.plans.find((plan) => plan.label == props.selectedPlan);
 
   var rmb = "0";
   var usd = "0";

@@ -20,7 +20,7 @@ import {
 interface Props {
   ticket: Ticket;
   product: Product;
-  plans: Plan;
+  plans: Plan[];
 }
 
 export default function RenewDialog(props: Props) {

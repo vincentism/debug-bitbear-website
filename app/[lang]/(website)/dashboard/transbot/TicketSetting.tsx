@@ -28,7 +28,7 @@ import { useNotice } from "@/src/state/notice";
 interface Props {
   product: Product;
   ticket: Ticket;
-  plans: Plan;
+  plans: Plan[];
   onDelete: (ticketID: number) => void;
 }
 

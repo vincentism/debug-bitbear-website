@@ -37,7 +37,7 @@ interface Props {
   paymentAction: paymentActionEnum; // 购买还是续费
   defaultPayment: paymentEnum; // 默认支付方式
   product: Product; // 产品
-  plans: Plan;
+  plans: Plan[];
   selectedPlan: string; // 选择的套餐
   selectedPeriod: string; // 选择的周期
   ticket?: Ticket; // 续费时需要传入ticket

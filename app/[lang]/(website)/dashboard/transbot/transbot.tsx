@@ -45,7 +45,7 @@ export default function Transbot() {
     data: plans,
     error: plansError,
     isLoading: plansIsLoading,
-  } = useSWR<Result<Plan>>(`/api/goods/TransChat/plans`, (url: string) =>
+  } = useSWR<Result<Plan[]>>(`/api/goods/TransChat/plans`, (url: string) =>
     axios()
       .then((ax) => ax.get(url))
       .then((res) => res.data)
@@ -55,7 +55,7 @@ export default function Transbot() {
   // if (ticketIsLoading) return <div>loading...</div>;
   if (plansError) return <div>failed to load</div>;
   if (plansIsLoading) return <div>loading...</div>;
-  delete plans.data.trial; // 删除试用版
+  plans.data = plans.data.filter((plan) => plan.free);
 
   const products: Product[] = [
     {
@@ -96,7 +96,7 @@ export default function Transbot() {
         </div>
       ),
       actions: {
-        buy: function (product: Product, plans: Plan) {
+        buy: function (product: Product, plans: Plan[]) {
           return (
             <>
               <BuyBotDialog
@@ -123,7 +123,7 @@ export default function Transbot() {
             </>
           );
         },
-        renew: function (product: Product, ticket: Ticket, plans: Plan) {
+        renew: function (product: Product, ticket: Ticket, plans: Plan[]) {
           return (
             <>
               <RenewDialog
@@ -213,7 +213,7 @@ export default function Transbot() {
                 </div>
                 <div className="mt-4 flex justify-between">
                   <div className="text-sm text-gray-500"></div>
-                  {product.actions.buy(product, plans?.data)}
+                  {product.actions.buy(product, plans.data)}
                 </div>
               </div>
             </CardContent>
@@ -224,7 +224,7 @@ export default function Transbot() {
               key={"ticket-" + ticket.id}
               ticket={ticket}
               product={product}
-              plans={plans?.data}
+              plans={plans.data}
               onDelete={(ticketID) => {}}
             />
           ))}
