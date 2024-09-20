@@ -1,8 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
-import { Button } from "@/src/ui/components/ui/button";
 import {
   Card,
   CardContent,
@@ -20,7 +18,8 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 
-import { usePlans } from "./@service";
+import { usePlans, Plan } from "./@service";
+import PaymentModal from "./pay";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -33,11 +32,6 @@ export default function CheckoutPage() {
   if (isLoading || !plans) {
     return <Loading />;
   }
-
-  const handlePurchase = () => {
-    // 处理购买逻辑
-    // console.log("Purchase plan:", plans?);
-  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -121,9 +115,7 @@ export default function CheckoutPage() {
             </ul>
           </CardContent>
           <CardFooter>
-            <Button className="w-full" onClick={handlePurchase}>
-              购买
-            </Button>
+            <PaymentModal plan={plan} />
           </CardFooter>
         </Card>
       ))}

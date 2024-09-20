@@ -1,5 +1,6 @@
 "use client";
 
+import { Toaster } from "@/src/ui/components/ui/toaster";
 import "../../globals.css";
 import "./teshop.css";
 import Script from "next/script";
@@ -23,6 +24,7 @@ export default function RootLayout({
           }}
         />
         <main>{children}</main>
+        <Toaster />
       </body>
     </html>
   );

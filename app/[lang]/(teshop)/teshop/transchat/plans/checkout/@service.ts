@@ -40,9 +40,3 @@ export const usePlans = () => {
 
   return { plans, isLoading, error };
 };
-
-export const handlePurchase = (plan: Plan) => {
-  // 这里实现购买逻辑
-  console.log("购买计划:", plan);
-  // 可以添加更多的购买逻辑，比如调用API等
-};
