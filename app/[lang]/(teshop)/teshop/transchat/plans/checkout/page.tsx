@@ -64,7 +64,17 @@ export default function CheckoutPage() {
       </Alert>
 
       {plans.data.map((plan) => (
-        <Card key={plan.label} className="mt-4">
+        <Card key={plan.label} className="mt-4 relative">
+          {plan.label === "openai" && (
+            <Badge className="absolute top-2 right-2 bg-green-500 text-white">
+              最受欢迎!!
+            </Badge>
+          )}
+          {plan.label === "openai-large" && (
+            <Badge className="absolute top-2 right-2 bg-red-500 text-white">
+              最具性价比!!
+            </Badge>
+          )}
           <CardHeader>
             <CardTitle>{plan.name}</CardTitle>
             <CardDescription>
