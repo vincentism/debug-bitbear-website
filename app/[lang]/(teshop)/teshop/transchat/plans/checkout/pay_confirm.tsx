@@ -105,7 +105,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
           {paymentMethod === "usdt" && (
             <div className="bg-gray-100 p-4 rounded-md">
               <p className="text-sm text-gray-600 mb-2">
-                USDT钱包地址：(点击复制)
+                USDT(Tron)钱包地址：(点击复制)
               </p>
               <p
                 className="font-mono text-xs break-all cursor-pointer"

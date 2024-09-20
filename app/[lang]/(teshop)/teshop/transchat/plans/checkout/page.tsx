@@ -19,7 +19,7 @@ import {
 } from "@/src/ui/components/ui/alert";
 
 import { usePlans, Plan } from "./@service";
-import PaymentModal from "./pay";
+import PaymentModal from "./pay_confirm";
 
 export default function CheckoutPage() {
   const router = useRouter();
