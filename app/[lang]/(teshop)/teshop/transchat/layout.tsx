@@ -16,7 +16,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  console.log("------", pathname);
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900">

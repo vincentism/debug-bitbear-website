@@ -1,4 +1,4 @@
-import axios, { formToJSON } from "axios";
+import axios, { AxiosInstance, formToJSON } from "axios";
 import { useTranslation } from "react-i18next";
 
 import { useNotice } from "@/src/state/notice";
@@ -11,7 +11,7 @@ export type Result<T> = {
   msg: string;
 };
 
-export function useAxios() {
+export function useAxios(): () => Promise<AxiosInstance> {
   const { t } = useTranslation();
   const { sendNotice } = useNotice();
   const router = useRouter();
@@ -26,6 +26,10 @@ export function useAxios() {
 
   instance.interceptors.request.use(
     function (config) {
+      if (window.Telegram) {
+        const app = window.Telegram.WebApp;
+        config.headers["X-Telegram-Web-App-Hash"] = app.initDataUnsafe.hash;
+      }
       config.headers["Authorization"] = `Bearer ${accessToken}`;
       config.headers["Content-Type"] = "application/json";
       return config;
@@ -69,6 +73,15 @@ export function useAxios() {
   );
 
   return async function () {
+    if (window.Telegram) {
+      const app = window.Telegram.WebApp;
+      const user = app;
+      if (user) {
+        accessToken = app.initData
+      }
+      return instance;
+    }
+
     const session = await getSession();
     accessToken = session?.access_token ?? "";
 

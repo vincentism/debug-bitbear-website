@@ -27,9 +27,8 @@ export interface Plan {
     grade: number, // 翻译效果（星级）
     limit: {
       max_group: number,
-      monthly_max_unicode: number,
-      tts: true,
-      tts_trans: true,
+      tts: boolean,
+      tts_trans: boolean,
     }
   }
   // display: string;

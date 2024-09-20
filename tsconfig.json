@@ -28,7 +28,11 @@
         "./*"
       ]
     },
-    "strict": false
+    "strict": false,
+    "typeRoots": [
+      "./node_modules/@types",
+      "./node_modules/telegram-webapps-types"
+    ]
   },
   "include": [
     "next-env.d.ts",

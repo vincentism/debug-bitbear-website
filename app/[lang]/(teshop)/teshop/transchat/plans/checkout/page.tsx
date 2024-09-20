@@ -11,86 +11,33 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/ui/components/ui/card";
+import { AlertCircle, Ban, Check, ChevronLeft, Star } from "lucide-react";
+import Loading from "./loading";
 import { Badge } from "@/src/ui/components/ui/badge";
-import { Skeleton } from "@/src/ui/components/ui/skeleton";
-import { Check, ChevronLeft } from "lucide-react";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/src/ui/components/ui/alert";
 
-interface PlanFeature {
-  name: string;
-  included: boolean;
-}
-
-interface Plan {
-  id: number;
-  name: string;
-  price: number;
-  interval: "month" | "year";
-  features: PlanFeature[];
-}
+import { usePlans } from "./@service";
 
 export default function CheckoutPage() {
-  const [plan, setPlan] = useState<Plan | null>(null);
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const { plans, isLoading, error: httpError } = usePlans();
 
-  const data: Plan = {
-    id: 1,
-    name: "Basic",
-    price: 10,
-    interval: "month",
-    features: [
-      { name: "Feature 1", included: true },
-      { name: "Feature 2", included: false },
-    ],
-  };
-
-  useEffect(() => {
-    const fetchPlan = async () => {
-      try {
-        // 这里应替换为实际的API调用
-        // const response = await fetch(`/api/plans/${params.plan}`);
-        // const data = await response.json();
-        setPlan(data);
-      } catch (error) {
-        console.error("Failed to fetch plan:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPlan();
-  }, []);
+  if (httpError) {
+    console.log("httpError", httpError);
+    return <div>failed to load</div>;
+  }
+  if (isLoading || !plans) {
+    return <Loading />;
+  }
 
   const handlePurchase = () => {
     // 处理购买逻辑
-    console.log("Purchase plan:", plan?.id);
+    // console.log("Purchase plan:", plans?);
   };
-
-  if (loading) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <Skeleton className="h-8 w-32 mb-4" />
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-6 w-24 mb-2" />
-            <Skeleton className="h-4 w-full" />
-          </CardHeader>
-          <CardContent>
-            <Skeleton className="h-4 w-full mb-2" />
-            <Skeleton className="h-4 w-full mb-2" />
-            <Skeleton className="h-4 w-full mb-2" />
-          </CardContent>
-          <CardFooter>
-            <Skeleton className="h-10 w-full" />
-          </CardFooter>
-        </Card>
-      </div>
-    );
-  }
-
-  if (!plan) {
-    return <div className="container mx-auto px-4 py-8">Plan not found</div>;
-  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -99,38 +46,71 @@ export default function CheckoutPage() {
           <a onClick={() => router.back()} className="absolute left-4">
             <ChevronLeft className="h-6 w-6 inline" />
           </a>
-          <span className="inline-block truncate ">购买套餐</span>
+          <span className="inline">购买套餐</span>
         </h1>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{plan.name}</CardTitle>
-          <CardDescription>
-            <span className="text-3xl font-bold">${plan.price}</span>/
-            {plan.interval}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-2">
-            {plan.features.map((feature, index) => (
-              <li key={index} className="flex items-center">
-                {feature.included ? (
+      <Alert className="bg-blue-100 border-blue-400 text-blue-900">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>可使用的支付方式</AlertTitle>
+        <AlertDescription>
+          <div className="flex flex-wrap gap-2 mt-2">
+            <Badge variant="secondary">USDT</Badge>
+            <Badge variant="secondary">信用卡</Badge>
+            <Badge variant="secondary">支付宝</Badge>
+            <Badge variant="secondary">微信支付</Badge>
+          </div>
+        </AlertDescription>
+      </Alert>
+
+      {plans.data.map((plan) => (
+        <Card key={plan.label} className="mt-4">
+          <CardHeader>
+            <CardTitle>{plan.name}</CardTitle>
+            <CardDescription>
+              <span className="text-2xl font-bold">${plan.monthly.usd}</span>/
+              monthly
+              <div className={"mt-1"}>
+                <span className="text-sm">${plan.annually.usd}</span>/ annually
+                <Badge variant="outline" className="ml-1 inline text-xs mb-3">
+                  -20% OFF
+                </Badge>
+              </div>
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
+                可绑定群组: &nbsp;{plan.features.max_group}
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
+                翻译效果: &nbsp;
+                {[...Array(plan.features.quality)].map((_, index) => (
+                  <Star
+                    key={index}
+                    className="h-4 w-4 inline-block text-yellow-400"
+                  />
+                ))}
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                {plan.features.tts ? (
                   <Check className="h-4 w-4 mr-2 text-green-500" />
                 ) : (
-                  <span className="h-4 w-4 mr-2" />
+                  <Ban className="h-4 w-4 mr-2 text-red-500" />
                 )}
-                {feature.name}
+                语音翻译
               </li>
-            ))}
-          </ul>
-        </CardContent>
-        <CardFooter>
-          <Button className="w-full" onClick={handlePurchase}>
-            购买
-          </Button>
-        </CardFooter>
-      </Card>
+            </ul>
+          </CardContent>
+          <CardFooter>
+            <Button className="w-full" onClick={handlePurchase}>
+              购买
+            </Button>
+          </CardFooter>
+        </Card>
+      ))}
     </div>
   );
 }

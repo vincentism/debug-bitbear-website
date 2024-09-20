@@ -108,7 +108,7 @@ export default function PlanPage() {
           <a onClick={() => router.back()} className="absolute left-4">
             <ChevronLeft className="h-6 w-6 inline" />
           </a>
-          <span className="inline-block truncate ">当前套餐</span>
+          <span className="inline-block ">当前套餐</span>
         </h1>
       </div>
       <Card className="mb-6 bg-gradient-to-br from-white to-gray-100 shadow-lg border border-gray-200">

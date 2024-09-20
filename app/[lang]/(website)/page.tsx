@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { LangProps } from "@/src/types/props";
 import TransChat from "@/src/ui/product/Transchat";
 import { Title } from "@/src/types/constant";

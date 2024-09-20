@@ -90,7 +90,7 @@ export default function PlansPage() {
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">我的套餐</h1>
         <Button
-          variant="outline"
+          variant="default"
           size="sm"
           onClick={() => {
             router.push("/teshop/transchat/plans/checkout");

@@ -85,7 +85,7 @@ export default function GroupsPage() {
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">我的群聊</h1>
-        <Button variant="outline" size="sm">
+        <Button variant="default" size="sm">
           <Plus className="mr-2 h-4 w-4" /> 关联群聊
         </Button>
       </div>
