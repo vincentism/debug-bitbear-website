@@ -3,6 +3,11 @@
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
+export type Order = {
+  out_trade_no: string;
+  total_amount: string;
+  subject: string;
+};
 
 export type Plan = {
   label: string,
@@ -40,3 +45,5 @@ export const usePlans = () => {
 
   return { plans, isLoading, error };
 };
+
+

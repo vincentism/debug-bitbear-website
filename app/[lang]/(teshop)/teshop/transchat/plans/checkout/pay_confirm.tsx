@@ -10,51 +10,90 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import { Plan } from "./@service";
+import { Order, Plan } from "./@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
 import { useToast } from "@/src/ui/components/ui/use-toast";
 import { Badge } from "@/src/ui/components/ui/badge";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/src/ui/components/ui/card";
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import useSWR from "swr";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
 export default function PaymentModal({ plan }: { plan: Plan }) {
+  const axios = useAxios();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
-  const [planType, setPlanType] = useState<"monthly" | "annually">("monthly");
+  const [period, setPeriod] = useState<"monthly" | "annually">("monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "creditcard" | "alipay"
-  >("usdt");
+  >("creditcard");
 
-  const handlePurchase = (plan: Plan) => {
-    // 这里实现购买逻辑
-    console.log("购买计划:", plan);
-    // 可以添加更多的购买逻辑，比如调用API等
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const submitOrder = (
+    plan: Plan,
+    paymentMethod: "usdt" | "creditcard" | "alipay",
+    period: "monthly" | "annually"
+  ) => {
+    return axios()
+      .then((ax) =>
+        ax.post("/api/goods/TransChat/create_order", {
+          product: "TransChat",
+          plan: plan.label,
+          period: period,
+          payment_method: paymentMethod,
+        })
+      )
+      .then((res) => res.data);
   };
 
-  function handleSubmitOrder() {
-    console.log("提交订单");
+  async function handleSubmitOrder() {
+    console.log("提交订单", plan, paymentMethod, period);
+    setIsSubmitting(true);
+    try {
+      const { order, isLoading, error } = await submitOrder(
+        plan,
+        paymentMethod,
+        period
+      );
+      console.log("提交订单成功", order);
+    } catch (error) {
+      console.error("提交订单失败", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="w-full" onClick={() => handlePurchase(plan)}>
-          购买
-        </Button>
+        <Button className="w-full">购买</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>支付确认</DialogTitle>
           <DialogDescription>请选择支付方式并完成付款</DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
+        <div className="grid gap-4 py-2 text-sm">
+          <Card className="w-full shadow-md">
+            <CardHeader>
+              <CardTitle>{plan.name}</CardTitle>
+              <CardDescription>{plan.description}</CardDescription>
+            </CardHeader>
+          </Card>
           <div className="flex justify-between items-center">
             <span>选择付款周期：</span>
             <RadioGroup
-              value={planType}
+              value={period}
               onValueChange={(value) =>
-                setPlanType(value as "monthly" | "annually")
+                setPeriod(value as "monthly" | "annually")
               }
             >
               <div className="flex space-x-2">
@@ -86,18 +125,18 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
             >
               <div className="flex flex-col space-y-4">
                 <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="usdt" id="usdt" />
-                  <Label htmlFor="usdt">USDT</Label>
-                </div>
-                <div className="flex items-center space-x-2">
                   <RadioGroupItem value="creditcard" id="creditcard" />
                   <Label htmlFor="creditcard">
-                    信用卡/Paypal/Apple Pay/Wechat pay
+                    信用卡/Paypal/Apple Pay/Wechat Pay
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="usdt" id="usdt" />
+                  <Label htmlFor="usdt">USDT (Tron)</Label>
+                </div>
+                <div className="flex items-center space-x-2">
                   <RadioGroupItem value="alipay" id="alipay" />
-                  <Label htmlFor="alipay">支付宝(PC端)</Label>
+                  <Label htmlFor="alipay">支付宝 (PC端)</Label>
                 </div>
               </div>
             </RadioGroup>
@@ -124,21 +163,25 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
           <div className="flex items-center justify-end">
             {paymentMethod === "alipay" ? (
               <span className="text-sm font-bold">
-                总计 ¥{plan[planType].rmb}
+                总计 ¥{plan[period].rmb}
               </span>
             ) : paymentMethod === "usdt" ? (
               <span className="text-sm font-bold">
-                总计 {plan[planType].usd} U
+                总计 {plan[period].usd} U
               </span>
             ) : (
               <span className="text-sm font-bold">
-                总计 ${plan[planType].usd}
+                总计 ${plan[period].usd}
               </span>
             )}
           </div>
         </div>
-        <Button className="w-full" onClick={handleSubmitOrder}>
-          提交
+        <Button
+          className="w-full"
+          onClick={handleSubmitOrder}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "提交中..." : "提交"}
         </Button>
       </DialogContent>
     </Dialog>
