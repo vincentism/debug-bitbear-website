@@ -75,6 +75,12 @@ export default function CheckoutPage() {
               最具性价比!!
             </Badge>
           )}
+          {plan.label === "openai-ultra" && (
+            <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
+              土豪特供!!
+            </Badge>
+          )}
+
           <CardHeader>
             <CardTitle>{plan.name}</CardTitle>
             <CardDescription>

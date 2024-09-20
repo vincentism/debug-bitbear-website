@@ -1,0 +1,16 @@
+/* 隐藏滚动条但保留滚动功能 */
+body {
+  scrollbar-width: none; /* 适用于Firefox */
+  -ms-overflow-style: none; /* 适用于IE和Edge */
+}
+
+/* 适用于WebKit浏览器（如Chrome、Safari） */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* 确保内容可以滚动 */
+html,
+body {
+  overflow-y: auto;
+}

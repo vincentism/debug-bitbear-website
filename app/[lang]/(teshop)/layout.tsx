@@ -1,6 +1,7 @@
 "use client";
 
 import "../../globals.css";
+import "./teshop.css";
 import Script from "next/script";
 
 export default function RootLayout({
