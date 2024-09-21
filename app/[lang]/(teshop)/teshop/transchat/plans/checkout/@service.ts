@@ -3,13 +3,13 @@
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
-export type Order = {
+export interface Order {
   out_trade_no: string;
   total_amount: string;
   subject: string;
 };
 
-export type Plan = {
+export interface Plan {
   label: string,
   name: string,
   description: string,
