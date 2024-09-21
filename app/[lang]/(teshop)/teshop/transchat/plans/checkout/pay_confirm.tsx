@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -22,11 +22,10 @@ import {
   CardTitle,
 } from "@/src/ui/components/ui/card";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
-import useSWR from "swr";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
-export default function PaymentModal({ plan }: { plan: Plan }) {
+export default async function PaymentModal({ plan }: { plan: Plan }) {
   const axios = useAxios();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
@@ -34,8 +33,29 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "creditcard" | "alipay"
   >("creditcard");
+  const [uniquifier, setUniquifier] = useState<string>("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (paymentMethod !== "usdt") {
+      return;
+    }
+    const actualAmount = plan[period].usd;
+    axios().then((ax) =>
+      ax
+        .post<Result<{ amount: string }>>(
+          `/api/goods/TransChat/pick_usdt_uniquifier`,
+          {
+            product: "TransChat",
+            source_amount: actualAmount,
+          }
+        )
+        .then((res) => {
+          setUniquifier(res.data.data.amount);
+        })
+    );
+  }, [paymentMethod, period]);
 
   const submitOrder = (
     plan: Plan,
@@ -45,17 +65,17 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
     return axios()
       .then((ax) =>
         ax.post("/api/goods/TransChat/create_order", {
-          product: "TransChat",
           plan: plan.label,
           period: period,
           payment_method: paymentMethod,
+          uniquifier: uniquifier,
         })
       )
       .then((res) => res.data);
   };
 
   async function handleSubmitOrder() {
-    console.log("提交订单", plan, paymentMethod, period);
+    console.log("submit order.. ", plan, paymentMethod, period);
     setIsSubmitting(true);
     try {
       const { order, isLoading, error } = await submitOrder(
@@ -150,8 +170,8 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
                 className="font-mono text-xs break-all cursor-pointer"
                 onClick={() => {
                   toast({
-                    duration: 1000,
-                    description: "USDT钱包地址已复制到剪贴板",
+                    duration: 2000,
+                    description: "已复制到剪贴板",
                   });
                   navigator.clipboard.writeText(usdtAddress);
                 }}
@@ -166,15 +186,23 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
                 总计 ¥{plan[period].rmb}
               </span>
             ) : paymentMethod === "usdt" ? (
-              <span className="text-sm font-bold">
-                总计 {plan[period].usd} U
-              </span>
+              <div>
+                <span className="text-sm font-bold">
+                  {/* 总计 {plan[period].usd} U */}
+                  总计 {uniquifier} U
+                </span>
+              </div>
             ) : (
               <span className="text-sm font-bold">
                 总计 ${plan[period].usd}
               </span>
             )}
           </div>
+          {paymentMethod === "usdt" && (
+            <div className="text-[12px] text-red-600 bg-red-100 p-2 rounded-md border border-red-300 shadow-sm">
+              USDT支付请【精确到小数点】便于自动化完成购物流程
+            </div>
+          )}
         </div>
         <Button
           className="w-full"
