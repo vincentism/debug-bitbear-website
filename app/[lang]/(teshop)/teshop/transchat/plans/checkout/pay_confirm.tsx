@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   Dialog,
@@ -34,8 +35,9 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
     "usdt" | "lemonsqueezy" | "alipay"
   >("lemonsqueezy");
   const [uniquifier, setUniquifier] = useState<string>("");
-
+  const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setIsSubmitting(false);
@@ -78,15 +80,47 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
       .then((res) => res.data);
   };
 
+  // 订单轮询
+  const pollOrderStatus = (outTradeNo: string) => {
+    const intervalId = setInterval(async () => {
+      try {
+        const { data } = await axios().then((ax) =>
+          ax.get<Result<{ status: string }>>(
+            `/api/goods/TransChat/order_status`,
+            {
+              params: { out_trade_no: outTradeNo },
+            }
+          )
+        );
+
+        if (data.data.status === "paid") {
+          clearInterval(intervalId);
+          toast({
+            description: "订单已完成",
+          });
+          // 重定向到 套餐页面
+          router.push("/teshop/transchat/plans");
+        }
+      } catch (error) {
+        console.error("检查订单状态失败", error);
+      }
+    }, 2000); // 每5秒检查一次订单状态
+  };
+
   async function handleSubmitOrder() {
     console.log("submit order.. ", plan, paymentMethod, period);
     try {
       const { data } = await submitOrder(plan, paymentMethod, period);
       if (paymentMethod === "usdt") {
-        // 弹出
+        //
       } else {
         window.Telegram.WebApp.openLink(data.redirect_url);
       }
+
+      // 启动订单状态轮询
+      setOutTradeNo(data.out_trade_no);
+      pollOrderStatus(data.out_trade_no);
+
       console.log("提交订单成功", data);
     } catch (error) {
       setIsSubmitting(false);
