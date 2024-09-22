@@ -38,6 +38,7 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    setIsSubmitting(false);
     if (paymentMethod !== "usdt") {
       return;
     }
@@ -70,7 +71,7 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
             plan: plan.label,
             period: period,
             payment_method: paymentMethod,
-            uniquifier: uniquifier,
+            uniquifier: paymentMethod === "usdt" ? uniquifier : undefined,
           }
         )
       )
@@ -84,7 +85,7 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
       if (paymentMethod === "usdt") {
         // 弹出
       } else {
-        window.location.href = data.redirect_url;
+        window.Telegram.WebApp.openLink(data.redirect_url);
       }
       console.log("提交订单成功", data);
     } catch (error) {
@@ -96,7 +97,13 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        setIsOpen(open);
+        setIsSubmitting(false);
+      }}
+    >
       <DialogTrigger asChild>
         <Button className="w-full">购买</Button>
       </DialogTrigger>
@@ -215,7 +222,7 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
           onClick={handleSubmitOrder}
           disabled={isSubmitting}
         >
-          {isSubmitting ? "待确认..." : "提交"}
+          {isSubmitting ? "待确认..." : "提交订单"}
         </Button>
       </DialogContent>
     </Dialog>
