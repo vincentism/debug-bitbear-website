@@ -31,8 +31,8 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
   const [isOpen, setIsOpen] = useState(false);
   const [period, setPeriod] = useState<"monthly" | "annually">("monthly");
   const [paymentMethod, setPaymentMethod] = useState<
-    "usdt" | "creditcard" | "alipay"
-  >("creditcard");
+    "usdt" | "lemonsqueezy" | "alipay"
+  >("lemonsqueezy");
   const [uniquifier, setUniquifier] = useState<string>("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,35 +59,39 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
 
   const submitOrder = (
     plan: Plan,
-    paymentMethod: "usdt" | "creditcard" | "alipay",
+    paymentMethod: "usdt" | "lemonsqueezy" | "alipay",
     period: "monthly" | "annually"
   ) => {
     return axios()
       .then((ax) =>
-        ax.post("/api/goods/TransChat/create_order", {
-          plan: plan.label,
-          period: period,
-          payment_method: paymentMethod,
-          uniquifier: uniquifier,
-        })
+        ax.post<Result<{ redirect_url: string; out_trade_no: string }>>(
+          "/api/goods/TransChat/create_order",
+          {
+            plan: plan.label,
+            period: period,
+            payment_method: paymentMethod,
+            uniquifier: uniquifier,
+          }
+        )
       )
       .then((res) => res.data);
   };
 
   async function handleSubmitOrder() {
     console.log("submit order.. ", plan, paymentMethod, period);
-    setIsSubmitting(true);
     try {
-      const { order, isLoading, error } = await submitOrder(
-        plan,
-        paymentMethod,
-        period
-      );
-      console.log("提交订单成功", order);
+      const { data } = await submitOrder(plan, paymentMethod, period);
+      if (paymentMethod === "usdt") {
+        // 弹出
+      } else {
+        window.location.href = data.redirect_url;
+      }
+      console.log("提交订单成功", data);
     } catch (error) {
+      setIsSubmitting(false);
       console.error("提交订单失败", error);
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(true);
     }
   }
 
@@ -140,14 +144,14 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
             <RadioGroup
               value={paymentMethod}
               onValueChange={(value) =>
-                setPaymentMethod(value as "usdt" | "creditcard" | "alipay")
+                setPaymentMethod(value as "usdt" | "lemonsqueezy" | "alipay")
               }
             >
               <div className="flex flex-col space-y-4">
                 <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="creditcard" id="creditcard" />
-                  <Label htmlFor="creditcard">
-                    信用卡/Paypal/Apple Pay/Wechat Pay
+                  <RadioGroupItem value="lemonsqueezy" id="lemonsqueezy" />
+                  <Label htmlFor="lemonsqueezy">
+                    信用卡/Paypal/Apple Pay/支付宝/微信
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
@@ -161,25 +165,6 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
               </div>
             </RadioGroup>
           </div>
-          {paymentMethod === "usdt" && (
-            <div className="bg-gray-100 p-4 rounded-md">
-              <p className="text-sm text-gray-600 mb-2">
-                USDT(Tron)钱包地址：(点击复制)
-              </p>
-              <p
-                className="font-mono text-xs break-all cursor-pointer"
-                onClick={() => {
-                  toast({
-                    duration: 2000,
-                    description: "已复制到剪贴板",
-                  });
-                  navigator.clipboard.writeText(usdtAddress);
-                }}
-              >
-                {usdtAddress}
-              </p>
-            </div>
-          )}
           <div className="flex items-center justify-end">
             {paymentMethod === "alipay" ? (
               <span className="text-sm font-bold">
@@ -198,10 +183,31 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
               </span>
             )}
           </div>
-          {paymentMethod === "usdt" && (
-            <div className="text-[12px] text-red-600 bg-red-100 p-2 rounded-md border border-red-300 shadow-sm">
-              USDT支付请【精确到小数点】便于自动化完成购物流程
-            </div>
+          {isSubmitting && paymentMethod === "usdt" && (
+            <>
+              <div className="bg-gray-100 p-4 rounded-md">
+                <p className="text-sm text-gray-600 mb-2">
+                  USDT(Tron)钱包地址：(点击复制)
+                </p>
+                <p
+                  className="font-mono text-xs break-all cursor-pointer"
+                  onClick={() => {
+                    toast({
+                      duration: 2000,
+                      description: "已复制到剪贴板",
+                    });
+                    navigator.clipboard.writeText(usdtAddress);
+                  }}
+                >
+                  {usdtAddress}
+                </p>
+              </div>
+              <div className="text-[12px] text-red-600 bg-red-100 p-2 rounded-md border border-red-300 shadow-sm">
+                USDT支付请【精确到小数点】便于自动化完成购物流程。
+                <br />
+                有效期30分钟，请在有效期内完成支付。
+              </div>
+            </>
           )}
         </div>
         <Button
@@ -209,7 +215,7 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
           onClick={handleSubmitOrder}
           disabled={isSubmitting}
         >
-          {isSubmitting ? "提交中..." : "提交"}
+          {isSubmitting ? "待确认..." : "提交"}
         </Button>
       </DialogContent>
     </Dialog>

@@ -82,8 +82,10 @@ export default function CheckoutPage() {
               monthly
               <div className={"mt-1"}>
                 <span className="text-sm">${plan.annually.usd}</span>/ annually
-                <Badge variant="outline" className="ml-1 inline text-xs mb-3">
-                  -20% OFF
+                <Badge className="!normal-case mb-4 ml-2" variant="outline">
+                  <span className="text-[10px] text-green-600 font-semibold">
+                    -20%OFF
+                  </span>
                 </Badge>
               </div>
             </CardDescription>

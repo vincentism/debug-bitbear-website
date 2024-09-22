@@ -24,7 +24,7 @@ interface PayResponse {
 
 export enum paymentEnum {
   Alipay = "alipay",
-  USDTC = "usdt-c",
+  USDT = "usdt",
   Lemonsqueezy = "lemonsqueezy",
 }
 
@@ -151,7 +151,7 @@ export function Payment(props: Props) {
               title: i18n.t("payment.notice.usdt_payment_success"),
               status: "success",
             });
-            submit(paymentEnum.USDTC); // 数字货币支付
+            submit(paymentEnum.USDT); // 数字货币支付
           }}
         >
           {i18n.t("payment.digital_usdtc_complated_label")}
