@@ -120,7 +120,11 @@ export default function CheckoutPage() {
               </li>
               <li className="flex items-center text-gray-600 text-sm">
                 <Ban className="h-4 w-4 mr-2 text-red-500" />
-                可配置群聊上下文(提高翻译精准度)
+                配置群聊上下文(提高翻译精准度)
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
+                变更群组
               </li>
             </ul>
           </CardContent>
