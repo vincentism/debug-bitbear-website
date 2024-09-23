@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Loading from "./loading";
 import { useRouter } from "next/navigation";
 import {
-  ArrowRight,
+  ChevronsRight,
   ChevronLeft,
   ChevronRight,
   Unlink,
@@ -12,12 +12,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/src/ui/components/ui/button";
+import { Switch } from "@/src/ui/components/ui/switch";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: number } }) {
   const router = useRouter();
   const groupId = params.group;
   const [loading, setLoading] = useState(true);
+  const [isTranslationEnabled, setIsTranslationEnabled] = useState(true);
 
   const group = {
     id: 1,
@@ -90,39 +92,53 @@ export default function GroupPage({ params }: { params: { group: number } }) {
         </div>
 
         <div className="space-y-0">
-          <div className="flex justify-between items-center p-4 bg-white rounded-t-lg shadow">
+          <div className="flex justify-between items-center px-4 py-2 bg-white rounded-t-lg shadow">
             <span className="text-sm font-medium text-gray-500">套餐名称</span>
             <span className="text-sm font-semibold">{group.plans.name}</span>
           </div>
-          <div className="flex justify-between items-center p-4 bg-white shadow">
+          <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
             <span className="text-sm font-medium text-gray-500">
               套餐截止时间
             </span>
             <span className="text-sm font-semibold">{group.plans.expire}</span>
           </div>
           {/* 如果有所属付费套餐则显示退出套餐按钮 */}
-          <div className="flex justify-between items-center p-4 bg-white shadow">
+          <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
             <span className="text-sm font-medium text-gray-500">退出套餐</span>
             <span className="text-sm font-semibold">
               <Button
-                variant="default"
+                variant="outline"
                 size="sm"
+                className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
                 onClick={() => console.log("退出套餐")}
               >
                 <Unlink className="h-4 w-4" />
               </Button>
             </span>
           </div>
-          <div className="flex justify-between items-center p-4 bg-white shadow">
+          <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
             <span className="text-sm font-medium text-gray-500">加入套餐</span>
             <span className="text-sm font-semibold">
               <Button
-                variant="default"
+                variant="outline"
                 size="sm"
+                className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
                 onClick={() => console.log("加入套餐")}
               >
                 <LinkIcon className="h-4 w-4" />
               </Button>
+            </span>
+          </div>
+          <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
+            <span className="text-sm font-medium text-gray-500">开启翻译</span>
+            <span className="text-sm font-semibold">
+              <Switch
+                checked={isTranslationEnabled}
+                onCheckedChange={() =>
+                  setIsTranslationEnabled(!isTranslationEnabled)
+                }
+                className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
+              />
             </span>
           </div>
 
@@ -133,24 +149,22 @@ export default function GroupPage({ params }: { params: { group: number } }) {
         <ul className="space-y-0 mt-2">
           <li key={group.id}>
             <Link
-              className="flex items-center p-4 bg-white rounded-t-lg shadow transition-shadow duration-200"
+              className="flex items-center justify-center p-4 bg-white rounded-t-lg shadow transition-shadow duration-200"
               href={""}
             >
-              <span className="flex-grow ml-4 text-lg">
-                🇨🇳中 <ArrowRight className="inline" /> 🇬🇧英
+              <span className="text-sm">
+                🇨🇳中 <ChevronsRight className="inline" /> 🇬🇧英
               </span>
-              <ChevronRight className="h-6 w-6 inline" />
             </Link>
           </li>
           <li key={group.id}>
             <Link
-              className="flex items-center p-4 bg-white rounded-b-lg shadow transition-shadow duration-200"
+              className="flex items-center justify-center p-4 bg-white rounded-b-lg shadow transition-shadow duration-200"
               href={""}
             >
-              <span className="flex-grow ml-4 text-lg">
-                🇬🇧英 <ArrowRight className="inline" /> 🇨🇳中
+              <span className="text-sm">
+                🇬🇧英 <ChevronsRight className="inline" /> 🇨🇳中
               </span>
-              <ChevronRight className="h-6 w-6 inline" />
             </Link>
           </li>
         </ul>
@@ -158,11 +172,10 @@ export default function GroupPage({ params }: { params: { group: number } }) {
         <div className="space-y-4 mt-6">
           <Button
             variant="destructive"
-            className="w-full justify-between text-left"
+            className="w-full justify-center text-center"
             onClick={() => {}}
           >
             <span>解除绑定</span>
-            <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
       </Suspense>

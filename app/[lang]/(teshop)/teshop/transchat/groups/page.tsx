@@ -85,7 +85,20 @@ export default function GroupsPage() {
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">我的群聊</h1>
-        <Button variant="default" size="sm">
+        <Button
+          variant="default"
+          size="sm"
+          onClick={() => {
+            const userAgent = navigator.userAgent;
+            if (/iPad|iPhone|iPod|android/.test(userAgent)) {
+              console.log("当前设备是 移动端");
+            }
+
+            window.Telegram.WebApp.openTelegramLink(
+              "https://t.me/transchatbot?startgroup"
+            );
+          }}
+        >
           <Plus className="mr-2 h-4 w-4" /> 关联群聊
         </Button>
       </div>
