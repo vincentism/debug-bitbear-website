@@ -46,7 +46,8 @@ export const usePlans = () => {
   return { plans, isLoading, error };
 };
 
-export interface PurchasedPlan {
+export interface PurchasedTicket {
+  id: string,
   label: string,
   name: string,
   expire: string,
@@ -56,18 +57,49 @@ export interface PurchasedPlan {
   },
 }
 
-export const usePurchasedPlans = () => {
+export interface PurchasedTicketDetail extends PurchasedTicket {
+  detail: {
+    bind_target: string, // user_id or group_id
+    target_name: string,
+    target_avatar: string,
+    config: {
+      enabled: boolean,
+      targets: {
+        source: string,
+        target: string,
+      }[]
+    }
+  }[]
+}
+
+export const usePurchasedTickets = () => {
   const axios = useAxios();
 
   const {
-    data: plans,
+    data: tickets,
     isLoading,
     error,
-  } = useSWR(`/api/goods/TransChat/purchased_plans`, (url: string) =>
+  } = useSWR(`/api/trade/tickets`, (url: string) =>
     axios()
-      .then((ax) => ax.get<Result<PurchasedPlan[]>>(url))
+      .then((ax) => ax.get<Result<PurchasedTicket[]>>(url))
       .then((res) => res.data.data)
   );
 
-  return { plans, isLoading, error };
+  return { tickets, isLoading, error };
+};
+
+export const usePurchasedTicketTargets = (ticketId: number) => {
+  const axios = useAxios();
+
+  const {
+    data: ticket,
+    isLoading,
+    error,
+  } = useSWR(`/api/trade/tickets/${ticketId}/detail`, (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<PurchasedTicketDetail>>(url))
+      .then((res) => res.data.data)
+  );
+
+  return { ticket, isLoading, error };
 };

@@ -12,25 +12,14 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/src/ui/components/ui/use-toast";
-import { usePurchasedPlans } from "./checkout/@service";
+import { usePurchasedTickets } from "./checkout/@service";
 
-interface Plan {
-  id: number;
-  label: string;
-  name: string;
-  expire: string;
-  usage: {
-    total: number;
-    used: number;
-  };
-}
-
-export default function PlansPage() {
+// 购买的套餐列表
+export default function TicketsPage() {
   const router = useRouter();
   const { toast } = useToast();
 
-  const { plans, isLoading, error: httpError } = usePurchasedPlans();
-
+  const { tickets, isLoading, error: httpError } = usePurchasedTickets();
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">加载中...</div>
@@ -45,14 +34,14 @@ export default function PlansPage() {
           variant="default"
           size="sm"
           onClick={() => {
-            router.push("/teshop/transchat/plans/checkout");
+            router.push("/teshop/transchat/tickets/checkout");
           }}
         >
           <Plus className="mr-2 h-4 w-4" /> 购买套餐
         </Button>
       </div>
 
-      {!isLoading && plans.length === 0 && (
+      {!isLoading && tickets.length === 0 && (
         <Alert className="mb-6 border border-green-500 bg-green-100 text-green-800">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>提示</AlertTitle>
@@ -63,17 +52,17 @@ export default function PlansPage() {
       )}
 
       <ul className="space-y-4">
-        {plans.map((plan) => (
-          <li key={plan.label}>
+        {tickets.map((ticket) => (
+          <li key={ticket.label}>
             <Link
-              href={`/teshop/transchat/plans/${plan.id}`}
+              href={`/teshop/transchat/tickets/${ticket.id}`}
               className="flex items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200"
             >
               <div className="flex-grow ml-4">
-                <span className="text-lg">{plan.name}</span>
+                <span className="text-lg">{ticket.name}</span>
                 <p className="text-sm text-gray-500">
-                  到期时间: {plan.expire} 已使用: {plan.usage.used} /{" "}
-                  {plan.usage.total}
+                  到期日期: {ticket.expire} 已使用: {ticket.usage.used}/
+                  {ticket.usage.total}
                 </p>
               </div>
               <ChevronRight className="h-6 w-6 inline" />
