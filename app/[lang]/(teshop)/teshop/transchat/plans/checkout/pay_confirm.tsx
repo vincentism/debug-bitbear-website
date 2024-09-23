@@ -26,7 +26,7 @@ import { Result, useAxios } from "@/src/ui/utils/useAxios";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
-export default async function PaymentModal({ plan }: { plan: Plan }) {
+export default function PaymentModal({ plan }: { plan: Plan }) {
   const axios = useAxios();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
@@ -68,8 +68,9 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
     return axios()
       .then((ax) =>
         ax.post<Result<{ redirect_url: string; out_trade_no: string }>>(
-          "/api/goods/TransChat/create_order",
+          "/api/trade/buy",
           {
+            product: "TransChat",
             plan: plan.label,
             period: period,
             payment_method: paymentMethod,
