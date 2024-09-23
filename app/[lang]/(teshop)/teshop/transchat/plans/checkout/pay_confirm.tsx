@@ -97,9 +97,10 @@ export default async function PaymentModal({ plan }: { plan: Plan }) {
           clearInterval(intervalId);
           toast({
             description: "订单已完成",
+            variant: "success",
+            duration: 2000,
           });
-          // 重定向到 套餐页面
-          router.push("/teshop/transchat/plans");
+          router.push("/teshop/transchat/plans"); // 重定向到 套餐页面
         }
       } catch (error) {
         console.error("检查订单状态失败", error);

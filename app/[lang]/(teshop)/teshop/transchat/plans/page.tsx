@@ -11,6 +11,8 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/src/ui/components/ui/use-toast";
+import { usePurchasedPlans } from "./checkout/@service";
 
 interface Plan {
   id: number;
@@ -24,62 +26,12 @@ interface Plan {
 }
 
 export default function PlansPage() {
-  const [plans, setPlans] = useState<Plan[]>([]);
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const { toast } = useToast();
 
-  var data: Plan[] = [
-    {
-      id: 1,
-      label: "IronManMK2",
-      name: "套餐A",
-      expire: "2024-01-01",
-      usage: {
-        total: 10,
-        used: 1,
-      },
-    },
-    {
-      id: 2,
-      label: "IronManM2K2xx",
-      name: "套餐B",
-      expire: "2024-01-01",
-      usage: {
-        total: 30,
-        used: 3,
-      },
-    },
-    {
-      id: 3,
-      label: "IronManM2K2xx",
-      name: "套餐C",
-      expire: "2024-01-01",
-      usage: {
-        total: 20,
-        used: 10,
-      },
-    },
-  ];
+  const { plans, isLoading, error: httpError } = usePurchasedPlans();
 
-  useEffect(() => {
-    // 模拟从后端获取数据
-    const fetchGroups = async () => {
-      try {
-        // 这里应替换为实际的API调用
-        // const response = await fetch("/api/groups");
-        // const data = await response.json();
-        setPlans(data);
-      } catch (error) {
-        console.error("Failed to fetch groups:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchGroups();
-  }, []);
-
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">加载中...</div>
     );
@@ -100,8 +52,8 @@ export default function PlansPage() {
         </Button>
       </div>
 
-      {!loading && plans.length === 0 && (
-        <Alert className="mb-6">
+      {!isLoading && plans.length === 0 && (
+        <Alert className="mb-6 border border-green-500 bg-green-100 text-green-800">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>提示</AlertTitle>
           <AlertDescription>

@@ -46,4 +46,28 @@ export const usePlans = () => {
   return { plans, isLoading, error };
 };
 
+export interface PurchasedPlan {
+  label: string,
+  name: string,
+  expire: string,
+  usage: {
+    total: number,
+    used: number,
+  },
+}
 
+export const usePurchasedPlans = () => {
+  const axios = useAxios();
+
+  const {
+    data: plans,
+    isLoading,
+    error,
+  } = useSWR(`/api/goods/TransChat/purchased_plans`, (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<PurchasedPlan[]>>(url))
+      .then((res) => res.data.data)
+  );
+
+  return { plans, isLoading, error };
+};
