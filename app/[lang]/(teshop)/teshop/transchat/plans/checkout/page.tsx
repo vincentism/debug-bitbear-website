@@ -114,6 +114,14 @@ export default function CheckoutPage() {
                 )}
                 语音翻译
               </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
+                无翻译次数限制
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Ban className="h-4 w-4 mr-2 text-red-500" />
+                可配置群聊上下文(提高翻译精准度)
+              </li>
             </ul>
           </CardContent>
           <CardFooter>
