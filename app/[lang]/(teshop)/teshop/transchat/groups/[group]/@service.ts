@@ -1,0 +1,41 @@
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import useSWR from "swr";
+import { PurchasedTicket } from "../../tickets/checkout/@service";
+
+export const getBotName = () => {
+  if (window.Telegram.WebApp.initDataUnsafe.user.username === "moli520") {
+    return "transchatbot";
+  }
+  return "TransChat_bot";
+};
+
+
+export interface BoundGroup {
+  id: string;
+  name: string;
+  avatar: string;
+  related_ticket_id?: number;
+  product: string;
+  bing_target: string;
+}
+
+export interface TargetDetail {
+  target: BoundGroup;
+  ticket: PurchasedTicket;
+}
+
+export const useTargetDetail = (targetId: string) => {
+  const axios = useAxios();
+
+  const {
+    data: group,
+    isLoading,
+    error,
+  } = useSWR(`/api/target/TransChat/${targetId}`, (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<TargetDetail>>(url))
+      .then((res) => res.data.data)
+  );
+
+  return { group, isLoading, error };
+};

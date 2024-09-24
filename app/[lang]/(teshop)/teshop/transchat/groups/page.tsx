@@ -81,8 +81,8 @@ export default function GroupsPage() {
               <img
                 src={group.avatar}
                 alt={`${group.name} avatar`}
-                width={50}
-                height={50}
+                width={35}
+                height={35}
                 className="rounded-full"
               />
               <span className="flex-grow ml-4 text-lg">{group.name}</span>

@@ -15,10 +15,7 @@ import { ChevronLeft, ChevronRight, Plus, Unlink } from "lucide-react";
 import Link from "next/link";
 import ChoiceGroup from "./choice_group";
 import { Ticket } from "@/src/ui/components/product/types";
-import {
-  usePurchasedTickets,
-  usePurchasedTicketTargets,
-} from "../checkout/@service";
+import { usePurchasedTicketTargets } from "../checkout/@service";
 
 interface BoundGroup {
   id: number;
