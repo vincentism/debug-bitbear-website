@@ -1,7 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/src/ui/components/ui/button";
 import { AlertCircle, ChevronRight, Plus } from "lucide-react";
@@ -11,54 +9,11 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
-
-interface Group {
-  id: number;
-  name: string;
-  avatar: string;
-}
+import { getBotName, useBoundGroups } from "./@service";
 
 export default function GroupsPage() {
-  const [groups, setGroups] = useState<Group[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  var data: Group[] = [
-    {
-      avatar: "https://placehold.co/100x100",
-      name: "IronManMK2",
-      id: -123123123,
-    },
-    {
-      avatar: "https://placehold.co/100x100",
-      name: "IronManM2K2xx",
-      id: -1231232123,
-    },
-    {
-      avatar: "https://placehold.co/100x100",
-      name: "IronManM2K2xx",
-      id: -1231232123,
-    },
-  ];
-
-  useEffect(() => {
-    // 模拟从后端获取数据
-    const fetchGroups = async () => {
-      try {
-        // 这里应替换为实际的API调用
-        // const response = await fetch("/api/groups");
-        // const data = await response.json();
-        setGroups(data);
-      } catch (error) {
-        console.error("Failed to fetch groups:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchGroups();
-  }, []);
-
-  if (loading) {
+  const { groups, isLoading, error: httpError } = useBoundGroups();
+  if (isLoading) {
     // 骨架
     return (
       <div className="container mx-auto px-4 py-8">
@@ -92,10 +47,13 @@ export default function GroupsPage() {
             const userAgent = navigator.userAgent;
             if (/iPad|iPhone|iPod|android/.test(userAgent)) {
               console.log("当前设备是 移动端");
+            } else {
+              console.log("当前设备是 桌面端");
             }
+            const botName = getBotName();
 
             window.Telegram.WebApp.openTelegramLink(
-              "https://t.me/transchatbot?startgroup"
+              `https://t.me/${botName}?startgroup`
             );
           }}
         >
@@ -103,7 +61,7 @@ export default function GroupsPage() {
         </Button>
       </div>
 
-      {!loading && groups.length === 0 && (
+      {!isLoading && groups.targets.length === 0 && (
         <Alert className="mb-6">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>提示</AlertTitle>
@@ -114,7 +72,7 @@ export default function GroupsPage() {
       )}
 
       <ul className="space-y-4">
-        {groups.map((group) => (
+        {groups.targets.map((group) => (
           <li key={group.id}>
             <Link
               href={`/teshop/transchat/groups/${group.id}`}
