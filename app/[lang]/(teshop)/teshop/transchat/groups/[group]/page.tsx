@@ -14,12 +14,16 @@ import Link from "next/link";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
 import { useTargetDetail } from "./@service";
+import { useAxios } from "@/src/ui/utils/useAxios";
+import ChoiceTicket from "./choice_ticket";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: string } }) {
   const router = useRouter();
+  const axios = useAxios();
   const groupId = params.group;
   const [isTranslationEnabled, setIsTranslationEnabled] = useState(true);
+  const [isUnbinding, setIsUnbinding] = useState(false);
   const { group, isLoading, error } = useTargetDetail(groupId);
 
   // 如果 loding 则显示 loading
@@ -27,6 +31,26 @@ export default function GroupPage({ params }: { params: { group: string } }) {
     // 骨架
     return <Loading />;
   }
+
+  const handleUnbindTicket = async () => {
+    if (!group.target.related_ticket_id) return;
+    setIsUnbinding(true);
+    try {
+      await axios().then((ax) =>
+        ax.post(
+          `/api/trade/tickets/${group.target.related_ticket_id}/unbind/${group.target.bind_target}`
+        )
+      );
+      // 解绑成功后刷新页面或更新状态
+      window.location.reload();
+      console.info("解绑套餐成功");
+    } catch (error) {
+      console.error("解绑套餐失败", error);
+      // 这里可以添加错误提示
+    } finally {
+      setIsUnbinding(false);
+    }
+  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -64,10 +88,9 @@ export default function GroupPage({ params }: { params: { group: string } }) {
           <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
             <span className="text-sm font-medium text-gray-500">到期时间</span>
             <span className="text-sm font-semibold">
-              {group.target.related_ticket_id ?? "-"}
+              {group.ticket ? group.ticket.expire : "-"}
             </span>
           </div>
-          {/* 如果有所属付费套餐则显示退出套餐按钮 */}
           {group.target.related_ticket_id && (
             <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
               <span className="text-sm font-medium text-gray-500">
@@ -78,7 +101,8 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                   variant="outline"
                   size="sm"
                   className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
-                  onClick={() => console.log("退出套餐")}
+                  onClick={handleUnbindTicket}
+                  disabled={isUnbinding}
                 >
                   <Unlink className="h-4 w-4" />
                 </Button>
@@ -91,14 +115,19 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                 加入套餐
               </span>
               <span className="text-sm font-semibold">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
-                  onClick={() => console.log("加入套餐")}
+                <ChoiceTicket
+                  onChoice={(ticketId) => {
+                    console.log("加入套餐", ticketId);
+                  }}
                 >
-                  <LinkIcon className="h-4 w-4" />
-                </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
+                  >
+                    <LinkIcon className="h-4 w-4" />
+                  </Button>
+                </ChoiceTicket>
               </span>
             </div>
           )}

@@ -70,7 +70,7 @@ export default function ChoiceGroup({ onChoice, children }: ChoiceGroupProps) {
                   className={`flex items-center justify-between p-2 cursor-pointer hover:bg-gray-100 transition-colors border-b border-gray-200`}
                   onClick={() => onChoice(group.id)}
                 >
-                  <div className="flex items-center space-x-3 hover:bg-gray-200 active:bg-gray-300 focus:bg-gray-300 transition-colors duration-200 p-2 rounded-md">
+                  <div className="flex items-center space-x-3 p-2 rounded-md">
                     <Avatar className="w-10 h-10">
                       <img
                         src={group.avatar}

@@ -11,17 +11,17 @@ export const getBotName = () => {
 
 
 export interface BoundGroup {
-  id: string;
+  id: number;
   name: string;
   avatar: string;
   related_ticket_id?: number;
   product: string;
-  bing_target: string;
+  bind_target: string;
 }
 
 export interface TargetDetail {
   target: BoundGroup;
-  ticket: PurchasedTicket;
+  ticket?: PurchasedTicket;
 }
 
 export const useTargetDetail = (targetId: string) => {
