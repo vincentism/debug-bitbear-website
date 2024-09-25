@@ -257,7 +257,7 @@ export function TicketBindUI(props: Props) {
       },
     };
     return axios().then(function (ax) {
-      ax.patch(`/api/trade/ticket_bind`, body).then((res) => {
+      ax.patch(`/api/target/TransChat/update`, body).then((res) => {
         console.debug("onSubmit response ", res);
         sendNotice({
           status: "success",
