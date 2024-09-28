@@ -63,6 +63,7 @@ export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
                         value={ticket.id}
                         id={ticket.id}
                         className="mr-2"
+                        disabled={ticket.usage.used >= ticket.usage.total}
                       />
                       <span className="font-medium truncate max-w-[15rem]">
                         {ticket.name}

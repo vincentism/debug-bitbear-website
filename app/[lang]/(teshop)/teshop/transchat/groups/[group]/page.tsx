@@ -117,6 +117,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
               <span className="text-sm font-semibold">
                 <ChoiceTicket
                   onChoice={(ticketId) => {
+                    // TODO 加入套餐
                     console.log("加入套餐", ticketId);
                   }}
                 >
