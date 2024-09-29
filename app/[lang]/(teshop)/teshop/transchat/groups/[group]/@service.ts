@@ -17,6 +17,23 @@ export interface BoundGroup {
   related_ticket_id?: number;
   product: string;
   bind_target: string;
+  config: TargetConfig;
+}
+
+export interface TargetConfig {
+  enabled: boolean;
+  targets:
+  {
+    source: string,
+    target: string,
+  }[];
+}
+
+export interface UpdateTargetConfig {
+  id: number;
+  product: string;
+  bind_target: string;
+  config: TargetConfig;
 }
 
 export interface TargetDetail {

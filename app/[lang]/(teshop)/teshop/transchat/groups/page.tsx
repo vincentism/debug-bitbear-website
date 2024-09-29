@@ -12,7 +12,7 @@ import { Skeleton } from "@/src/ui/components/ui/skeleton";
 import { getBotName, useBoundGroups } from "./@service";
 
 export default function GroupsPage() {
-  const { groups, isLoading, error: httpError } = useBoundGroups();
+  const { groups, isLoading, error: httpError, mutate } = useBoundGroups();
   if (isLoading || !groups) {
     // 骨架
     return (
@@ -93,15 +93,7 @@ export default function GroupsPage() {
       </ul>
 
       <div className="mt-4 flex justify-center">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            // 这里可以添加刷新逻辑，例如重新获取群组列表
-            // 如果使用了 SWR，可以调用 mutate 函数来刷新数据
-            // mutate('/api/target/TransChat/all');
-          }}
-        >
+        <Button variant="outline" size="sm" onClick={() => mutate()}>
           <RefreshCw className="mr-2 h-4 w-4" />
           刷新列表
         </Button>

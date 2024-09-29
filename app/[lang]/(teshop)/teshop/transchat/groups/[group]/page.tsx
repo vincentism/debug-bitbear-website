@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
-import { useTargetDetail } from "./@service";
+import { UpdateTargetConfig, useTargetDetail } from "./@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
@@ -23,7 +23,6 @@ export default function GroupPage({ params }: { params: { group: string } }) {
   const router = useRouter();
   const axios = useAxios();
   const groupId = params.group;
-  const [isTranslationEnabled, setIsTranslationEnabled] = useState(true);
   const [isUnbinding, setIsUnbinding] = useState(false);
   const { group, isLoading, error, mutate } = useTargetDetail(groupId);
 
@@ -32,6 +31,12 @@ export default function GroupPage({ params }: { params: { group: string } }) {
     // 骨架
     return <Loading />;
   }
+  if (error && error.response?.status === 404) {
+    router.back();
+    return;
+  }
+
+  let langTargets = group.target.config.targets;
 
   const handleUnbindTicket = async () => {
     if (!group.target.related_ticket_id) return;
@@ -77,6 +82,40 @@ export default function GroupPage({ params }: { params: { group: string } }) {
         description: error.message,
         variant: "destructive",
       });
+    }
+  };
+
+  const handleTranslationToggle = async (
+    enabled: boolean,
+    targets: { source: string; target: string }[]
+  ) => {
+    try {
+      await axios().then((ax) =>
+        ax.patch(`/api/target/TransChat/update`, {
+          id: group.target.id,
+          product: group.target.product,
+          bind_target: group.target.bind_target,
+          config: {
+            enabled: enabled,
+            targets: langTargets,
+          },
+        } as UpdateTargetConfig)
+      );
+      toast({
+        title: "已提交更新",
+        variant: "success",
+        duration: 2000,
+      });
+    } catch (error) {
+      console.error("更新翻译状态失败", error);
+      toast({
+        title: "更新翻译状态失败",
+        description: "请稍后重试",
+        variant: "destructive",
+        duration: 2000,
+      });
+    } finally {
+      mutate();
     }
   };
 
@@ -164,10 +203,10 @@ export default function GroupPage({ params }: { params: { group: string } }) {
             <span className="text-sm font-medium text-gray-500">开启翻译</span>
             <span className="text-sm font-semibold">
               <Switch
-                checked={isTranslationEnabled}
-                onCheckedChange={() =>
-                  setIsTranslationEnabled(!isTranslationEnabled)
-                }
+                checked={group.target.config.enabled}
+                onCheckedChange={(enable) => {
+                  handleTranslationToggle(enable, langTargets);
+                }}
                 className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
               />
             </span>

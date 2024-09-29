@@ -22,11 +22,12 @@ export const useBoundGroups = () => {
     data: groups,
     isLoading,
     error,
+    mutate
   } = useSWR(`/api/target/TransChat/all`, (url: string) =>
     axios()
       .then((ax) => ax.get<Result<{ targets: BoundGroup[] }>>(url))
       .then((res) => res.data.data)
   );
 
-  return { groups, isLoading, error };
+  return { groups, isLoading, error, mutate };
 };
