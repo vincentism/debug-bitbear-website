@@ -16,6 +16,7 @@ import { Switch } from "@/src/ui/components/ui/switch";
 import { useTargetDetail } from "./@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./choice_ticket";
+import { toast } from "@/src/ui/components/ui/use-toast";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: string } }) {
@@ -24,7 +25,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
   const groupId = params.group;
   const [isTranslationEnabled, setIsTranslationEnabled] = useState(true);
   const [isUnbinding, setIsUnbinding] = useState(false);
-  const { group, isLoading, error } = useTargetDetail(groupId);
+  const { group, isLoading, error, mutate } = useTargetDetail(groupId);
 
   // 如果 loding 则显示 loading
   if (isLoading) {
@@ -42,13 +43,40 @@ export default function GroupPage({ params }: { params: { group: string } }) {
         )
       );
       // 解绑成功后刷新页面或更新状态
-      window.location.reload();
+      mutate();
       console.info("解绑套餐成功");
     } catch (error) {
       console.error("解绑套餐失败", error);
       // 这里可以添加错误提示
     } finally {
       setIsUnbinding(false);
+    }
+  };
+
+  const handleBindTicket = async (ticketId: number) => {
+    // 绑定套餐
+    try {
+      const response = await axios().then((ax) =>
+        ax.post(`/api/trade/tickets/${ticketId}/bind/${group.target.id}`)
+      );
+      if (response.data.code === "OK") {
+        toast({
+          title: "绑定套餐成功",
+          variant: "success",
+          duration: 2000,
+        });
+        // 绑定成功后刷新页面
+        mutate();
+      } else {
+        throw new Error(response.data.msg);
+      }
+    } catch (error) {
+      console.error("绑定套餐失败", error);
+      toast({
+        title: "绑定套餐失败",
+        description: error.message,
+        variant: "destructive",
+      });
     }
   };
 
@@ -117,8 +145,8 @@ export default function GroupPage({ params }: { params: { group: string } }) {
               <span className="text-sm font-semibold">
                 <ChoiceTicket
                   onChoice={(ticketId) => {
-                    // TODO 加入套餐
                     console.log("加入套餐", ticketId);
+                    handleBindTicket(ticketId);
                   }}
                 >
                   <Button

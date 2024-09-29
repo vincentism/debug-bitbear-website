@@ -17,13 +17,13 @@ import { usePurchasedTickets } from "../../tickets/checkout/@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 
 interface ChoiceGroupProps {
-  onChoice: (ticketId: string) => void;
+  onChoice: (ticketId: number) => void;
   children: React.ReactNode;
 }
 
 export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
   const { tickets, isLoading, error: httpError } = usePurchasedTickets();
-  const [selectedTicket, setSelectedTicket] = useState<string>("");
+  const [selectedTicket, setSelectedTicket] = useState<number>(-1);
 
   if (isLoading) {
     return (
@@ -34,6 +34,17 @@ export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
   function submitChoice(): void {
     onChoice(selectedTicket);
   }
+
+  const isFull = (used: number, total: number) => {
+    return used >= total;
+  };
+  const usedFormat = (used: number, total: number) => {
+    const text = `${used}/${total}`;
+    if (isFull(used, total)) {
+      return <span className="text-xs text-red-500 ml-2">{text}</span>;
+    }
+    return text;
+  };
 
   return (
     <Dialog>
@@ -47,24 +58,34 @@ export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
           <CardContent className="p-0">
             <ScrollArea className="h-[300px]">
               <RadioGroup
-                value={selectedTicket}
-                onValueChange={setSelectedTicket}
+                value={selectedTicket.toString()}
+                onValueChange={(value) => {
+                  setSelectedTicket(parseInt(value));
+                }}
               >
                 {tickets.map((ticket, index) => (
                   <div
                     key={ticket.id}
                     className={`flex items-center justify-between p-2 cursor-pointer hover:bg-gray-100 transition-colors border-b border-gray-200`}
                     onClick={() => {
+                      if (isFull(ticket.usage.used, ticket.usage.total)) {
+                        return;
+                      }
                       setSelectedTicket(ticket.id);
                     }}
                   >
                     <div className="flex items-center space-x-3 p-2 rounded-md">
                       <RadioGroupItem
-                        value={ticket.id}
-                        id={ticket.id}
-                        className="mr-2"
+                        value={ticket.id.toString()}
+                        id={ticket.id.toString()}
+                        className={`mr-2 ${
+                          ticket.usage.used >= ticket.usage.total
+                            ? "opacity-50 cursor-not-allowed"
+                            : ""
+                        }`}
                         disabled={ticket.usage.used >= ticket.usage.total}
                       />
+
                       <span className="font-medium truncate max-w-[15rem]">
                         {ticket.name}
                         <div>
@@ -73,7 +94,8 @@ export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
                           </span>
                           &nbsp;
                           <span className="text-xs text-gray-500">
-                            已使用: {ticket.usage.used}/{ticket.usage.total}
+                            已使用:
+                            {usedFormat(ticket.usage.used, ticket.usage.total)}
                           </span>
                         </div>
                       </span>
@@ -86,7 +108,9 @@ export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
         </Card>
         <DialogFooter>
           <DialogClose asChild>
-            <Button onClick={submitChoice}>提交</Button>
+            <Button onClick={submitChoice} disabled={selectedTicket === -1}>
+              提交
+            </Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

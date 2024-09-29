@@ -13,7 +13,7 @@ import { getBotName, useBoundGroups } from "./@service";
 
 export default function GroupsPage() {
   const { groups, isLoading, error: httpError } = useBoundGroups();
-  if (isLoading) {
+  if (isLoading || !groups) {
     // 骨架
     return (
       <div className="container mx-auto px-4 py-8">

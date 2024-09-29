@@ -47,7 +47,7 @@ export const usePlans = () => {
 };
 
 export interface PurchasedTicket {
-  id: string,
+  id: number,
   label: string,
   name: string,
   expire: string,

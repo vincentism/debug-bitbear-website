@@ -81,7 +81,6 @@ export function useAxios(): () => Promise<AxiosInstance> {
       }
       return instance;
     }
-    console.info("========++++")
 
     const session = await getSession();
     accessToken = session?.access_token ?? "";

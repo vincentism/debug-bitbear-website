@@ -31,11 +31,12 @@ export const useTargetDetail = (targetId: string) => {
     data: group,
     isLoading,
     error,
+    mutate,
   } = useSWR(`/api/target/TransChat/${targetId}`, (url: string) =>
     axios()
       .then((ax) => ax.get<Result<TargetDetail>>(url))
       .then((res) => res.data.data)
   );
 
-  return { group, isLoading, error };
+  return { group, isLoading, error, mutate };
 };
