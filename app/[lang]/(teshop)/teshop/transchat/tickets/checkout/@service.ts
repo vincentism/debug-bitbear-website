@@ -95,11 +95,12 @@ export const usePurchasedTicketTargets = (ticketId: number) => {
     data: ticket,
     isLoading,
     error,
+    mutate,
   } = useSWR(`/api/trade/tickets/${ticketId}/detail`, (url: string) =>
     axios()
       .then((ax) => ax.get<Result<PurchasedTicketDetail>>(url))
       .then((res) => res.data.data)
   );
 
-  return { ticket, isLoading, error };
+  return { ticket, isLoading, error, mutate };
 };

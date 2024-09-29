@@ -16,12 +16,8 @@ import Link from "next/link";
 import ChoiceGroup from "./choice_group";
 import { Ticket } from "@/src/ui/components/product/types";
 import { usePurchasedTicketTargets } from "../checkout/@service";
-
-interface BoundGroup {
-  id: number;
-  name: string;
-  avatar: string;
-}
+import { useAxios } from "@/src/ui/utils/useAxios";
+import { toast } from "@/src/ui/components/ui/use-toast";
 
 export default function TicketDetailPage({
   params,
@@ -29,11 +25,13 @@ export default function TicketDetailPage({
   params: { ticket: number };
 }) {
   const router = useRouter();
+  const axios = useAxios();
 
   const {
     ticket,
     isLoading,
     error: httpError,
+    mutate,
   } = usePurchasedTicketTargets(params.ticket);
   if (isLoading) {
     return (
@@ -55,10 +53,26 @@ export default function TicketDetailPage({
     );
   }
 
-  const handleUnbind = async (targetKey: string) => {
-    // 处理解除绑定逻辑
-    console.log("Unbind group:", targetKey);
-    // 在实际应用中,这里应该调用API来解除绑定,然后更新状态
+  const handleUnbindTicket = async (bind_target: string) => {
+    try {
+      await axios().then((ax) =>
+        ax.post(`/api/trade/tickets/${ticket.id}/unbind/${bind_target}`)
+      );
+      toast({
+        title: "解绑成功",
+        variant: "success",
+        duration: 2000,
+      });
+    } catch (error) {
+      // 这里可以添加错误提示
+      toast({
+        title: "解绑失败",
+        variant: "destructive",
+        duration: 2000,
+      });
+    } finally {
+      mutate();
+    }
   };
 
   return (
@@ -119,10 +133,10 @@ export default function TicketDetailPage({
             <Button
               variant="outline"
               size="sm"
-              onClick={() => handleUnbind(plan.bind_target)}
+              onClick={() => handleUnbindTicket(plan.bind_target)}
             >
               <Unlink className="h-4 w-4 mr-2" />
-              解绑
+              退出
             </Button>
           </CardContent>
         </Card>

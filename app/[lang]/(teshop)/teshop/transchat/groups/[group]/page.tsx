@@ -190,7 +190,8 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                   onClick={handleUnbindTicket}
                   disabled={isUnbinding}
                 >
-                  <Unlink className="h-4 w-4" />
+                  <Unlink className="h-4 w-4 mr-2" />
+                  退出
                 </Button>
               </span>
             </div>
@@ -212,7 +213,8 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                     size="sm"
                     className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
                   >
-                    <LinkIcon className="h-4 w-4" />
+                    <LinkIcon className="h-4 w-4 mr-2" />
+                    加入
                   </Button>
                 </ChoiceTicket>
               </span>
