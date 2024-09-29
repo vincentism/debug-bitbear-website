@@ -18,7 +18,11 @@ export interface BoundGroup {
   product: string;
   bind_target: string;
   config: TargetConfig;
-}
+  metadata: {
+    supported_languages: { [code: string]: string };
+  };
+};
+
 
 export interface TargetConfig {
   enabled: boolean;

@@ -17,6 +17,7 @@ import { UpdateTargetConfig, useTargetDetail } from "./@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
+import ChoiceLang from "./choice_lang";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: string } }) {
@@ -217,26 +218,23 @@ export default function GroupPage({ params }: { params: { group: string } }) {
 
         <h5 className="text-sm mt-6 ml-2">语言配置</h5>
         <ul className="space-y-0 mt-2">
-          <li key={group.target.id}>
-            <Link
-              className="flex items-center justify-center p-4 bg-white rounded-t-lg shadow transition-shadow duration-200"
-              href={""}
-            >
-              <span className="text-sm">
-                🇨🇳中 <ChevronsRight className="inline" /> 🇬🇧英
-              </span>
-            </Link>
-          </li>
-          <li key={group.target.id}>
-            <Link
-              className="flex items-center justify-center p-4 bg-white rounded-b-lg shadow transition-shadow duration-200"
-              href={""}
-            >
-              <span className="text-sm">
-                🇬🇧英 <ChevronsRight className="inline" /> 🇨🇳中
-              </span>
-            </Link>
-          </li>
+          {langTargets.map((lang) => (
+            <li key={lang.target}>
+              <ChoiceLang
+                targetId={group.target.id}
+                groupId={groupId}
+                sourceLanguage={lang.source}
+                targetLanguage={lang.target}
+                supportedLanguages={Object.entries(
+                  group.target.metadata.supported_languages
+                ).map(([code, name]) => ({ code, name }))}
+                onLanguagesChange={(current, target) => {
+                  console.log("----- current", current);
+                  console.log("-----target", target);
+                }}
+              ></ChoiceLang>
+            </li>
+          ))}
         </ul>
 
         <div className="space-y-4 mt-6">
