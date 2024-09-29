@@ -1,16 +1,9 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import Loading from "./loading";
 import { useRouter } from "next/navigation";
-import {
-  ChevronsRight,
-  ChevronLeft,
-  ChevronRight,
-  Unlink,
-  Link as LinkIcon,
-} from "lucide-react";
-import Link from "next/link";
+import { ChevronLeft, Unlink, Link as LinkIcon } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
 import { UpdateTargetConfig, useTargetDetail } from "./@service";
@@ -18,6 +11,7 @@ import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import ChoiceLang from "./choice_lang";
+import { cn } from "@/lib/utils";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: string } }) {
@@ -63,7 +57,9 @@ export default function GroupPage({ params }: { params: { group: string } }) {
     // 绑定套餐
     try {
       const response = await axios().then((ax) =>
-        ax.post(`/api/trade/tickets/${ticketId}/bind/${group.target.id}`)
+        ax.post(`/api/trade/tickets/${ticketId}/bind/${group.target.id}`, {
+          product: group.target.product,
+        })
       );
       if (response.data.code === "OK") {
         toast({
@@ -86,7 +82,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
     }
   };
 
-  const handleTranslationToggle = async (
+  const handleUpdateConfig = async (
     enabled: boolean,
     targets: { source: string; target: string }[]
   ) => {
@@ -117,6 +113,28 @@ export default function GroupPage({ params }: { params: { group: string } }) {
       });
     } finally {
       mutate();
+    }
+  };
+
+  const handleDeleteTarget = async (targetId: number) => {
+    try {
+      await axios().then((ax) =>
+        ax.delete(`/api/target/TransChat/${targetId}`)
+      );
+      toast({
+        title: "删除成功",
+        variant: "success",
+        duration: 2000,
+      });
+      mutate();
+    } catch (error) {
+      console.error("删除失败", error);
+      toast({
+        title: "删除失败",
+        description: "请稍后重试",
+        variant: "destructive",
+        duration: 2000,
+      });
     }
   };
 
@@ -206,7 +224,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
               <Switch
                 checked={group.target.config.enabled}
                 onCheckedChange={(enable) => {
-                  handleTranslationToggle(enable, langTargets);
+                  handleUpdateConfig(enable, langTargets);
                 }}
                 className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
               />
@@ -218,20 +236,26 @@ export default function GroupPage({ params }: { params: { group: string } }) {
 
         <h5 className="text-sm mt-6 ml-2">语言配置</h5>
         <ul className="space-y-0 mt-2">
-          {langTargets.map((lang) => (
+          {langTargets.map((lang, index) => (
             <li key={lang.target}>
               <ChoiceLang
+                index={index}
                 targetId={group.target.id}
-                groupId={groupId}
                 sourceLanguage={lang.source}
                 targetLanguage={lang.target}
                 supportedLanguages={Object.entries(
                   group.target.metadata.supported_languages
                 ).map(([code, name]) => ({ code, name }))}
-                onLanguagesChange={(current, target) => {
-                  console.log("----- current", current);
-                  console.log("-----target", target);
+                onLanguagesChange={(source, target, index) => {
+                  langTargets[index].source = source;
+                  langTargets[index].target = target;
+                  handleUpdateConfig(group.target.config.enabled, langTargets);
+                  // mutate();
                 }}
+                className={cn(
+                  index === 0 ? "rounded-t-lg" : "",
+                  index === langTargets.length - 1 ? "rounded-b-lg" : ""
+                )}
               ></ChoiceLang>
             </li>
           ))}
@@ -241,7 +265,9 @@ export default function GroupPage({ params }: { params: { group: string } }) {
           <Button
             variant="destructive"
             className="w-full justify-center text-center"
-            onClick={() => {}}
+            onClick={() => {
+              handleDeleteTarget(group.target.id);
+            }}
           >
             <span>解除绑定</span>
           </Button>
