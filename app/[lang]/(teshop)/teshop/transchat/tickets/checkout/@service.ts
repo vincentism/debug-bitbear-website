@@ -59,6 +59,7 @@ export interface PurchasedTicket {
 
 export interface PurchasedTicketDetail extends PurchasedTicket {
   detail: {
+    id: number,
     bind_target: string, // user_id or group_id
     target_name: string,
     target_avatar: string,
