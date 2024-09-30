@@ -113,9 +113,10 @@ export default function ChoiceLang({
         </div>
         <DialogFooter>
           <Button
-            onClick={() =>
-              onLanguagesChange(selectedSource, selectedTarget, index)
-            }
+            onClick={() => {
+              onLanguagesChange(selectedSource, selectedTarget, index);
+              setIsOpen(false);
+            }}
           >
             保存
           </Button>

@@ -271,7 +271,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
               handleDeleteTarget(group.target.id);
             }}
           >
-            <span>解除绑定</span>
+            <span>删除群</span>
           </Button>
         </div>
       </Suspense>

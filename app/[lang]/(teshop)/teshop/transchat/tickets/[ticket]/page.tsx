@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/src/ui/components/ui/button";
 import {
@@ -14,7 +13,6 @@ import { Skeleton } from "@/src/ui/components/ui/skeleton";
 import { ChevronLeft, ChevronRight, Plus, Unlink } from "lucide-react";
 import Link from "next/link";
 import ChoiceGroup from "./choice_group";
-import { Ticket } from "@/src/ui/components/product/types";
 import { usePurchasedTicketTargets } from "../checkout/@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
@@ -75,6 +73,39 @@ export default function TicketDetailPage({
     }
   };
 
+  const handleChoice = async (
+    choices: { bind_target: string; target_id: number }[]
+  ) => {
+    try {
+      await Promise.all(
+        choices.map(async (choice) => {
+          const response = await axios().then((ax) =>
+            ax.post(
+              `/api/trade/tickets/${ticket.id}/bind/${choice.target_id}`,
+              {
+                product: "TransChat",
+              }
+            )
+          );
+        })
+      );
+    } catch (error) {
+      console.error("绑定套餐失败", error);
+      toast({
+        title: "绑定套餐失败",
+        description: error.response.data.msg,
+        variant: "destructive",
+      });
+    } finally {
+      // toast({
+      //   title: "处理成功",
+      //   variant: "success",
+      //   duration: 2000,
+      // });
+      mutate();
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex items-center mb-6">
@@ -104,7 +135,7 @@ export default function TicketDetailPage({
       </Card>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-semibold">绑定的群聊</h2>
-        <ChoiceGroup onChoice={() => {}}>
+        <ChoiceGroup onChoice={handleChoice}>
           <Button variant="outline" size="sm" onClick={() => {}}>
             <Plus className="h-4 w-4 mr-2" />
             绑定群
