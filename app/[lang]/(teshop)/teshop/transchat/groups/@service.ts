@@ -1,5 +1,6 @@
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
+import { BoundGroup } from "./[group]/@service";
 
 export const getBotName = () => {
   if (window.Telegram.WebApp.initDataUnsafe.user.username === "moli520") {
@@ -8,12 +9,6 @@ export const getBotName = () => {
   return "TransChat_bot";
 };
 
-
-export interface BoundGroup {
-  id: string;
-  name: string;
-  avatar: string;
-}
 
 export const useBoundGroups = () => {
   const axios = useAxios();
