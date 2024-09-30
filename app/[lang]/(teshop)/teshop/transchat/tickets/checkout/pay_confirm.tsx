@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from "@/src/ui/components/ui/card";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import { Loader2 } from "lucide-react";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
@@ -35,6 +36,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
     "usdt" | "lemonsqueezy" | "alipay"
   >("lemonsqueezy");
   const [uniquifier, setUniquifier] = useState<string>("");
+  const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
@@ -47,7 +49,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
     const actualAmount = plan[period].usd;
     axios().then((ax) =>
       ax
-        .post<Result<{ amount: string }>>(
+        .post<Result<{ amount: string; expired_at: number }>>(
           `/api/goods/TransChat/pick_usdt_uniquifier`,
           {
             product: "TransChat",
@@ -56,6 +58,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
         )
         .then((res) => {
           setUniquifier(res.data.data.amount);
+          setExpiredAt(res.data.data.expired_at);
         })
     );
   }, [paymentMethod, period]);
@@ -93,7 +96,10 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
             }
           )
         );
-
+        if (!isOpen) {
+          clearInterval(intervalId);
+          return;
+        }
         if (data.data.status === "paid") {
           clearInterval(intervalId);
           toast({
@@ -101,7 +107,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
             variant: "success",
             duration: 2000,
           });
-          router.push("/teshop/transchat/plans"); // 重定向到 套餐页面
+          router.push("/teshop/transchat/tickets"); // 重定向到 套餐页面
         }
       } catch (error) {
         console.error("检查订单状态失败", error);
@@ -211,18 +217,18 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
           <div className="flex items-center justify-end">
             {paymentMethod === "alipay" ? (
               <span className="text-sm font-bold">
-                总计 ¥{plan[period].rmb}
+                总计: ¥{plan[period].rmb}
               </span>
             ) : paymentMethod === "usdt" ? (
               <div>
                 <span className="text-sm font-bold">
                   {/* 总计 {plan[period].usd} U */}
-                  总计 {uniquifier} U
+                  总计: {uniquifier} U
                 </span>
               </div>
             ) : (
               <span className="text-sm font-bold">
-                总计 ${plan[period].usd}
+                总计: ${plan[period].usd}
               </span>
             )}
           </div>
@@ -238,6 +244,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
                     toast({
                       duration: 2000,
                       description: "已复制到剪贴板",
+                      variant: "success",
                     });
                     navigator.clipboard.writeText(usdtAddress);
                   }}
@@ -249,6 +256,9 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
                 USDT支付请【精确到小数点】便于自动化完成购物流程。
                 <br />
                 有效期30分钟，请在有效期内完成支付。
+                <p className="">
+                  订单有效期：{new Date(expiredAt * 1000).toLocaleString()}
+                </p>
               </div>
             </>
           )}
@@ -259,6 +269,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
           disabled={isSubmitting}
         >
           {isSubmitting ? "待确认..." : "提交订单"}
+          {isSubmitting && <Loader2 className="w-4 h-4 ml-2 animate-spin" />}
         </Button>
       </DialogContent>
     </Dialog>

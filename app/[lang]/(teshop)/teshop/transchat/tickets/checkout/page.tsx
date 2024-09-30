@@ -107,6 +107,14 @@ export default function CheckoutPage() {
                 ))}
               </li>
               <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
+                无翻译次数限制
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
+                变更群组
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
                 {plan.features.tts ? (
                   <Check className="h-4 w-4 mr-2 text-green-500" />
                 ) : (
@@ -114,18 +122,15 @@ export default function CheckoutPage() {
                 )}
                 语音翻译
               </li>
+              {/*
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
-                无翻译次数限制
+                上下文记忆
               </li>
               <li className="flex items-center text-gray-600 text-sm">
                 <Ban className="h-4 w-4 mr-2 text-red-500" />
                 配置群聊上下文(提高翻译精准度)
-              </li>
-              <li className="flex items-center text-gray-600 text-sm">
-                <Check className="h-4 w-4 mr-2 text-green-500" />
-                变更群组
-              </li>
+              </li> */}
             </ul>
           </CardContent>
           <CardFooter>
