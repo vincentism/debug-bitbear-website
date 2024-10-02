@@ -39,7 +39,6 @@ export default function Transbot() {
       <p className="mb-4">请按照以下步骤操作迁移：</p>
       <Card>
         <CardHeader>
-          <CardTitle>迁移步骤</CardTitle>
           <CardDescription>
             <ol className="list-decimal list-inside mb-4">
               <li className="mb-2">
@@ -78,6 +77,13 @@ export default function Transbot() {
               </li>
               <li className="mb-2">点击提交即可完成迁移!!</li>
             </ol>
+
+            <p className="mb-4 text-blue-700 font-bold">
+              今后，您可以直接在 TranChat Mini APP中完成对群聊的管理 & 购买 &
+              续费。
+              <br></br>
+              新的Mini APP 功能更强，套餐更丰富，管理更方便！套餐加量不加价！！
+            </p>
             <p className="mb-4">
               我们为此给您带来的不便深表歉意。
               <br />
