@@ -1,9 +1,9 @@
 import axios, { AxiosInstance, formToJSON } from "axios";
 import { useTranslation } from "react-i18next";
 
-import { useNotice } from "@/src/state/notice";
 import { getSession } from "./supabase";
 import { useRouter } from "next/navigation";
+import { toast } from "../components/ui/use-toast";
 
 export type Result<T> = {
   data: T;
@@ -13,7 +13,6 @@ export type Result<T> = {
 
 export function useAxios(): () => Promise<AxiosInstance> {
   const { t } = useTranslation();
-  const { sendNotice } = useNotice();
   const router = useRouter();
   var accessToken: string | null = null;
 
@@ -47,24 +46,24 @@ export function useAxios(): () => Promise<AxiosInstance> {
     (error) => {
       if (axios.isAxiosError(error)) {
         let msg = error.response?.data?.msg || error.message;
-        sendNotice({
+        toast({
           title: msg,
-          status: "error",
+          variant: "error",
         });
       } else if (error.response) {
         const response = error.response;
         const status = response.status;
         if ([401, 403].includes(status)) {
           console.error("Unauthorized");
-          sendNotice({
+          toast({
             title: t("session.unauthorized"),
-            status: "error",
+            variant: "error",
           });
           router.push("/login");
         } else {
-          sendNotice({
+          toast({
             title: response?.data?.msg || 'Unknow Error',
-            status: "error",
+            variant: "error",
           });
         }
       }

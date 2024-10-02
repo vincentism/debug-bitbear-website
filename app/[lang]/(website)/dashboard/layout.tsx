@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-
+import { RecoilRoot } from "recoil";
 import { getSession } from "@/src/ui/utils/supabase";
-import Provider from "@/src/ui/Provider";
+import { Toaster } from "@/src/ui/components/ui/toaster";
 
 export default function DashboardLayout({
   children,
@@ -19,8 +19,9 @@ export default function DashboardLayout({
   });
 
   return (
-    <>
-      <Provider>{children}</Provider>
-    </>
+    <div>
+      <RecoilRoot>{children}</RecoilRoot>
+      <Toaster />
+    </div>
   );
 }

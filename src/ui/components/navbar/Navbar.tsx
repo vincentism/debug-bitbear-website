@@ -1,7 +1,6 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import ThemeIcon from "./togger";
-import Provider from "@/src/ui/Provider";
 import LoginButton from "@/src/ui/LoginButton";
 import { LangProps } from "@/src/types/props";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -66,9 +65,7 @@ export default async function Navbar({ params: { lang } }) {
                 </Link>
               ))}
 
-              <Provider>
-                <LoginButton />
-              </Provider>
+              <LoginButton />
             </div>
           </div>
         </nav>

@@ -2,9 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Metadata } from "next";
 import { AiOutlineRobot } from "react-icons/ai";
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from "@chakra-ui/react";
 
 import { useActiveTab } from "@/src/state/userTabs";
 import i18n from "@/lib/i18n/i18n";
@@ -37,38 +35,7 @@ export default function Dashboard(props: Props) {
   return (
     <div>
       <div className="mt-4">
-        <Tabs defaultIndex={0}>
-          <TabList>
-            {tabs.map((tabItem, index) => (
-              <Tab
-                key={tabItem}
-                aria-controls={`panel-${tabItem}`}
-                value={tabItem}
-                onSelect={() => {
-                  setTab(tabItem);
-                  router.push(`/dashboard/${tabItem}`);
-                }}
-              >
-                {tabsSet[tabItem].icon}
-                {i18n.t(`user.products.${tabItem}`)}
-              </Tab>
-            ))}
-          </TabList>
-          <TabPanels>
-            {tabs.map((tabItem, index) => (
-              <TabPanel
-                id={tabItem}
-                key={tabItem}
-                onSelect={() => {
-                  setTab(tabItem);
-                  router.push(`/dashboard/${tabItem}`);
-                }}
-              >
-                <div>{tabsSet[tabItem].element}</div>
-              </TabPanel>
-            ))}
-          </TabPanels>
-        </Tabs>
+        <Transbot />
       </div>
     </div>
   );

@@ -4,23 +4,15 @@ import { useActiveTab } from "@/src/state/userTabs";
 import { useTitle } from "@/src/ui/utils/head";
 import i18n from "@/lib/i18n/i18n";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
-import Link from "next/link";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/src/ui/components/ui/card";
+import { Card, CardDescription, CardHeader } from "@/src/ui/components/ui/card";
 import { getSession } from "@/src/ui/utils/supabase";
 import { toast } from "@/src/ui/components/ui/use-toast";
-import { useNotice } from "@/src/state/notice";
 
 export default function Transbot() {
   useTitle(i18n.t("product.bot.translate.name"));
   const axios = useAxios();
   const [userId, setUserId] = useState<string | null>(null);
 
-  const { sendNotice } = useNotice();
   useEffect(() => {
     getSession().then((session) => {
       setUserId(session.user.id);
@@ -65,8 +57,8 @@ export default function Transbot() {
                   className="cursor-pointer text-blue-600 hover:text-blue-800 p-1 border-blue-300"
                   onClick={() => {
                     navigator.clipboard.writeText(userId || "");
-                    sendNotice({
-                      status: "success",
+                    toast({
+                      variant: "success",
                       title: "已复制",
                     });
                   }}
