@@ -44,26 +44,20 @@ export function useAxios(): () => Promise<AxiosInstance> {
       return response;
     },
     (error) => {
-      if (axios.isAxiosError(error)) {
-        let msg = error.response?.data?.msg || error.message;
-        toast({
-          title: msg,
-          variant: "error",
-        });
-      } else if (error.response) {
+      if (error.response) {
         const response = error.response;
         const status = response.status;
-        if ([401, 403].includes(status)) {
+        if ([401].includes(status)) {
           console.error("Unauthorized");
           toast({
             title: t("session.unauthorized"),
-            variant: "error",
+            variant: "destructive",
           });
           router.push("/login");
         } else {
           toast({
             title: response?.data?.msg || 'Unknow Error',
-            variant: "error",
+            variant: "destructive",
           });
         }
       }
