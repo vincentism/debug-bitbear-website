@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -42,7 +42,6 @@ export default function PaymentModal({
 }: PaymentModalProps) {
   const axios = useAxios();
   const { toast } = useToast();
-  const [isOpen, setIsOpen] = useState(false);
   const [period, setPeriod] = useState<"monthly" | "annually">("monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
@@ -53,8 +52,15 @@ export default function PaymentModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
+  const open = useRef(false);
+  const intervalId = useRef(null);
+
   useEffect(() => {
     setIsSubmitting(false);
+    if (intervalId) {
+      clearInterval(intervalId.current);
+      console.info("stop order status check.. ", intervalId);
+    }
     if (paymentMethod !== "usdt") {
       return;
     }
@@ -104,9 +110,14 @@ export default function PaymentModal({
 
   // 订单轮询
   const pollOrderStatus = (outTradeNo: string) => {
-    const intervalId = setInterval(async () => {
+    intervalId.current = setInterval(async () => {
       try {
-        console.info("check order status.. ", outTradeNo);
+        console.info(
+          "check order status.. ",
+          outTradeNo,
+          intervalId.current,
+          open.current
+        );
         const { data } = await axios().then((ax) =>
           ax.get<Result<{ status: string }>>(
             `/api/goods/TransChat/order_status`,
@@ -115,14 +126,15 @@ export default function PaymentModal({
             }
           )
         );
-        console.info("---------- ", isOpen, isSubmitting);
-        if (!isOpen || !isSubmitting) {
+
+        if (!open.current) {
           console.info("stop order status check.. ", outTradeNo);
-          clearInterval(intervalId);
+          clearInterval(intervalId.current);
           return;
         }
+
         if (data.data.status === "paid") {
-          clearInterval(intervalId);
+          clearInterval(intervalId.current);
           toast({
             description: "订单已完成",
             variant: "success",
@@ -133,7 +145,7 @@ export default function PaymentModal({
       } catch (error) {
         console.error("检查订单状态失败", error);
       }
-    }, 2000); // 每5秒检查一次订单状态
+    }, 3000); // 每3秒检查一次订单状态
   };
 
   async function handleSubmitOrder() {
@@ -162,14 +174,13 @@ export default function PaymentModal({
 
   return (
     <Dialog
-      open={isOpen}
-      onOpenChange={(open) => {
-        setIsOpen(open);
+      onOpenChange={(o) => {
+        open.current = o;
         setIsSubmitting(false);
       }}
     >
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>支付确认</DialogTitle>
           <DialogDescription>请选择支付方式并完成付款</DialogDescription>
