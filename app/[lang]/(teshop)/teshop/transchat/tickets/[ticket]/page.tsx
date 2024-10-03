@@ -10,12 +10,20 @@ import {
   CardTitle,
 } from "@/src/ui/components/ui/card";
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
-import { ChevronLeft, ChevronRight, Plus, Unlink } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  RefreshCw,
+  Unlink,
+} from "lucide-react";
 import Link from "next/link";
-import ChoiceGroup from "./choice_group";
-import { usePurchasedTicketTargets } from "../checkout/@service";
+import ChoiceGroup from "./@choice_group";
+import { usePlans, usePurchasedTicketTargets } from "../checkout/@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
+import PaymentModal from "../checkout/@pay_confirm";
+import Loading from "./@loading";
 
 export default function TicketDetailPage({
   params,
@@ -26,29 +34,20 @@ export default function TicketDetailPage({
   const axios = useAxios();
 
   const {
+    plans: plansData,
+    isLoading: isPlansLoading,
+    error: plansHttpError,
+  } = usePlans();
+
+  const {
     ticket,
     isLoading,
     error: httpError,
     mutate,
   } = usePurchasedTicketTargets(params.ticket);
-  if (isLoading) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <Skeleton className="h-8 w-32 mb-4" />
-        <Card className="mb-6">
-          <CardHeader>
-            <Skeleton className="h-6 w-24 mb-2" />
-            <Skeleton className="h-4 w-full" />
-          </CardHeader>
-          <CardContent>
-            <Skeleton className="h-4 w-full mb-2" />
-            <Skeleton className="h-4 w-full mb-2" />
-          </CardContent>
-        </Card>
-        <Skeleton className="h-10 w-full mb-4" />
-        <Skeleton className="h-20 w-full" />
-      </div>
-    );
+
+  if (isPlansLoading || isLoading) {
+    return <Loading />;
   }
 
   const handleUnbindTicket = async (bind_target: string) => {
@@ -122,16 +121,31 @@ export default function TicketDetailPage({
             {ticket.name}
           </CardTitle>
           <CardDescription className="text-gray-600">
-            到期时间: {ticket.expire}
+            <div>
+              到期时间: {ticket.expire}
+              <span className="ml-2 text-sm text-gray-700 font-medium">
+                已绑定群:{" "}
+                <span className="font-bold text-blue-600">
+                  {ticket.usage.used}
+                </span>
+                /<span className="text-gray-500">{ticket.usage.total}</span>
+              </span>
+            </div>
+            <div className="mt-4 float-end">
+              <PaymentModal
+                ticket={ticket}
+                variant="renew"
+                plan={plansData.data.find(
+                  (plan) => plan.label === ticket.label
+                )}
+              >
+                <Button variant="outline" className="" size="sm">
+                  <RefreshCw className="mr-2 h-4 w-4" /> 续费
+                </Button>
+              </PaymentModal>
+            </div>
           </CardDescription>
         </CardHeader>
-        <CardContent className="bg-opacity-70">
-          <span className="text-sm text-gray-700 font-medium">
-            已绑定群:{" "}
-            <span className="font-bold text-blue-600">{ticket.usage.used}</span>
-            /<span className="text-gray-500">{ticket.usage.total}</span>
-          </span>
-        </CardContent>
       </Card>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-semibold">绑定的群聊</h2>

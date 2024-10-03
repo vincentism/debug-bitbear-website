@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/src/ui/components/ui/card";
 import { AlertCircle, Ban, Check, ChevronLeft, Star } from "lucide-react";
-import Loading from "./loading";
+import Loading from "./@loading";
 import { Badge } from "@/src/ui/components/ui/badge";
 import {
   Alert,
@@ -19,7 +19,8 @@ import {
 } from "@/src/ui/components/ui/alert";
 
 import { usePlans, Plan } from "./@service";
-import PaymentModal from "./pay_confirm";
+import PaymentModal from "./@pay_confirm";
+import { Button } from "@/src/ui/components/ui/button";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -134,7 +135,9 @@ export default function CheckoutPage() {
             </ul>
           </CardContent>
           <CardFooter>
-            <PaymentModal plan={plan} />
+            <PaymentModal plan={plan} variant="new">
+              <Button className="w-full">购买</Button>
+            </PaymentModal>
           </CardFooter>
         </Card>
       ))}

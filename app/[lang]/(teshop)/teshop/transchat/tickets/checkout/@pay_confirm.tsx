@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import { Order, Plan } from "./@service";
+import { Order, Plan, PurchasedTicketDetail } from "./@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
 import { useToast } from "@/src/ui/components/ui/use-toast";
@@ -27,7 +27,19 @@ import { Loader2 } from "lucide-react";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
-export default function PaymentModal({ plan }: { plan: Plan }) {
+interface PaymentModalProps {
+  variant: "new" | "renew";
+  ticket?: PurchasedTicketDetail;
+  plan: Plan;
+  children: React.ReactNode;
+}
+
+export default function PaymentModal({
+  ticket,
+  variant,
+  plan,
+  children,
+}: PaymentModalProps) {
   const axios = useAxios();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
@@ -68,17 +80,23 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
     paymentMethod: "usdt" | "lemonsqueezy" | "alipay",
     period: "monthly" | "annually"
   ) => {
+    const url =
+      variant === "new"
+        ? "/api/trade/buy"
+        : `/api/trade/tickets/${ticket?.id}/renew`;
+    const params = {
+      product: "TransChat",
+      plan: plan.label,
+      period: period,
+      payment_method: paymentMethod,
+      uniquifier: paymentMethod === "usdt" ? uniquifier : undefined,
+    };
+
     return axios()
       .then((ax) =>
         ax.post<Result<{ redirect_url: string; out_trade_no: string }>>(
-          "/api/trade/buy",
-          {
-            product: "TransChat",
-            plan: plan.label,
-            period: period,
-            payment_method: paymentMethod,
-            uniquifier: paymentMethod === "usdt" ? uniquifier : undefined,
-          }
+          url,
+          params
         )
       )
       .then((res) => res.data);
@@ -88,6 +106,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
   const pollOrderStatus = (outTradeNo: string) => {
     const intervalId = setInterval(async () => {
       try {
+        console.info("check order status.. ", outTradeNo);
         const { data } = await axios().then((ax) =>
           ax.get<Result<{ status: string }>>(
             `/api/goods/TransChat/order_status`,
@@ -96,7 +115,9 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
             }
           )
         );
-        if (!isOpen) {
+        console.info("---------- ", isOpen, isSubmitting);
+        if (!isOpen || !isSubmitting) {
+          console.info("stop order status check.. ", outTradeNo);
           clearInterval(intervalId);
           return;
         }
@@ -121,20 +142,21 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
       const { data } = await submitOrder(plan, paymentMethod, period);
       if (paymentMethod === "usdt") {
         //
-      } else {
+      }
+      if (data?.redirect_url.length > 0) {
         window.Telegram.WebApp.openLink(data.redirect_url);
       }
 
       // 启动订单状态轮询
-      setOutTradeNo(data.out_trade_no);
-      pollOrderStatus(data.out_trade_no);
-
-      console.log("提交订单成功", data);
+      if (data?.out_trade_no) {
+        setIsSubmitting(true);
+        setOutTradeNo(data.out_trade_no);
+        pollOrderStatus(data.out_trade_no);
+        console.log("提交订单成功", data);
+      }
     } catch (error) {
       setIsSubmitting(false);
       console.error("提交订单失败", error);
-    } finally {
-      setIsSubmitting(true);
     }
   }
 
@@ -146,9 +168,7 @@ export default function PaymentModal({ plan }: { plan: Plan }) {
         setIsSubmitting(false);
       }}
     >
-      <DialogTrigger asChild>
-        <Button className="w-full">购买</Button>
-      </DialogTrigger>
+      <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>支付确认</DialogTitle>
