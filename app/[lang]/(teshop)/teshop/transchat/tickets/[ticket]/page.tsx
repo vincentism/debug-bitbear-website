@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/src/ui/components/ui/button";
 import {
@@ -15,11 +16,16 @@ import {
   ChevronRight,
   Plus,
   RefreshCw,
+  Trash,
   Unlink,
 } from "lucide-react";
 import Link from "next/link";
 import ChoiceGroup from "./@choice_group";
-import { usePlans, usePurchasedTicketTargets } from "../checkout/@service";
+import {
+  ticketExpired,
+  usePlans,
+  usePurchasedTicketTargets,
+} from "../checkout/@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import PaymentModal from "../checkout/@pay_confirm";
@@ -96,12 +102,27 @@ export default function TicketDetailPage({
         variant: "destructive",
       });
     } finally {
-      // toast({
-      //   title: "处理成功",
-      //   variant: "success",
-      //   duration: 2000,
-      // });
       mutate();
+    }
+  };
+
+  const handleDeleteTicket = async () => {
+    try {
+      await axios().then((ax) =>
+        ax.delete(`/api/trade/tickets/${ticket.id}/remove`)
+      );
+      toast({
+        title: "删除成功",
+        variant: "success",
+        duration: 2000,
+      });
+      router.push("/teshop/transchat/tickets");
+    } catch (error) {
+      toast({
+        title: "删除失败",
+        variant: "destructive",
+        duration: 2000,
+      });
     }
   };
 
@@ -131,31 +152,47 @@ export default function TicketDetailPage({
                 /<span className="text-gray-500">{ticket.usage.total}</span>
               </span>
             </div>
-            <div className="mt-4 float-end">
-              <PaymentModal
-                ticket={ticket}
-                variant="renew"
-                plan={plansData.data.find(
-                  (plan) => plan.label === ticket.label
-                )}
-              >
-                <Button variant="outline" className="" size="sm">
-                  <RefreshCw className="mr-2 h-4 w-4" /> 续费
-                </Button>
-              </PaymentModal>
-            </div>
           </CardDescription>
         </CardHeader>
       </Card>
-      <div className="flex justify-between items-center mb-4">
+
+      <div className="mt-2 flex gap-2">
+        {ticketExpired(ticket) && (
+          <Button
+            variant="destructive"
+            className=""
+            size="sm"
+            onClick={handleDeleteTicket}
+          >
+            <Trash className="mr-2 h-4 w-4" /> 删除
+          </Button>
+        )}
+        <PaymentModal
+          ticket={ticket}
+          variant="renew"
+          plan={plansData.data.find((plan) => plan.label === ticket.label)}
+        >
+          <Button variant="outline" className="" size="sm">
+            <RefreshCw className="mr-2 h-4 w-4" /> 续费
+          </Button>
+        </PaymentModal>
+      </div>
+
+      <div className="flex justify-between items-center mb-4 mt-2">
         <h2 className="text-xl font-semibold">绑定的群聊</h2>
         <ChoiceGroup onChoice={handleChoice}>
-          <Button variant="outline" size="sm" onClick={() => {}}>
+          <Button
+            disabled={ticketExpired(ticket)}
+            variant="outline"
+            size="sm"
+            onClick={() => {}}
+          >
             <Plus className="h-4 w-4 mr-2" />
             绑定群
           </Button>
         </ChoiceGroup>
       </div>
+
       {ticket.detail.map((plan) => (
         <Card key={plan.bind_target} className="mb-4">
           <CardContent className="flex items-center justify-between p-4">
