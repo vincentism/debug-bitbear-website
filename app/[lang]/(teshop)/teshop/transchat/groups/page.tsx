@@ -57,7 +57,7 @@ export default function GroupsPage() {
             }, 10000);
           }}
         >
-          <Plus className="mr-2 h-4 w-4" /> 关联群聊
+          <Plus className="mr-2 h-4 w-4" /> 关联群
         </Button>
       </div>
       {alertWhenRelate && (
@@ -82,7 +82,7 @@ export default function GroupsPage() {
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>提示</AlertTitle>
           <AlertDescription>
-            您还没有关联任何群聊。点击右上角的「关联群聊」按钮来添加新的群聊。
+            您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。
           </AlertDescription>
         </Alert>
       )}
