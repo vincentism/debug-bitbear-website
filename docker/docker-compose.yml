@@ -1,8 +1,5 @@
 services:
   with-docker-multi-env-production:
-    build:
-      context: ../
-      dockerfile: docker/Dockerfile
-    image: with-docker-multi-env-production
+    image: bitbear-website:latest
     ports:
       - "8090:3000"
