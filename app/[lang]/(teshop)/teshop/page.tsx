@@ -1,5 +1,7 @@
 "use client";
 
-export default function Page({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+import React from "react";
+
+export default function TeshopPage() {
+  return <></>;
 }

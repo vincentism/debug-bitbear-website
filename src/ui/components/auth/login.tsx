@@ -49,43 +49,35 @@ export default function Login() {
           variables: {
             sign_in: {
               email_label: "Email",
-              password_label: t<string>("session.sign_in.password_label"),
-              button_label: t<string>("session.sign_in.button_label"),
-              email_input_placeholder: t<string>(
+              password_label: t("session.sign_in.password_label"),
+              button_label: t("session.sign_in.button_label"),
+              email_input_placeholder: t(
                 "session.sign_in.email_input_placeholder"
               ),
-              password_input_placeholder: t<string>(
+              password_input_placeholder: t(
                 "session.sign_in.password_input_placeholder"
               ),
-              loading_button_label: t<string>(
-                "session.sign_in.loading_button_label"
-              ),
-              social_provider_text: t<string>(
-                "session.sign_in.social_provider_text"
-              ),
-              link_text: t<string>("session.sign_in.link_text"),
+              loading_button_label: t("session.sign_in.loading_button_label"),
+              social_provider_text: t("session.sign_in.social_provider_text"),
+              link_text: t("session.sign_in.link_text"),
             },
             sign_up: {
-              email_label: t<string>("session.sign_up.email_label"),
-              password_label: t<string>("session.sign_up.password_label"),
-              email_input_placeholder: t<string>(
+              email_label: t("session.sign_up.email_label"),
+              password_label: t("session.sign_up.password_label"),
+              email_input_placeholder: t(
                 "session.sign_up.email_input_placeholder"
               ),
-              password_input_placeholder: t<string>(
+              password_input_placeholder: t(
                 "session.sign_up.password_input_placeholder"
               ),
-              button_label: t<string>("session.sign_up.button_label"),
-              loading_button_label: t<string>(
-                "session.sign_up.loading_button_label"
-              ),
-              social_provider_text: t<string>(
-                "session.sign_up.social_provider_text"
-              ),
-              link_text: t<string>("session.sign_up.link_text"),
-              confirmation_text: t<string>("session.sign_up.confirmation_text"),
+              button_label: t("session.sign_up.button_label"),
+              loading_button_label: t("session.sign_up.loading_button_label"),
+              social_provider_text: t("session.sign_up.social_provider_text"),
+              link_text: t("session.sign_up.link_text"),
+              confirmation_text: t("session.sign_up.confirmation_text"),
             },
             forgotten_password: {
-              link_text: t<string>("session.forgotten_password.link_text"),
+              link_text: t("session.forgotten_password.link_text"),
             },
           },
         }}

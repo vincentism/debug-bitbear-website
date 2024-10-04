@@ -3,7 +3,6 @@ import { AiFillExclamationCircle } from "react-icons/ai";
 
 import { useCopyToClipboard } from "react-use";
 import i18n from "@/lib/i18n/i18n";
-import { useNotice } from "../../../state/notice";
 import {
   Card,
   CardContent,
@@ -13,6 +12,7 @@ import {
 } from "../ui/card";
 import { Badge } from "../ui/badge";
 import usdt from "/node_modules/cryptocurrency-icons/32/icon/usdt.png";
+import { toast } from "../ui/use-toast";
 
 interface DigitalCurrency {
   id: string;
@@ -33,8 +33,6 @@ const digitalCurrencys: DigitalCurrency[] = [
 interface Props {}
 
 export default function DigitalCurrencyPane(props: Props) {
-  const { sendNotice } = useNotice();
-
   const defaultDigitalCurrency = "usdt";
   const [state, copyToClipboard] = useCopyToClipboard();
   const [currentDigitalCurrency, setCurrentDigitalCurrency] = useState(
@@ -77,9 +75,9 @@ export default function DigitalCurrencyPane(props: Props) {
                     variant="outline"
                     onClick={() => {
                       copyToClipboard(currentAddress);
-                      sendNotice({
+                      toast({
                         title: i18n.t("notice.copied_to_clipboard"),
-                        status: "success",
+                        variant: "success",
                       });
                     }}
                   >
