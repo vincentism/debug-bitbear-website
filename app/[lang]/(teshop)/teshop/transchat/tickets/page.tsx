@@ -12,9 +12,12 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/src/ui/components/ui/use-toast";
-import { PurchasedTicket, usePurchasedTickets } from "./checkout/@service";
+import {
+  PurchasedTicket,
+  ticketExpired,
+  usePurchasedTickets,
+} from "./checkout/@service";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/src/ui/components/ui/badge";
 
 // 购买的套餐列表
 export default function TicketsPage() {
@@ -27,11 +30,6 @@ export default function TicketsPage() {
       <div className="flex justify-center items-center h-screen">加载中...</div>
     );
   }
-
-  const expired = (ticket: PurchasedTicket) => {
-    const expiredDate = new Date(ticket.expire);
-    return expiredDate < new Date();
-  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -70,7 +68,7 @@ export default function TicketsPage() {
                 <p
                   className={cn(
                     "text-sm",
-                    expired(ticket) ? "text-red-500" : "text-gray-400"
+                    ticketExpired(ticket) ? "text-red-500" : "text-gray-400"
                   )}
                 >
                   到期日期: {ticket.expire}

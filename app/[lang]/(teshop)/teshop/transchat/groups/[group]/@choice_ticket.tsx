@@ -13,7 +13,10 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import { usePurchasedTickets } from "../../tickets/checkout/@service";
+import {
+  ticketExpired,
+  usePurchasedTickets,
+} from "../../tickets/checkout/@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 
 interface ChoiceGroupProps {
@@ -63,45 +66,50 @@ export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
                   setSelectedTicket(parseInt(value));
                 }}
               >
-                {tickets.map((ticket, index) => (
-                  <div
-                    key={ticket.id}
-                    className={`flex items-center justify-between p-2 cursor-pointer hover:bg-gray-100 transition-colors border-b border-gray-200`}
-                    onClick={() => {
-                      if (isFull(ticket.usage.used, ticket.usage.total)) {
-                        return;
-                      }
-                      setSelectedTicket(ticket.id);
-                    }}
-                  >
-                    <div className="flex items-center space-x-3 p-2 rounded-md">
-                      <RadioGroupItem
-                        value={ticket.id.toString()}
-                        id={ticket.id.toString()}
-                        className={`mr-2 ${
-                          ticket.usage.used >= ticket.usage.total
-                            ? "opacity-50 cursor-not-allowed"
-                            : ""
-                        }`}
-                        disabled={ticket.usage.used >= ticket.usage.total}
-                      />
+                {tickets
+                  .filter((ticket) => !ticketExpired(ticket))
+                  .map((ticket, index) => (
+                    <div
+                      key={ticket.id}
+                      className={`flex items-center justify-between p-2 cursor-pointer hover:bg-gray-100 transition-colors border-b border-gray-200`}
+                      onClick={() => {
+                        if (isFull(ticket.usage.used, ticket.usage.total)) {
+                          return;
+                        }
+                        setSelectedTicket(ticket.id);
+                      }}
+                    >
+                      <div className="flex items-center space-x-3 p-2 rounded-md">
+                        <RadioGroupItem
+                          value={ticket.id.toString()}
+                          id={ticket.id.toString()}
+                          className={`mr-2 ${
+                            ticket.usage.used >= ticket.usage.total
+                              ? "opacity-50 cursor-not-allowed"
+                              : ""
+                          }`}
+                          disabled={ticket.usage.used >= ticket.usage.total}
+                        />
 
-                      <span className="font-medium truncate max-w-[15rem]">
-                        {ticket.name}
-                        <div>
-                          <span className="text-xs text-gray-500">
-                            到期时间: {ticket.expire}
-                          </span>
-                          &nbsp;
-                          <span className="text-xs text-gray-500">
-                            已使用:
-                            {usedFormat(ticket.usage.used, ticket.usage.total)}
-                          </span>
-                        </div>
-                      </span>
+                        <span className="font-medium truncate max-w-[15rem]">
+                          {ticket.name}
+                          <div>
+                            <span className="text-xs text-gray-500">
+                              到期时间: {ticket.expire}
+                            </span>
+                            &nbsp;
+                            <span className="text-xs text-gray-500">
+                              已使用:
+                              {usedFormat(
+                                ticket.usage.used,
+                                ticket.usage.total
+                              )}
+                            </span>
+                          </div>
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
               </RadioGroup>
             </ScrollArea>
           </CardContent>

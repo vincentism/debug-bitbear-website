@@ -1,16 +1,16 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import Loading from "./loading";
+import Loading from "./@loading";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, Unlink, Link as LinkIcon } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
 import { UpdateTargetConfig, useTargetDetail } from "./@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
-import ChoiceTicket from "./choice_ticket";
+import ChoiceTicket from "./@choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
-import ChoiceLang from "./choice_lang";
+import ChoiceLang from "./@choice_lang";
 import { cn } from "@/lib/utils";
 
 // group 是 group id

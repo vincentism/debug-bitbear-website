@@ -73,6 +73,11 @@ export interface PurchasedTicketDetail extends PurchasedTicket {
   }[]
 }
 
+export const ticketExpired = (ticket: PurchasedTicket) => {
+  const expiredDate = new Date(ticket.expire);
+  return expiredDate < new Date();
+};
+
 export const usePurchasedTickets = () => {
   const axios = useAxios();
 
