@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/src/ui/components/ui/button";
-import { AlertCircle, ChevronRight, Plus, RefreshCw } from "lucide-react";
+import { AlertCircle, ChevronRight, Plus, RefreshCw, X } from "lucide-react";
 import {
   Alert,
   AlertDescription,
@@ -10,8 +10,10 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
 import { getBotName, useBoundGroups } from "./@service";
+import { useState } from "react";
 
 export default function GroupsPage() {
+  const [alertWhenRelate, setAlertWhenRelate] = useState(false);
   const { groups, isLoading, error: httpError, mutate } = useBoundGroups();
   if (isLoading || !groups) {
     // 骨架
@@ -35,6 +37,7 @@ export default function GroupsPage() {
       </div>
     );
   }
+  const userAgent = navigator.userAgent;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -44,23 +47,36 @@ export default function GroupsPage() {
           variant="default"
           size="sm"
           onClick={() => {
-            const userAgent = navigator.userAgent;
-            if (/iPad|iPhone|iPod|android/.test(userAgent)) {
-              console.log("当前设备是 移动端");
-            } else {
-              console.log("当前设备是 桌面端");
-            }
             const botName = getBotName();
-
             window.Telegram.WebApp.openTelegramLink(
               `https://t.me/${botName}?startgroup`
             );
+            setAlertWhenRelate(true);
+            setTimeout(() => {
+              setAlertWhenRelate(false);
+            }, 10000);
           }}
         >
           <Plus className="mr-2 h-4 w-4" /> 关联群聊
         </Button>
       </div>
-
+      {alertWhenRelate && (
+        <Alert className="mb-6 relative text-blue-600">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>提示</AlertTitle>
+          <AlertDescription>
+            1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。
+            <br />
+            2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。
+          </AlertDescription>
+          <a
+            className="absolute top-2 right-2"
+            onClick={() => setAlertWhenRelate(false)}
+          >
+            <X className="h-4 w-4" />
+          </a>
+        </Alert>
+      )}
       {!isLoading && groups.targets.length === 0 && (
         <Alert className="mb-6">
           <AlertCircle className="h-4 w-4" />
@@ -70,7 +86,6 @@ export default function GroupsPage() {
           </AlertDescription>
         </Alert>
       )}
-
       <ul className="space-y-4">
         {groups.targets.map((group) => (
           <li key={group.id}>
@@ -91,7 +106,6 @@ export default function GroupsPage() {
           </li>
         ))}
       </ul>
-
       <div className="mt-4 flex justify-center">
         <Button variant="outline" size="sm" onClick={() => mutate()}>
           <RefreshCw className="mr-2 h-4 w-4" />
