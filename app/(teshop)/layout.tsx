@@ -2,7 +2,7 @@
 
 import { Toaster } from "@/src/ui/components/ui/toaster";
 import Script from "next/script";
-import "../../globals.css";
+import "../globals.css";
 import "./teshop.css";
 
 export default function RootLayout({
