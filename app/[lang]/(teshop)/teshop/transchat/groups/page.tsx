@@ -61,7 +61,7 @@ export default function GroupsPage() {
         </Button>
       </div>
       {alertWhenRelate && (
-        <Alert className="mb-6 relative text-blue-600">
+        <Alert className="mb-6 bg-blue-100 border-blue-400 text-blue-900">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>提示</AlertTitle>
           <AlertDescription>
