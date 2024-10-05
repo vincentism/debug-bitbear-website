@@ -3,7 +3,7 @@ name: Docker Build And Push To TencentCloud Hub
 on:
   push:
     tags:
-      - "v*.*"
+      - "v*.*.*"
 
 jobs:
   build:
