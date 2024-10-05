@@ -80,9 +80,9 @@ export default function CheckoutPage() {
             <CardTitle>{plan.name}</CardTitle>
             <CardDescription>
               <span className="text-2xl font-bold">${plan.monthly.usd}</span>/
-              monthly
+              每月
               <div className={"mt-1"}>
-                <span className="text-sm">${plan.annually.usd}</span>/ annually
+                <span className="text-sm">${plan.annually.usd}</span>/ 每年
                 <Badge className="!normal-case mb-4 ml-2" variant="outline">
                   <span className="text-[10px] text-green-600 font-semibold">
                     -20%OFF
