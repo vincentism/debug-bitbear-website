@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Users, Package, HelpCircle } from "lucide-react";
+import { Users, Package, HelpCircle, Languages } from "lucide-react";
 
 const navItems = [
+  { href: "/teshop/transchat/translate", label: "翻译", icon: Languages },
   { href: "/teshop/transchat/groups", label: "群聊", icon: Users },
   { href: "/teshop/transchat/tickets", label: "套餐", icon: Package },
   { href: "/teshop/transchat/help", label: "帮助", icon: HelpCircle },
