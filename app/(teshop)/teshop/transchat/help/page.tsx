@@ -8,6 +8,7 @@ import {
 import { AlertCircle } from "lucide-react";
 import Migrate from "./migrate";
 import { Button } from "@/src/ui/components/ui/button";
+import Products from "@/src/ui/components/product/products";
 
 export default function Page() {
   return (
@@ -22,11 +23,12 @@ export default function Page() {
           </Migrate>
         </AlertDescription>
       </Alert>
-      <Alert className="mb-6">
+      {/* <Alert className="mb-6">
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>提示</AlertTitle>
         <AlertDescription>更多功能正在完善中...</AlertDescription>
-      </Alert>
+      </Alert> */}
+      <Products />
     </div>
   );
 }
