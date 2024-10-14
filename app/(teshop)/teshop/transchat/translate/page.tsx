@@ -1,5 +1,6 @@
 "use client";
 
+import React, { useState } from "react";
 import { Button } from "@/src/ui/components/ui/button";
 import { ArrowRightLeft, Copy, X } from "lucide-react";
 import { Textarea } from "@/src/ui//components/ui/textarea";
@@ -14,7 +15,8 @@ import { Card, CardContent } from "@/src/ui//components/ui/card";
 import useSWR from "swr";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
-import { useRef, useState } from "react";
+
+import Loading from "./@loading";
 
 interface Language {
   code: string;
@@ -53,7 +55,7 @@ export default function TranslatePage() {
   const [targetLanguage, setTargetLanguage] = useState<string>("en");
 
   const { languages, isLoading, error } = useLanguages();
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <Loading />;
 
   Telegram.WebApp.CloudStorage.getItem(
     "translate-source-language",
