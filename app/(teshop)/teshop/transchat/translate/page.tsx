@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/src/ui/components/ui/button";
-import { ArrowRightLeft } from "lucide-react";
+import { ArrowRightLeft, Copy, X } from "lucide-react";
 import { Textarea } from "@/src/ui//components/ui/textarea";
 import {
   Select,
@@ -13,6 +13,8 @@ import {
 import { Card, CardContent } from "@/src/ui//components/ui/card";
 import useSWR from "swr";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import { toast } from "@/src/ui/components/ui/use-toast";
+import { useRef, useState } from "react";
 
 interface Language {
   code: string;
@@ -39,19 +41,66 @@ export const useLanguages = () => {
 };
 
 export default function TranslatePage() {
+  const translateResultRef = useRef<HTMLTextAreaElement>(null);
+
+  const [sourceLanguage, setSourceLanguage] = useState<string>("auto");
+  const [targetLanguage, setTargetLanguage] = useState<string>("en");
+
   const { languages, isLoading, error } = useLanguages();
   if (isLoading) return <div>Loading...</div>;
 
-  const supportedLanguages = languages.data.languages || [];
+  Telegram.WebApp.CloudStorage.getItem(
+    "translate-source-language",
+    (error, value) => {
+      if (value) {
+        setSourceLanguage(value);
+      }
+    }
+  );
+  Telegram.WebApp.CloudStorage.getItem(
+    "translate-target-language",
+    (error, value) => {
+      console.log("----targetLanguage", value);
+      if (value) {
+        setTargetLanguage(value);
+      }
+    }
+  );
+
+  const auto = {
+    code: "auto",
+    flag: "🌐",
+    display_name: "自动识别",
+  };
+
+  // 自动识别选项放在第一位
+  const supportedLanguages = [auto, ...(languages.data.languages || [])];
+
+  if (targetLanguage === "auto") {
+    setTargetLanguage("en");
+  }
+
+  const onHandleChange = (key: string, value: string) => {
+    console.log("----key", key);
+    console.log("----value", value);
+    if (key === "sourceLanguage") {
+      setSourceLanguage(value);
+      Telegram.WebApp.CloudStorage.setItem("translate-source-language", value);
+    } else if (key === "targetLanguage") {
+      setTargetLanguage(value);
+      Telegram.WebApp.CloudStorage.setItem("translate-target-language", value);
+    }
+  };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-2xl">
-      <h1 className="text-2xl font-bold mb-6">翻译</h1>
-
-      <Card>
-        <CardContent className="p-4">
+    <div className="container mx-auto px-4 py-4 max-w-2xl h-screen flex flex-col">
+      <Card className="flex-grow flex flex-col">
+        <CardContent className="p-4 flex flex-col h-full">
           <div className="flex justify-between mb-4">
-            <Select>
+            <Select
+              value={sourceLanguage}
+              onValueChange={(value) => onHandleChange("sourceLanguage", value)}
+            >
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="选择源语言" />
               </SelectTrigger>
@@ -67,21 +116,70 @@ export default function TranslatePage() {
             <Button variant="ghost" size="sm" className="mx-1">
               <ArrowRightLeft />
             </Button>
-            <Select>
+            <Select
+              value={targetLanguage}
+              onValueChange={(value) => onHandleChange("targetLanguage", value)}
+            >
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="选择目标语言" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="zh">中文</SelectItem>
-                <SelectItem value="en">英语</SelectItem>
-                <SelectItem value="ja">日语</SelectItem>
+                {supportedLanguages.slice(1).map((language) => (
+                  <SelectItem key={language.code} value={language.code}>
+                    {language.flag}
+                    {language.display_name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
-          <Textarea placeholder="输入要翻译的文本" className="mb-4" />
-          <Textarea placeholder="翻译结果" readOnly className="mb-4" />
-          <div className="flex justify-end">
-            <Button>翻译</Button>
+
+          <div className="relative mb-4 flex-grow">
+            <Textarea
+              placeholder="输入要翻译的文本"
+              className="h-full resize-none pr-10"
+              id="translate-input"
+            />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute bottom-2 right-2"
+              onClick={() => {
+                // 清空数据
+                document.getElementById("translate-input").textContent = "";
+              }}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+          <div className="flex justify-center mb-4">
+            <Button className="w-full">翻译</Button>
+          </div>
+          <div className="relative mb-4 flex-grow">
+            <Textarea
+              placeholder="翻译结果"
+              readOnly
+              className="h-full resize-none pr-10"
+              ref={translateResultRef}
+            />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute bottom-2 right-2"
+              onClick={() => {
+                // 实现复制功能
+                navigator.clipboard.writeText(
+                  translateResultRef.current?.value || ""
+                );
+                toast({
+                  title: "Copied successfully",
+                  variant: "success",
+                  duration: 1000,
+                });
+              }}
+            >
+              <Copy className="h-4 w-4" />
+            </Button>
           </div>
         </CardContent>
       </Card>
