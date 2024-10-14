@@ -1,5 +1,7 @@
-import { Button } from "@/src/ui/components/ui/button";
+"use client";
 
+import { Button } from "@/src/ui/components/ui/button";
+import { ArrowRightLeft } from "lucide-react";
 import { Textarea } from "@/src/ui//components/ui/textarea";
 import {
   Select,
@@ -9,14 +11,39 @@ import {
   SelectValue,
 } from "@/src/ui//components/ui/select";
 import { Card, CardContent } from "@/src/ui//components/ui/card";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/src/ui//components/ui/tabs";
+import useSWR from "swr";
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
+
+interface Language {
+  code: string;
+  flag: string;
+  display_name: string;
+}
+
+export const useLanguages = () => {
+  const axios = useAxios();
+
+  const {
+    data: languages,
+    isLoading,
+    error,
+  } = useSWR<Result<{ languages: Language[] }>>(
+    `/api/language/list`,
+    (url: string) =>
+      axios()
+        .then((ax) => ax.get(url))
+        .then((res) => res.data)
+  );
+
+  return { languages, isLoading, error };
+};
 
 export default function TranslatePage() {
+  const { languages, isLoading, error } = useLanguages();
+  if (isLoading) return <div>Loading...</div>;
+
+  const supportedLanguages = languages.data.languages || [];
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-2xl">
       <h1 className="text-2xl font-bold mb-6">翻译</h1>
@@ -29,28 +56,16 @@ export default function TranslatePage() {
                 <SelectValue placeholder="选择源语言" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="zh">中文</SelectItem>
-                <SelectItem value="en">英语</SelectItem>
-                <SelectItem value="ja">日语</SelectItem>
+                {supportedLanguages.map((language) => (
+                  <SelectItem key={language.code} value={language.code}>
+                    {language.flag}
+                    {language.display_name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
-            <Button variant="outline" size="icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3 7h6"></path>
-                <path d="M21 17h-6"></path>
-                <path d="m16 3-3 3 3 3"></path>
-                <path d="m8 21 3-3-3-3"></path>
-              </svg>
+            <Button variant="ghost" size="sm" className="mx-1">
+              <ArrowRightLeft />
             </Button>
             <Select>
               <SelectTrigger className="w-[180px]">
