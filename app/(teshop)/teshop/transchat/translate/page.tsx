@@ -110,7 +110,15 @@ export default function TranslatePage() {
                 ))}
               </SelectContent>
             </Select>
-            <Button variant="ghost" size="sm" className="mx-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="mx-1"
+              onClick={() => {
+                onHandleChange("sourceLanguage", targetLanguage);
+                onHandleChange("targetLanguage", sourceLanguage);
+              }}
+            >
               <ArrowRightLeft />
             </Button>
             <Select
