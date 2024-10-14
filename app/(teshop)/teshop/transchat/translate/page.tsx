@@ -22,6 +22,12 @@ interface Language {
   display_name: string;
 }
 
+const auto = {
+  code: "auto",
+  flag: "🌐",
+  display_name: "自动识别",
+};
+
 export const useLanguages = () => {
   const axios = useAxios();
 
@@ -41,8 +47,8 @@ export const useLanguages = () => {
 };
 
 export default function TranslatePage() {
-  const translateResultRef = useRef<HTMLTextAreaElement>(null);
-
+  const [translateResultRef, setTranslateResultRef] = useState("");
+  const [translateInputRef, setTranslateInputRef] = useState("");
   const [sourceLanguage, setSourceLanguage] = useState<string>("auto");
   const [targetLanguage, setTargetLanguage] = useState<string>("en");
 
@@ -60,18 +66,11 @@ export default function TranslatePage() {
   Telegram.WebApp.CloudStorage.getItem(
     "translate-target-language",
     (error, value) => {
-      console.log("----targetLanguage", value);
       if (value) {
         setTargetLanguage(value);
       }
     }
   );
-
-  const auto = {
-    code: "auto",
-    flag: "🌐",
-    display_name: "自动识别",
-  };
 
   // 自动识别选项放在第一位
   const supportedLanguages = [auto, ...(languages.data.languages || [])];
@@ -81,8 +80,6 @@ export default function TranslatePage() {
   }
 
   const onHandleChange = (key: string, value: string) => {
-    console.log("----key", key);
-    console.log("----value", value);
     if (key === "sourceLanguage") {
       setSourceLanguage(value);
       Telegram.WebApp.CloudStorage.setItem("translate-source-language", value);
@@ -139,14 +136,15 @@ export default function TranslatePage() {
               placeholder="输入要翻译的文本"
               className="h-full resize-none pr-10"
               id="translate-input"
+              onChange={(e) => setTranslateInputRef(e.target.value)}
+              value={translateInputRef}
             />
             <Button
               variant="ghost"
               size="icon"
               className="absolute bottom-2 right-2"
               onClick={() => {
-                // 清空数据
-                document.getElementById("translate-input").textContent = "";
+                setTranslateInputRef("");
               }}
             >
               <X className="h-4 w-4" />
@@ -157,10 +155,10 @@ export default function TranslatePage() {
           </div>
           <div className="relative mb-4 flex-grow">
             <Textarea
-              placeholder="翻译结果"
               readOnly
+              placeholder="翻译结果"
               className="h-full resize-none pr-10"
-              ref={translateResultRef}
+              onChange={(e) => setTranslateResultRef(e.target.value)}
             />
             <Button
               variant="ghost"
@@ -168,9 +166,7 @@ export default function TranslatePage() {
               className="absolute bottom-2 right-2"
               onClick={() => {
                 // 实现复制功能
-                navigator.clipboard.writeText(
-                  translateResultRef.current?.value || ""
-                );
+                navigator.clipboard.writeText(translateResultRef);
                 toast({
                   title: "Copied successfully",
                   variant: "success",
