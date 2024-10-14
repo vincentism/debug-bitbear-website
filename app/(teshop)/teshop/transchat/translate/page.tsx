@@ -30,7 +30,7 @@ const auto = {
   display_name: "自动识别",
 };
 
-export const useLanguages = () => {
+const useLanguages = () => {
   const axios = useAxios();
 
   const {
@@ -46,6 +46,33 @@ export const useLanguages = () => {
   );
 
   return { languages, isLoading, error };
+};
+
+const useTranslate = (
+  input: string,
+  sourceLanguage: string,
+  targetLanguage: string
+) => {
+  const axios = useAxios();
+  const payload = {
+    input: input,
+    sourceLanguage: sourceLanguage,
+    targetLanguage: targetLanguage,
+  };
+  const {
+    data: translateResult,
+    isLoading,
+    error,
+    mutate,
+  } = useSWR<Result<{ translateResult: string }>>(
+    "/api/language/translate",
+    (url: string) =>
+      input.length > 0 &&
+      axios()
+        .then((ax) => ax.post(url, payload))
+        .then((res) => res.data)
+  );
+  return { translateResult, isLoading, error, mutate };
 };
 
 export default function TranslatePage() {
