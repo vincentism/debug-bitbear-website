@@ -18,6 +18,7 @@ import { toast } from "@/src/ui/components/ui/use-toast";
 
 import Loading from "./@loading";
 import { AxiosInstance } from "axios";
+import { LoaderCircle } from "lucide-react";
 
 interface Language {
   code: string;
@@ -72,6 +73,7 @@ export default function TranslatePage() {
   const [translateResultRef, setTranslateResultRef] = useState("");
   const [sourceLanguage, setSourceLanguage] = useState<string>("auto");
   const [targetLanguage, setTargetLanguage] = useState<string>("en");
+  const [isTranslating, setIsTranslating] = useState(false);
 
   useEffect(() => {
     Telegram.WebApp.CloudStorage.getItem(
@@ -113,6 +115,11 @@ export default function TranslatePage() {
   };
 
   const onHandleTranslate = () => {
+    setIsTranslating(true);
+    setTimeout(() => {
+      setIsTranslating(false);
+    }, 2000);
+
     if (translateInputRef.length === 0) {
       toast({
         title: "请输入要翻译的文本",
@@ -127,7 +134,8 @@ export default function TranslatePage() {
       sourceLanguage,
       targetLanguage
     ).then((res) => {
-      setTranslateResultRef(res.data.text);
+      const result = res.data.text.toString().trim();
+      setTranslateResultRef(result);
     });
   };
 
@@ -201,8 +209,15 @@ export default function TranslatePage() {
             </Button>
           </div>
           <div className="flex justify-center mb-4">
-            <Button className="w-full" onClick={() => onHandleTranslate()}>
+            <Button
+              className="w-full"
+              disabled={isTranslating}
+              onClick={() => onHandleTranslate()}
+            >
               Translate
+              {isTranslating && (
+                <LoaderCircle className="h-4 w-4 animate-spin" />
+              )}
             </Button>
           </div>
           <div className="relative mb-4 flex-grow">
