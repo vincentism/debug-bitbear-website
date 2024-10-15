@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "@/src/ui/components/ui/button";
 import { ArrowRightLeft, Copy, X } from "lucide-react";
 import { Textarea } from "@/src/ui//components/ui/textarea";
@@ -17,6 +17,7 @@ import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
 
 import Loading from "./@loading";
+import { AxiosInstance } from "axios";
 
 interface Language {
   code: string;
@@ -48,58 +49,51 @@ const useLanguages = () => {
   return { languages, isLoading, error };
 };
 
-const useTranslate = (
+const handleTranslate = (
+  axios: () => Promise<AxiosInstance>,
   input: string,
   sourceLanguage: string,
   targetLanguage: string
 ) => {
-  const axios = useAxios();
   const payload = {
-    input: input,
-    sourceLanguage: sourceLanguage,
-    targetLanguage: targetLanguage,
+    text: input,
+    from: sourceLanguage,
+    to: targetLanguage,
   };
-  const {
-    data: translateResult,
-    isLoading,
-    error,
-    mutate,
-  } = useSWR<Result<{ translateResult: string }>>(
-    "/api/language/translate",
-    (url: string) =>
-      input.length > 0 &&
-      axios()
-        .then((ax) => ax.post(url, payload))
-        .then((res) => res.data)
-  );
-  return { translateResult, isLoading, error, mutate };
+  const url = "/api/language/translate";
+  return axios()
+    .then((ax) => ax.post(url, payload))
+    .then((res) => res.data);
 };
 
 export default function TranslatePage() {
-  const [translateResultRef, setTranslateResultRef] = useState("");
+  const axios = useAxios();
   const [translateInputRef, setTranslateInputRef] = useState("");
+  const [translateResultRef, setTranslateResultRef] = useState("");
   const [sourceLanguage, setSourceLanguage] = useState<string>("auto");
   const [targetLanguage, setTargetLanguage] = useState<string>("en");
 
+  useEffect(() => {
+    Telegram.WebApp.CloudStorage.getItem(
+      "translate-source-language",
+      (error, value) => {
+        if (value) {
+          setSourceLanguage(value);
+        }
+      }
+    );
+    Telegram.WebApp.CloudStorage.getItem(
+      "translate-target-language",
+      (error, value) => {
+        if (value) {
+          setTargetLanguage(value);
+        }
+      }
+    );
+  }, []);
+
   const { languages, isLoading, error } = useLanguages();
   if (isLoading) return <Loading />;
-
-  Telegram.WebApp.CloudStorage.getItem(
-    "translate-source-language",
-    (error, value) => {
-      if (value) {
-        setSourceLanguage(value);
-      }
-    }
-  );
-  Telegram.WebApp.CloudStorage.getItem(
-    "translate-target-language",
-    (error, value) => {
-      if (value) {
-        setTargetLanguage(value);
-      }
-    }
-  );
 
   // 自动识别选项放在第一位
   const supportedLanguages = [auto, ...(languages.data.languages || [])];
@@ -116,6 +110,25 @@ export default function TranslatePage() {
       setTargetLanguage(value);
       Telegram.WebApp.CloudStorage.setItem("translate-target-language", value);
     }
+  };
+
+  const onHandleTranslate = () => {
+    if (translateInputRef.length === 0) {
+      toast({
+        title: "请输入要翻译的文本",
+        variant: "destructive",
+        duration: 1000,
+      });
+      return;
+    }
+    handleTranslate(
+      axios,
+      translateInputRef,
+      sourceLanguage,
+      targetLanguage
+    ).then((res) => {
+      setTranslateResultRef(res.data.text);
+    });
   };
 
   return (
@@ -188,14 +201,17 @@ export default function TranslatePage() {
             </Button>
           </div>
           <div className="flex justify-center mb-4">
-            <Button className="w-full">翻译</Button>
+            <Button className="w-full" onClick={() => onHandleTranslate()}>
+              Translate
+            </Button>
           </div>
           <div className="relative mb-4 flex-grow">
             <Textarea
               readOnly
               placeholder="翻译结果"
               className="h-full resize-none pr-10"
-              onChange={(e) => setTranslateResultRef(e.target.value)}
+              value={translateResultRef}
+              // onChange={(e) => setTranslateResultRef(e.target.value)}
             />
             <Button
               variant="ghost"
