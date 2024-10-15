@@ -11,15 +11,13 @@ const products = [
     name: "TinyStore",
     href: "https://t.me/TinyTelegramStoreBot",
     description: "将您的账户升级成 Telegram Premium 会员",
-    avatar:
-      "https://cdn5.cdn-telegram.org/file/mKLoro46Hs0LXgNmxwAFrT8GHcTESrydz0IsC8n77PgnyOPcm_LTF4iOkxqh4RrKCdsxtbF8XxtxBy01-m9GpDWpLrL_Sj6_MnnvkB8UiHyWypc0IXdpLooR6N33mV5QceClj6WGHSjsfU2t13ysRekTsIU-N3anWTREaTjcRIcQjrdaRVRC2V2TcC8Hg56A_jBYgJFdf8zvVtbiiDdasehKbDx2ofi2sIabfLsp_bhgUlExppS4kXM6QC9Wb8l6svAUEi7U478Slt3C7wM7Vd4iNp-zqgRs3wglrxd_dFGZ8-fn8dTOr3rfhvcxhHw1ijWihQaSRAGAXUtJaU6N6A.jpg",
+    avatar: "/logos/bot_tinystore_avatar.jpg",
   },
   {
     name: "OpenGPT",
     href: "https://t.me/iask_chatgpt_bot",
     description: "你的私人 ChatGPT AI 助手，解答你的所有问题",
-    avatar:
-      "https://cdn5.cdn-telegram.org/file/tUJQSXnEyyvK0qjSMDaMteG_1Nd9rGqEeDExDjWzZrvQhv_kqid1RgoikyTCsXeQid1B6AvD2PGp7Bakg6NkvIq1K0SioIR6FVfK-5UmU9HSMr5c685wUtyqpc48nOS5omG0NJ0DxsPkZC2A3260QZZ2JcyScnM3Ahl_f3aree9rJ6ISliaMj8dhEltSymlNln5ZEEGfXmJ_z6qDl_v42f0hvcffUUo0jR8fcH9YPN5nkpkh-sgOvAl06Gj6YW5bHBP3rvrkhgsK96XfCs9czml81ne8AB11MiCiG-SKUhPMC-CxLYlICzFXkA6GHSvSTS_pKUCje_do-bqlklDVIQ.jpg",
+    avatar: "/logos/bot_opengpt_avatar.jpg",
   },
 ];
 
