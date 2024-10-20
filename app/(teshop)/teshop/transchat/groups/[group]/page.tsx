@@ -126,7 +126,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
         variant: "success",
         duration: 2000,
       });
-      mutate();
+      router.back();
     } catch (error) {
       console.error("删除失败", error);
       toast({
