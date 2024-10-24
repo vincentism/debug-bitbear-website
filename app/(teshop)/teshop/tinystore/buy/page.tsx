@@ -2,8 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Package, Plus, Star, Zap } from "lucide-react";
-import { Button } from "@/src/ui/components/ui/button";
+import { ChevronRight, Package } from "lucide-react";
 
 interface Product {
   icon: React.ReactNode;
@@ -32,13 +31,13 @@ const products = [
   {
     icon: <Package className="w-5 h-5" />,
     title: "Telegram Premium",
-    description: <span>Telegram Premium 订阅</span>,
+    description: <span>购买 Telegram 会员订阅</span>,
     href: "/teshop/tinystore/buy/telegram-premium",
   },
   {
     icon: starIcon,
     title: "Telegram Stars",
-    description: <span>Telegram Stars 星星</span>,
+    description: <span>购买 Telegram Stars「星星」</span>,
     href: "/teshop/tinystore/buy/telegram-stars",
   },
 ];
@@ -48,9 +47,6 @@ export default function ProductList() {
 
   return (
     <div className="p-4">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold text-gray-300">产品列表</h1>
-      </div>
       <div className="flex justify-center items-center mb-6">{premiumIcon}</div>
 
       <div className="space-y-4">
