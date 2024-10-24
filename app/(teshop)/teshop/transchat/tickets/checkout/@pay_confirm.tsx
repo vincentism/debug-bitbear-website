@@ -196,6 +196,9 @@ export default function PaymentModal({
               <CardDescription>{plan.description}</CardDescription>
             </CardHeader>
           </Card>
+
+          {/* ----------- */}
+
           <div className="flex justify-between items-center">
             <span>选择付款周期：</span>
             <RadioGroup
@@ -223,6 +226,9 @@ export default function PaymentModal({
               </div>
             </RadioGroup>
           </div>
+
+          {/* ----------- */}
+
           <div className="flex flex-col space-y-2">
             <span>选择支付方式：</span>
             <RadioGroup
