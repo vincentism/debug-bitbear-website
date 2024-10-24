@@ -28,7 +28,7 @@ export default function Page() {
         <AlertTitle>提示</AlertTitle>
         <AlertDescription>更多功能正在完善中...</AlertDescription>
       </Alert> */}
-      <Products />
+      <Products hideProducts={["TransChat"]} />
     </div>
   );
 }

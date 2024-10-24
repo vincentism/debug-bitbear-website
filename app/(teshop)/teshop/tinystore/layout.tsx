@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingCart, Sparkles } from "lucide-react";
+import { HelpCircle, ShoppingCart, Sparkles } from "lucide-react";
 
 const navItems = [
   { href: "/teshop/tinystore/buy", label: "购买", icon: ShoppingCart },
   { href: "/teshop/tinystore/share", label: "分享返利", icon: Sparkles },
-  // { href: "/teshop/tinystore/help", label: "帮助", icon: HelpCircle },
+  { href: "/teshop/tinystore/help", label: "帮助", icon: HelpCircle },
 ];
 
 export default function RootLayout({
