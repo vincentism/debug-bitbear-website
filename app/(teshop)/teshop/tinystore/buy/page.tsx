@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Package } from "lucide-react";
+import { ChevronRight, Star } from "lucide-react";
 
 interface Product {
   icon: React.ReactNode;
@@ -29,7 +29,7 @@ const starIcon = (
 
 const products = [
   {
-    icon: <Package className="w-5 h-5" />,
+    icon: <Star className="w-5 h-5" />,
     title: "Telegram Premium",
     description: <span>购买 Telegram 会员订阅</span>,
     href: "/teshop/tinystore/buy/telegram-premium",

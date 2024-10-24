@@ -21,6 +21,7 @@ import {
 import { usePlans, Plan } from "./@service";
 import PaymentModal from "./@pay_confirm";
 import { Button } from "@/src/ui/components/ui/button";
+import PeriodSelector from "./@period";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -142,6 +143,9 @@ export default function CheckoutPage() {
               onSuccess={() => {
                 router.push(`/teshop/transchat/tickets`);
               }}
+              periodSelector={(onPeriodChange) => (
+                <PeriodSelector onPeriodChange={onPeriodChange} />
+              )}
             >
               <Button className="w-full">购买</Button>
             </PaymentModal>

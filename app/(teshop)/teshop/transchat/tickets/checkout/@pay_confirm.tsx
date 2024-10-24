@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Dialog,
@@ -15,7 +14,6 @@ import { Order, Plan, PurchasedTicketDetail } from "./@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
 import { useToast } from "@/src/ui/components/ui/use-toast";
-import { Badge } from "@/src/ui/components/ui/badge";
 import {
   Card,
   CardDescription,
@@ -34,6 +32,7 @@ interface PaymentModalProps {
   plan: Plan;
   children: React.ReactNode;
   onSuccess: () => void; // 支付完成后
+  periodSelector: (onPeriodChange: (period: string) => void) => React.ReactNode;
 }
 
 export default function PaymentModal({
@@ -43,10 +42,11 @@ export default function PaymentModal({
   plan,
   children,
   onSuccess,
+  periodSelector,
 }: PaymentModalProps) {
   const axios = useAxios();
   const { toast } = useToast();
-  const [period, setPeriod] = useState<"monthly" | "annually">("monthly");
+  const [period, setPeriod] = useState<string>("monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
   >("lemonsqueezy");
@@ -54,7 +54,6 @@ export default function PaymentModal({
   const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const router = useRouter();
 
   const open = useRef(false);
   const intervalId = useRef(null);
@@ -88,7 +87,7 @@ export default function PaymentModal({
   const submitOrder = (
     plan: Plan,
     paymentMethod: "usdt" | "lemonsqueezy" | "alipay",
-    period: "monthly" | "annually"
+    period: string // monthly or annually or some other
   ) => {
     const url =
       variant === "new"
@@ -197,37 +196,7 @@ export default function PaymentModal({
             </CardHeader>
           </Card>
 
-          {/* ----------- */}
-
-          <div className="flex justify-between items-center">
-            <span>选择付款周期：</span>
-            <RadioGroup
-              value={period}
-              onValueChange={(value) =>
-                setPeriod(value as "monthly" | "annually")
-              }
-            >
-              <div className="flex space-x-2">
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="monthly" id="monthly" />
-                  <Label htmlFor="monthly">月付</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="annually" id="annually" />
-                  <Label htmlFor="annually">年付</Label>
-                  <div className="flex items-center space-x-2">
-                    <Badge className="!normal-case mb-4" variant="outline">
-                      <span className="text-[10px] text-green-600 font-semibold">
-                        -20%OFF
-                      </span>
-                    </Badge>
-                  </div>
-                </div>
-              </div>
-            </RadioGroup>
-          </div>
-
-          {/* ----------- */}
+          {periodSelector((p) => setPeriod(p))}
 
           <div className="flex flex-col space-y-2">
             <span>选择支付方式：</span>

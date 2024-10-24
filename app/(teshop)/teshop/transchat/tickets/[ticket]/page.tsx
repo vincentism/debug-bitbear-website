@@ -30,6 +30,7 @@ import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import PaymentModal from "../checkout/@pay_confirm";
 import Loading from "./@loading";
+import PeriodSelector from "../checkout/@period";
 
 export default function TicketDetailPage({
   params,
@@ -175,6 +176,9 @@ export default function TicketDetailPage({
           onSuccess={() => {
             router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
           }}
+          periodSelector={(onPeriodChange) => (
+            <PeriodSelector onPeriodChange={onPeriodChange} />
+          )}
         >
           <Button variant="outline" className="" size="sm">
             <RefreshCw className="mr-2 h-4 w-4" /> 续费
