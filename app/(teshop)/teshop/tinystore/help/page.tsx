@@ -15,7 +15,10 @@ export default function Page() {
       <Alert className="mb-6">
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>提示</AlertTitle>
-        <AlertDescription>更多功能正在完善中...</AlertDescription>
+        <AlertDescription>
+          <div>更多功能正在完善中...</div>
+          <div>您还希望使用USDT购买什么呢？联系我们！</div>
+        </AlertDescription>
       </Alert>
 
       <Products hideProducts={["TinyStore"]} />
