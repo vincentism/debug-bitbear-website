@@ -28,17 +28,21 @@ import { Loader2 } from "lucide-react";
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
 interface PaymentModalProps {
+  product: string;
   variant: "new" | "renew";
-  ticket?: PurchasedTicketDetail;
+  ticket?: PurchasedTicketDetail; // for renew
   plan: Plan;
   children: React.ReactNode;
+  onSuccess: () => void; // 支付完成后
 }
 
 export default function PaymentModal({
+  product,
   ticket,
   variant,
   plan,
   children,
+  onSuccess,
 }: PaymentModalProps) {
   const axios = useAxios();
   const { toast } = useToast();
@@ -68,9 +72,9 @@ export default function PaymentModal({
     axios().then((ax) =>
       ax
         .post<Result<{ amount: string; expired_at: number }>>(
-          `/api/goods/TransChat/pick_usdt_uniquifier`,
+          `/api/goods/${product}/pick_usdt_uniquifier`,
           {
-            product: "TransChat",
+            product: product,
             source_amount: actualAmount,
           }
         )
@@ -91,7 +95,7 @@ export default function PaymentModal({
         ? "/api/trade/buy"
         : `/api/trade/tickets/${ticket?.id}/renew`;
     const params = {
-      product: "TransChat",
+      product: product,
       plan: plan.label,
       period: period,
       payment_method: paymentMethod,
@@ -120,7 +124,7 @@ export default function PaymentModal({
         );
         const { data } = await axios().then((ax) =>
           ax.get<Result<{ status: string }>>(
-            `/api/goods/TransChat/order_status`,
+            `/api/goods/${product}/order_status`,
             {
               params: { out_trade_no: outTradeNo },
             }
@@ -140,7 +144,7 @@ export default function PaymentModal({
             variant: "success",
             duration: 2000,
           });
-          router.push("/teshop/transchat/tickets"); // 重定向到 套餐页面
+          onSuccess?.();
         }
       } catch (error) {
         console.error("检查订单状态失败", error);

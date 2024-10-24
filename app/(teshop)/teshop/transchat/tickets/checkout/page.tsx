@@ -135,7 +135,14 @@ export default function CheckoutPage() {
             </ul>
           </CardContent>
           <CardFooter>
-            <PaymentModal plan={plan} variant="new">
+            <PaymentModal
+              plan={plan}
+              variant="new"
+              product="TransChat"
+              onSuccess={() => {
+                router.push(`/teshop/transchat/tickets`);
+              }}
+            >
               <Button className="w-full">购买</Button>
             </PaymentModal>
           </CardFooter>

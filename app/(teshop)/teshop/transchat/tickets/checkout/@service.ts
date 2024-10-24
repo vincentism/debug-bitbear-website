@@ -14,14 +14,14 @@ export interface Plan {
   name: string,
   description: string,
   monthly: {
-    "rmb": number,
-    "usd": number,
-    "variant_id": number
+    rmb: number,
+    usd: number,
+    variant_id: number
   },
   annually: {
-    rmb: "200",
-    usd: "30",
-    variant_id: 130712
+    rmb: number,
+    usd: number,
+    variant_id: number
   },
   features: {
     max_group: number,

@@ -171,6 +171,10 @@ export default function TicketDetailPage({
           ticket={ticket}
           variant="renew"
           plan={plansData.data.find((plan) => plan.label === ticket.label)}
+          product="TransChat"
+          onSuccess={() => {
+            router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
+          }}
         >
           <Button variant="outline" className="" size="sm">
             <RefreshCw className="mr-2 h-4 w-4" /> 续费
