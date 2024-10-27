@@ -48,7 +48,6 @@ export default function ProductList() {
   return (
     <div className="p-4">
       <div className="flex justify-center items-center mb-6">{premiumIcon}</div>
-
       <div className="space-y-4">
         {products.map((product, index) => (
           <div
