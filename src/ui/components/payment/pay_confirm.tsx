@@ -10,7 +10,10 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import { Order, Plan, PurchasedTicketDetail } from "./@service";
+import {
+  Order,
+  PurchasedTicketDetail,
+} from "../../../../app/(teshop)/teshop/transchat/tickets/checkout/@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
 import { useToast } from "@/src/ui/components/ui/use-toast";
@@ -22,6 +25,7 @@ import {
 } from "@/src/ui/components/ui/card";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { Loader2 } from "lucide-react";
+import { Plan } from "./plan";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
@@ -35,7 +39,7 @@ interface PaymentModalProps {
   periodSelector: (onPeriodChange: (period: string) => void) => React.ReactNode;
 }
 
-export default function PaymentModal({
+export function PaymentModal({
   product,
   ticket,
   variant,

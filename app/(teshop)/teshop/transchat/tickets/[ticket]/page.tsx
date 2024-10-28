@@ -28,7 +28,7 @@ import {
 } from "../checkout/@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
-import PaymentModal from "../checkout/@pay_confirm";
+import PaymentModal from "../../../../../../src/ui/components/payment/pay_confirm";
 import Loading from "./@loading";
 import PeriodSelector from "../checkout/@period";
 

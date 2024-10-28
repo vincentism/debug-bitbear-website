@@ -1,15 +1,13 @@
 "use client";
 
-import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Input } from "@/src/ui/components/ui/input";
-import { Label } from "@/src/ui/components/ui/label";
 import { Card } from "@/src/ui/components/ui/card";
-import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 
 import {
   Form,
@@ -40,7 +38,8 @@ const formSchema = z.object({
 });
 
 export default function TelegramPremium() {
-  const usernameSelf = window.Telegram.WebApp.initDataUnsafe.user?.username;
+  const usernameSelf = window?.Telegram?.WebApp?.initDataUnsafe?.user?.username;
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,6 +47,11 @@ export default function TelegramPremium() {
       username: usernameSelf,
     },
   });
+
+  const { plans, isLoading, error: httpError } = usePlans("TinyTelegramStore");
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
@@ -85,12 +89,25 @@ export default function TelegramPremium() {
               />
             </div>
           </Card>
-          <Button
-            type="submit"
-            className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
+          <PaymentModal
+            plan={plans[0]}
+            variant="new"
+            product="TinyTelegramStore"
+            onSuccess={() => {
+              router.push(`/teshop/tinystore/buy`);
+            }}
+            periodSelector={(onPeriodChange) => (
+              // <PeriodSelector onPeriodChange={onPeriodChange} />
+              <>hello world</>
+            )}
           >
-            提交订单
-          </Button>
+            <Button
+              type="submit"
+              className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
+            >
+              提交订单
+            </Button>
+          </PaymentModal>
         </form>
       </Form>
     </div>
