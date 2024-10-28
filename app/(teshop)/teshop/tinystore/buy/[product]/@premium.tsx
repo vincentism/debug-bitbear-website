@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Input } from "@/src/ui/components/ui/input";
 import { Card } from "@/src/ui/components/ui/card";
@@ -38,18 +38,23 @@ const formSchema = z.object({
 });
 
 export default function TelegramPremium() {
-  const usernameSelf = window?.Telegram?.WebApp?.initDataUnsafe?.user?.username;
   const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: usernameSelf,
+      username: "",
     },
   });
 
+  useEffect(() => {
+    const username = window.Telegram.WebApp.initDataUnsafe.user.username;
+    form.setValue("username", username);
+  }, []);
+
   const { plans, isLoading, error: httpError } = usePlans("TinyTelegramStore");
-  if (isLoading) {
+  if (isLoading || httpError !== null) {
+    console.log("httpError", httpError);
     return <div>Loading...</div>;
   }
 
@@ -90,7 +95,7 @@ export default function TelegramPremium() {
             </div>
           </Card>
           <PaymentModal
-            plan={plans[0]}
+            plan={plans?.[0]}
             variant="new"
             product="TinyTelegramStore"
             onSuccess={() => {
