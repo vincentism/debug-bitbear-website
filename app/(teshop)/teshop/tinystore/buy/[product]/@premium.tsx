@@ -29,38 +29,32 @@ type Props = {
 };
 
 const formSchema = z.object({
-  username: z.string().min(2, {
-    message: "Username must be at least 2 characters.",
-  }),
+  username: z
+    .string()
+    .min(5, {
+      message: "Username 至少5个字符",
+    })
+    .max(32, {
+      message: "Username 最多32个字符",
+    }),
 });
 
 export default function TelegramPremium() {
-  const [username, setUsername] = useState("");
-
-  const handleSubmit = async () => {
-    try {
-      // 处理提交逻辑
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    } finally {
-      //
-    }
-  };
+  const usernameSelf = window.Telegram.WebApp.initDataUnsafe.user?.username;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: "",
+      username: usernameSelf,
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
     console.log(values);
   }
 
   return (
-    <div className="p-4 max-w-md mx-auto text-gray-300">
+    <div className="p-4 max-w-md mx-auto ">
       <h2 className="text-2xl font-bold text-center mb-4">Telegram Premium</h2>
       {/* 用户名输入框 */}
       <Form {...form}>
@@ -72,18 +66,18 @@ export default function TelegramPremium() {
                 name="username"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>用户名</FormLabel>
+                    <FormLabel className="text-gray-300">用户名</FormLabel>
                     <FormControl>
                       <Input
                         id="username"
-                        placeholder="请输入自己或他人 Telegram 用户名"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
+                        placeholder="Telegram 用户名"
                         className="rounded-lg border-input/50 bg-background"
+                        type="text"
+                        {...field}
                       />
                     </FormControl>
-                    <FormDescription>
-                      This is your public display name.
+                    <FormDescription className="text-gray-300">
+                      请输入自己或他人 Telegram 用户名
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
