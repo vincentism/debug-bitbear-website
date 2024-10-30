@@ -8,10 +8,11 @@ interface GoogleAnalyticsProps {
 export const GoogleAnalytics = ({ id }: GoogleAnalyticsProps) => {
   return (
     <>
-      <script
-        async
+      <Script
+        id="google-gtag"
         src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
-      ></script>
+        strategy="lazyOnload"
+      />
       <Script
         id="google-as"
         dangerouslySetInnerHTML={{
