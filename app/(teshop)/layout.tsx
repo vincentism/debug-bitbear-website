@@ -4,6 +4,7 @@ import { Toaster } from "@/src/ui/components/ui/toaster";
 import Script from "next/script";
 import "../globals.css";
 import "./teshop.css";
+import { GoogleAnalytics } from "@/src/ui/components/insights";
 
 export default function RootLayout({
   children,
@@ -30,6 +31,7 @@ export default function RootLayout({
         />
         <main>{children}</main>
         <Toaster />
+        <GoogleAnalytics id="G-5LLE14W192" />
       </body>
     </html>
   );

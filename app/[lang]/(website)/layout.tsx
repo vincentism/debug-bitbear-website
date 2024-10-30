@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
 import { Locale, i18n } from "@/lib/i18n/dictionary";
-import Insights from "@/src/ui/components/insights";
+import { WebsiteInsights } from "@/src/ui/components/insights";
 import Navbar from "@/src/ui/components/navbar/Navbar";
 import { Title } from "@/src/types/constant";
 import { cn } from "@/lib/utils";
@@ -163,7 +163,7 @@ export default async function RootLayout({
           </footer>
         </>
 
-        <Insights />
+        <WebsiteInsights />
       </body>
     </html>
   );
