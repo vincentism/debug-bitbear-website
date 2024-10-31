@@ -10,7 +10,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
-import { Badge } from "@/src/ui/components/ui/badge";
 
 import {
   Form,
@@ -81,23 +80,16 @@ export default function TelegramPremium() {
     }, [period]);
 
     return (
-      <div className="flex justify-between items-center">
+      <div className="space-y-4">
         <span>选择周期：</span>
         <RadioGroup
           value={period}
           onValueChange={(value) => setPeriod(value as Period)}
         >
-          <div className="flex space-x-2">
+          <div className="space-y-2">
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="annually" id="annually" />
               <Label htmlFor="annually">一年</Label>
-              <div className="flex items-center space-x-2">
-                <Badge className="!normal-case mb-4" variant="outline">
-                  <span className="text-[10px] text-green-600 font-semibold">
-                    最优惠
-                  </span>
-                </Badge>
-              </div>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="biannually" id="biannually" />
@@ -156,6 +148,7 @@ export default function TelegramPremium() {
             periodSelector={(onPeriodChange) => (
               <PeriodSelector onPeriodChange={onPeriodChange} />
             )}
+            extraFields={{ username: form.getValues("username") }}
           >
             <Button
               type="submit"

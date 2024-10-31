@@ -38,6 +38,7 @@ interface PaymentModalProps {
   children: React.ReactNode;
   onSuccess: () => void; // 支付完成后
   periodSelector: (onPeriodChange: (period: string) => void) => React.ReactNode;
+  extraFields?: Record<string, any>; // 额外要提交到后端的数据
 }
 
 export function PaymentModal({
@@ -49,6 +50,7 @@ export function PaymentModal({
   children,
   onSuccess,
   periodSelector,
+  extraFields,
 }: PaymentModalProps) {
   const axios = useAxios();
   const { toast } = useToast();
@@ -105,6 +107,7 @@ export function PaymentModal({
       period: period,
       payment_method: paymentMethod,
       uniquifier: paymentMethod === "usdt" ? uniquifier : undefined,
+      extra_fields: extraFields,
     };
 
     return axios()
