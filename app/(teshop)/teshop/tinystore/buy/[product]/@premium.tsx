@@ -57,6 +57,12 @@ export default function TelegramPremium() {
     console.log("httpError", httpError);
     return <div>Loading...</div>;
   }
+  const plan = plans?.data.filter((plan) => plan.label === "premium")[0];
+  const displayPlans = [
+    { name: "年", ...plan.annually },
+    { name: "半年", ...plan.biannually },
+    { name: "季度", ...plan.quarterly },
+  ];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
@@ -95,7 +101,7 @@ export default function TelegramPremium() {
             </div>
           </Card>
           <PaymentModal
-            plan={plans?.[0]}
+            plan={plan}
             variant="new"
             product="TinyTelegramStore"
             onSuccess={() => {
@@ -113,6 +119,18 @@ export default function TelegramPremium() {
               提交订单
             </Button>
           </PaymentModal>
+
+          <div className="space-y-4">
+            {displayPlans.map((plan) => (
+              <Card
+                key={plan.variant_id}
+                className="p-4 space-y-2 bg-gray-800 border-none"
+              >
+                <h3 className="text-xl font-bold text-gray-300">{plan.name}</h3>
+                <p className="text-gray-300">{plan.usd} 元</p>
+              </Card>
+            ))}
+          </div>
         </form>
       </Form>
     </div>

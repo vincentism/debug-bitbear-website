@@ -16,6 +16,16 @@ export interface Plan {
     usd: number;
     variant_id: number;
   };
+  quarterly?: {
+    rmb: number;
+    usd: number;
+    variant_id: number;
+  };
+  biannually?: {
+    rmb: number;
+    usd: number;
+    variant_id: number;
+  };
   features: {
     max_group: number;
     quality: number;
