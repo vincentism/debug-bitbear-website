@@ -2,7 +2,31 @@
 
 import Script from "next/script";
 
-export default function Insights() {
+interface GoogleAnalyticsProps {
+  id: string;
+}
+export const GoogleAnalytics = ({ id }: GoogleAnalyticsProps) => {
+  return (
+    <>
+      <Script
+        id="google-gtag"
+        src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
+        strategy="lazyOnload"
+      />
+      <Script
+        id="google-as"
+        dangerouslySetInnerHTML={{
+          __html: `window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', '${id}');`,
+        }}
+      />
+    </>
+  );
+};
+
+export function WebsiteInsights() {
   return (
     <>
       {/* crisp */}
@@ -23,20 +47,7 @@ export default function Insights() {
       {/* lemonsqueezy payment */}
       <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
 
-      {/* Google tag (gtag.js) */}
-      <script
-        async
-        src="https://www.googletagmanager.com/gtag/js?id=G-YH3QVGBDT8"
-      ></script>
-      <Script
-        id="google-as"
-        dangerouslySetInnerHTML={{
-          __html: `window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-YH3QVGBDT8');`,
-        }}
-      />
+      <GoogleAnalytics id="G-YH3QVGBDT8" />
 
       {/* clarity */}
       <Script

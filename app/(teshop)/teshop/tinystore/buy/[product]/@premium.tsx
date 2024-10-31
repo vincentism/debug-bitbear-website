@@ -8,6 +8,9 @@ import { Card } from "@/src/ui/components/ui/card";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PaymentModal, usePlans } from "@/src/ui/components/payment";
+import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
+import { Label } from "@/src/ui/components/ui/label";
+import { Badge } from "@/src/ui/components/ui/badge";
 
 import {
   Form,
@@ -19,6 +22,8 @@ import {
   FormMessage,
 } from "@/src/ui/components/ui/form";
 import { useForm } from "react-hook-form";
+
+type Period = "biannually" | "annually" | "quarterly";
 
 type Props = {
   params: {
@@ -57,10 +62,56 @@ export default function TelegramPremium() {
     console.log("httpError", httpError, isLoading);
     return <div>Loading...</div>;
   }
+  const plan = plans?.data.filter((plan) => plan.label === "premium")[0];
+  const displayPlans = [
+    { name: "年", ...plan.annually },
+    { name: "半年", ...plan.biannually },
+    { name: "季度", ...plan.quarterly },
+  ];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
   }
+
+  const PeriodSelector = ({ onPeriodChange }) => {
+    const [period, setPeriod] = useState<Period>("annually");
+
+    useEffect(() => {
+      onPeriodChange(period);
+    }, [period]);
+
+    return (
+      <div className="flex justify-between items-center">
+        <span>选择周期：</span>
+        <RadioGroup
+          value={period}
+          onValueChange={(value) => setPeriod(value as Period)}
+        >
+          <div className="flex space-x-2">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="annually" id="annually" />
+              <Label htmlFor="annually">一年</Label>
+              <div className="flex items-center space-x-2">
+                <Badge className="!normal-case mb-4" variant="outline">
+                  <span className="text-[10px] text-green-600 font-semibold">
+                    最优惠
+                  </span>
+                </Badge>
+              </div>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="biannually" id="biannually" />
+              <Label htmlFor="biannually">六个月</Label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="quarterly" id="quarterly" />
+              <Label htmlFor="quarterly">三个月</Label>
+            </div>
+          </div>
+        </RadioGroup>
+      </div>
+    );
+  };
 
   return (
     <div className="p-4 max-w-md mx-auto ">
@@ -95,7 +146,7 @@ export default function TelegramPremium() {
             </div>
           </Card>
           <PaymentModal
-            plan={plans.data.filter((plan) => plan.label === "premium")[0]}
+            plan={plan}
             variant="new"
             defaultPeriod="annually"
             product="TinyTelegramStore"
@@ -103,8 +154,7 @@ export default function TelegramPremium() {
               router.push(`/teshop/tinystore/buy`);
             }}
             periodSelector={(onPeriodChange) => (
-              // <PeriodSelector onPeriodChange={onPeriodChange} />
-              <>hello world</>
+              <PeriodSelector onPeriodChange={onPeriodChange} />
             )}
           >
             <Button
@@ -114,6 +164,18 @@ export default function TelegramPremium() {
               确认
             </Button>
           </PaymentModal>
+
+          <div className="space-y-4">
+            {displayPlans.map((plan) => (
+              <Card
+                key={plan.variant_id}
+                className="p-4 space-y-2 bg-gray-800 border-none"
+              >
+                <h3 className="text-xl font-bold text-gray-300">{plan.name}</h3>
+                <p className="text-gray-300">{plan.usd} 元</p>
+              </Card>
+            ))}
+          </div>
         </form>
       </Form>
     </div>
