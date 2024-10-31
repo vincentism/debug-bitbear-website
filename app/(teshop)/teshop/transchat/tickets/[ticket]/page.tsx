@@ -10,7 +10,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/ui/components/ui/card";
-import { Skeleton } from "@/src/ui/components/ui/skeleton";
 import {
   ChevronLeft,
   ChevronRight,
@@ -21,14 +20,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import ChoiceGroup from "./@choice_group";
-import {
-  ticketExpired,
-  usePlans,
-  usePurchasedTicketTargets,
-} from "../checkout/@service";
+import { ticketExpired, usePurchasedTicketTargets } from "../checkout/@service";
+import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
-import PaymentModal from "../../../../../../src/ui/components/payment/pay_confirm";
 import Loading from "./@loading";
 import PeriodSelector from "../checkout/@period";
 
@@ -44,7 +39,7 @@ export default function TicketDetailPage({
     plans: plansData,
     isLoading: isPlansLoading,
     error: plansHttpError,
-  } = usePlans();
+  } = usePlans("TransChat");
 
   const {
     ticket,
