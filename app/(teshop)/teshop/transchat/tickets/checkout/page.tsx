@@ -18,13 +18,13 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 
-import { usePlans, Plan } from "./@service";
-import PaymentModal from "./@pay_confirm";
+import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { Button } from "@/src/ui/components/ui/button";
+import PeriodSelector from "./@period";
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { plans, isLoading, error: httpError } = usePlans();
+  const { plans, isLoading, error: httpError } = usePlans("TransChat");
 
   if (httpError) {
     console.log("httpError", httpError);
@@ -135,7 +135,17 @@ export default function CheckoutPage() {
             </ul>
           </CardContent>
           <CardFooter>
-            <PaymentModal plan={plan} variant="new">
+            <PaymentModal
+              plan={plan}
+              variant="new"
+              product="TransChat"
+              onSuccess={() => {
+                router.push(`/teshop/transchat/tickets`);
+              }}
+              periodSelector={(onPeriodChange) => (
+                <PeriodSelector onPeriodChange={onPeriodChange} />
+              )}
+            >
               <Button className="w-full">购买</Button>
             </PaymentModal>
           </CardFooter>

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Dialog,
@@ -11,11 +10,13 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import { Order, Plan, PurchasedTicketDetail } from "./@service";
+import {
+  Order,
+  PurchasedTicketDetail,
+} from "../../../../app/(teshop)/teshop/transchat/tickets/checkout/@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
 import { useToast } from "@/src/ui/components/ui/use-toast";
-import { Badge } from "@/src/ui/components/ui/badge";
 import {
   Card,
   CardDescription,
@@ -24,25 +25,36 @@ import {
 } from "@/src/ui/components/ui/card";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { Loader2 } from "lucide-react";
+import { Plan } from "./plan";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
 interface PaymentModalProps {
+  product: string;
   variant: "new" | "renew";
-  ticket?: PurchasedTicketDetail;
+  ticket?: PurchasedTicketDetail; // for renew
   plan: Plan;
+  defaultPeriod?: string;
   children: React.ReactNode;
+  onSuccess: () => void; // 支付完成后
+  periodSelector: (onPeriodChange: (period: string) => void) => React.ReactNode;
+  extraFields?: Record<string, any>; // 额外要提交到后端的数据
 }
 
-export default function PaymentModal({
+export function PaymentModal({
+  product,
   ticket,
   variant,
   plan,
+  defaultPeriod,
   children,
+  onSuccess,
+  periodSelector,
+  extraFields,
 }: PaymentModalProps) {
   const axios = useAxios();
   const { toast } = useToast();
-  const [period, setPeriod] = useState<"monthly" | "annually">("monthly");
+  const [period, setPeriod] = useState<string>(defaultPeriod || "monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
   >("lemonsqueezy");
@@ -50,7 +62,6 @@ export default function PaymentModal({
   const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const router = useRouter();
 
   const open = useRef(false);
   const intervalId = useRef(null);
@@ -68,9 +79,9 @@ export default function PaymentModal({
     axios().then((ax) =>
       ax
         .post<Result<{ amount: string; expired_at: number }>>(
-          `/api/goods/TransChat/pick_usdt_uniquifier`,
+          `/api/goods/${product}/pick_usdt_uniquifier`,
           {
-            product: "TransChat",
+            product: product,
             source_amount: actualAmount,
           }
         )
@@ -84,18 +95,19 @@ export default function PaymentModal({
   const submitOrder = (
     plan: Plan,
     paymentMethod: "usdt" | "lemonsqueezy" | "alipay",
-    period: "monthly" | "annually"
+    period: string // monthly or annually or some other
   ) => {
     const url =
       variant === "new"
         ? "/api/trade/buy"
         : `/api/trade/tickets/${ticket?.id}/renew`;
     const params = {
-      product: "TransChat",
+      product: product,
       plan: plan.label,
       period: period,
       payment_method: paymentMethod,
       uniquifier: paymentMethod === "usdt" ? uniquifier : undefined,
+      extra_fields: extraFields,
     };
 
     return axios()
@@ -120,7 +132,7 @@ export default function PaymentModal({
         );
         const { data } = await axios().then((ax) =>
           ax.get<Result<{ status: string }>>(
-            `/api/goods/TransChat/order_status`,
+            `/api/goods/${product}/order_status`,
             {
               params: { out_trade_no: outTradeNo },
             }
@@ -140,7 +152,7 @@ export default function PaymentModal({
             variant: "success",
             duration: 2000,
           });
-          router.push("/teshop/transchat/tickets"); // 重定向到 套餐页面
+          onSuccess?.();
         }
       } catch (error) {
         console.error("检查订单状态失败", error);
@@ -192,33 +204,9 @@ export default function PaymentModal({
               <CardDescription>{plan.description}</CardDescription>
             </CardHeader>
           </Card>
-          <div className="flex justify-between items-center">
-            <span>选择付款周期：</span>
-            <RadioGroup
-              value={period}
-              onValueChange={(value) =>
-                setPeriod(value as "monthly" | "annually")
-              }
-            >
-              <div className="flex space-x-2">
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="monthly" id="monthly" />
-                  <Label htmlFor="monthly">月付</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="annually" id="annually" />
-                  <Label htmlFor="annually">年付</Label>
-                  <div className="flex items-center space-x-2">
-                    <Badge className="!normal-case mb-4" variant="outline">
-                      <span className="text-[10px] text-green-600 font-semibold">
-                        -20%OFF
-                      </span>
-                    </Badge>
-                  </div>
-                </div>
-              </div>
-            </RadioGroup>
-          </div>
+
+          {periodSelector((p) => setPeriod(p))}
+
           <div className="flex flex-col space-y-2">
             <span>选择支付方式：</span>
             <RadioGroup
