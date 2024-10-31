@@ -53,8 +53,8 @@ export default function TelegramPremium() {
   }, []);
 
   const { plans, isLoading, error: httpError } = usePlans("TinyTelegramStore");
-  if (isLoading || httpError !== null) {
-    console.log("httpError", httpError);
+  if (isLoading || !!httpError) {
+    console.log("httpError", httpError, isLoading);
     return <div>Loading...</div>;
   }
 
@@ -95,8 +95,9 @@ export default function TelegramPremium() {
             </div>
           </Card>
           <PaymentModal
-            plan={plans?.[0]}
+            plan={plans.data.filter((plan) => plan.label === "premium")[0]}
             variant="new"
+            defaultPeriod="annually"
             product="TinyTelegramStore"
             onSuccess={() => {
               router.push(`/teshop/tinystore/buy`);
@@ -110,7 +111,7 @@ export default function TelegramPremium() {
               type="submit"
               className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
             >
-              提交订单
+              确认
             </Button>
           </PaymentModal>
         </form>

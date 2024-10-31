@@ -34,6 +34,7 @@ interface PaymentModalProps {
   variant: "new" | "renew";
   ticket?: PurchasedTicketDetail; // for renew
   plan: Plan;
+  defaultPeriod?: string;
   children: React.ReactNode;
   onSuccess: () => void; // 支付完成后
   periodSelector: (onPeriodChange: (period: string) => void) => React.ReactNode;
@@ -44,13 +45,14 @@ export function PaymentModal({
   ticket,
   variant,
   plan,
+  defaultPeriod,
   children,
   onSuccess,
   periodSelector,
 }: PaymentModalProps) {
   const axios = useAxios();
   const { toast } = useToast();
-  const [period, setPeriod] = useState<string>("monthly");
+  const [period, setPeriod] = useState<string>(defaultPeriod || "monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
   >("lemonsqueezy");
