@@ -64,9 +64,9 @@ export default function TelegramPremium() {
   }
   const plan = plans?.data.filter((plan) => plan.label === "premium")[0];
   const displayPlans = [
-    { name: "年", ...plan.annually },
-    { name: "半年", ...plan.biannually },
-    { name: "季度", ...plan.quarterly },
+    { name: "一年", ...plan.annually },
+    { name: "六个月", ...plan.biannually },
+    { name: "三个月", ...plan.quarterly },
   ];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -161,20 +161,22 @@ export default function TelegramPremium() {
               type="submit"
               className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
             >
-              确认
+              提交
             </Button>
           </PaymentModal>
 
           <div className="space-y-4">
-            {displayPlans.map((plan) => (
-              <Card
-                key={plan.variant_id}
-                className="p-4 space-y-2 bg-gray-800 border-none"
-              >
-                <h3 className="text-xl font-bold text-gray-300">{plan.name}</h3>
-                <p className="text-gray-300">{plan.usd} 元</p>
-              </Card>
-            ))}
+            <Card className="p-4 space-y-2 bg-gray-800 border-none text-sm">
+              {displayPlans.map((plan) => (
+                <div
+                  key={plan.variant_id}
+                  className="flex justify-between text-gray-300"
+                >
+                  <span>{plan.name}</span>
+                  <span>${plan.usd}</span>
+                </div>
+              ))}
+            </Card>
           </div>
         </form>
       </Form>
