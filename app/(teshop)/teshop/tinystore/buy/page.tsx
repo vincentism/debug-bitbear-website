@@ -34,12 +34,12 @@ const products = [
     description: <span>购买 Telegram 会员订阅</span>,
     href: "/teshop/tinystore/buy/telegram-premium",
   },
-  {
-    icon: starIcon,
-    title: "Telegram Stars",
-    description: <span>购买 Telegram Stars「星星」</span>,
-    href: "/teshop/tinystore/buy/telegram-stars",
-  },
+  // {
+  //   icon: starIcon,
+  //   title: "Telegram Stars",
+  //   description: <span>购买 Telegram Stars「星星」</span>,
+  //   href: "/teshop/tinystore/buy/telegram-stars",
+  // },
 ];
 
 export default function ProductList() {

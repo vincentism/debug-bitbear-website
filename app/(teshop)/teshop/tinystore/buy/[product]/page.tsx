@@ -8,7 +8,7 @@ import TelegramStars from "./@starts";
 
 type Props = {
   params: {
-    product: string;
+    product: "telegram-premium" | "telegram-stars";
   };
 };
 
