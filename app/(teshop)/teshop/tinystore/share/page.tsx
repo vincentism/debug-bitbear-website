@@ -14,7 +14,7 @@ export default function Page() {
     <div className="container mx-auto px-4 py-8 text-gray-200">
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold relative italic ">
-          🎉 躺赚{detail?.commission * 100}%
+          🎉 躺赚{detail?.commission ? detail.commission * 100 : 0}%
           <div className="absolute -bottom-2 left-[20%] w-[60%] h-[1px] bg-gray-200 transform -rotate-3"></div>
           <div className="absolute -bottom-0 left-[15%] w-[60%] h-[1px] bg-gray-200 transform -rotate-3"></div>
         </h1>

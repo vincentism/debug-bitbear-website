@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/src/ui/components/ui/card";
 import { ChevronRight } from "lucide-react";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
-import { ProductDetail } from "./types";
+import { BoundGroup, ProductDetail } from "./types";
 
 const products = [
   {
@@ -88,3 +88,20 @@ export const useProductDetail = (product: string) => {
 
   return { detail, isLoading, error, mutate };
 };
+
+export function useBoundGroups<T>(product: string) {
+  const axios = useAxios();
+
+  const {
+    data: groups,
+    isLoading,
+    error,
+    mutate,
+  } = useSWR(`/api/target/${product}/all`, (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<{ targets: BoundGroup<T>[] }>>(url))
+      .then((res) => res.data.data)
+  );
+
+  return { groups, isLoading, error, mutate };
+}

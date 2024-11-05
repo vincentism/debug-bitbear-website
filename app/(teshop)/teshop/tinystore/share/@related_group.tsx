@@ -1,9 +1,17 @@
 import { Plus } from "lucide-react";
-import { getBotName } from "./@utils";
+import { getBotName, GroupConfig, productName } from "./@utils";
 import { useToast } from "@/src/ui/components/ui/use-toast";
+import { useBoundGroups } from "@/src/ui/components/product/products";
+import Loading from "./@loading";
 
 export default function RelatedGroup() {
   const { toast } = useToast();
+
+  const { groups, isLoading, error, mutate } =
+    useBoundGroups<GroupConfig>(productName);
+  if (isLoading || !groups) {
+    return <Loading />;
+  }
 
   return (
     <>

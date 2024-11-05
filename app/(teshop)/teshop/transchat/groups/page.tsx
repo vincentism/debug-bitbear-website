@@ -9,12 +9,19 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
-import { getBotName, useBoundGroups } from "./@service";
+import { getBotName } from "./@service";
 import { useState } from "react";
+import { useBoundGroups } from "@/src/ui/components/product/products";
+import { TargetConfig } from "./[group]/@service";
 
 export default function GroupsPage() {
   const [alertWhenRelate, setAlertWhenRelate] = useState(false);
-  const { groups, isLoading, error: httpError, mutate } = useBoundGroups();
+  const {
+    groups,
+    isLoading,
+    error: httpError,
+    mutate,
+  } = useBoundGroups<TargetConfig>("TransChat");
   if (isLoading || !groups) {
     // 骨架
     return (

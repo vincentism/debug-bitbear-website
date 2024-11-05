@@ -1,26 +1,13 @@
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 import { PurchasedTicket } from "../../tickets/checkout/@service";
+import { BoundGroup } from "@/src/ui/components/product/types";
 
 export const getBotName = () => {
   if (window.Telegram.WebApp.initDataUnsafe.user.username === "moli520") {
     return "transchatbot";
   }
   return "TransChat_bot";
-};
-
-
-export interface BoundGroup {
-  id: number;
-  name: string;
-  avatar: string;
-  related_ticket_id?: number;
-  product: string;
-  bind_target: string;
-  config: TargetConfig;
-  metadata: {
-    supported_languages: { [code: string]: string };
-  };
 };
 
 
@@ -41,7 +28,7 @@ export interface UpdateTargetConfig {
 }
 
 export interface TargetDetail {
-  target: BoundGroup;
+  target: BoundGroup<TargetConfig>;
   ticket?: PurchasedTicket;
 }
 

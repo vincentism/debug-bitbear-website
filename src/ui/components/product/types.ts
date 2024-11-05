@@ -44,6 +44,21 @@ export interface ProductDetail {
   commission: number;
 }
 
+
+export interface BoundGroup<T> {
+  id: number;
+  name: string;
+  avatar: string;
+  related_ticket_id?: number;
+  product: string;
+  bind_target: string;
+  config: T;
+  metadata: {
+    supported_languages: { [code: string]: string };
+  };
+};
+
+
 export interface Product {
   id: string;
   name: string;
