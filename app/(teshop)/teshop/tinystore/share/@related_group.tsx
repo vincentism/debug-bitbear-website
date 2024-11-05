@@ -1,7 +1,10 @@
 import { Plus } from "lucide-react";
 import { getBotName } from "./@utils";
+import { useToast } from "@/src/ui/components/ui/use-toast";
 
 export default function RelatedGroup() {
+  const { toast } = useToast();
+
   return (
     <>
       <div className="fixed bottom-24 right-6">
@@ -11,6 +14,18 @@ export default function RelatedGroup() {
             window.Telegram.WebApp.openTelegramLink(
               `https://t.me/${getBotName()}?startgroup`
             );
+            toast({
+              title: "提示",
+              description: (
+                <>
+                  如未弹出群组选择框，请手动添加机器人或手机端操作。
+                  <br />
+                  如群中已存在该机器人，请将机器人从群中移除，并重新添加。
+                </>
+              ),
+              duration: 5000,
+              variant: "success",
+            });
           }}
         >
           <Plus className="w-4 h-4" />

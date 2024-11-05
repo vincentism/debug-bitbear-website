@@ -38,6 +38,12 @@ export interface Plan {
   // doller_annually: string; // 美元年付
 }
 
+export interface ProductDetail {
+  label: string;
+  plans: Plan[];
+  commission: number;
+}
+
 export interface Product {
   id: string;
   name: string;
