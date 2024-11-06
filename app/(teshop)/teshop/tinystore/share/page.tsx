@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import CurrentCommission from "./@current_commission";
 import RelatedGroup from "./@related_group";
 import { useAxios } from "@/src/ui/utils/useAxios";
-import { useProductDetail } from "@/src/ui/components/product/products";
+import { useProductDetail } from "@/src/ui/components/product/helper";
 
 export default function Page() {
   const { detail } = useProductDetail("TinyTelegramStore");

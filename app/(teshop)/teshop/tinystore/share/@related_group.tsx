@@ -1,10 +1,14 @@
 import { Plus } from "lucide-react";
 import { getBotName, GroupConfig, productName } from "./@utils";
 import { useToast } from "@/src/ui/components/ui/use-toast";
-import { useBoundGroups } from "@/src/ui/components/product/products";
+import { useBoundGroups } from "@/src/ui/components/product/helper";
 import Loading from "./@loading";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Settings } from "./@settings";
 
 export default function RelatedGroup() {
+  const router = useRouter();
   const { toast } = useToast();
 
   const { groups, isLoading, error, mutate } =
@@ -41,12 +45,18 @@ export default function RelatedGroup() {
       </div>
 
       <div className="mt-4 text-center text-sm text-gray-400">
-        <div>
-          当前无任何群组，请先添加群组
-          <br />
-          点击「右下角+」添加群组
-        </div>
+        {groups?.targets?.length === 0 && (
+          <div>
+            当前无任何群组，请先添加群组
+            <br />
+            点击「右下角+」添加群组
+          </div>
+        )}
       </div>
+
+      {groups?.targets?.map((group) => (
+        <Settings group={group} />
+      ))}
     </>
   );
 }
