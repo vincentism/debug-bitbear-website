@@ -10,7 +10,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/src/ui//components/ui/select";
+} from "@/src/ui/components/ui/select";
 import { Card, CardContent } from "@/src/ui//components/ui/card";
 import useSWR from "swr";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
@@ -189,7 +189,7 @@ export default function TranslatePage() {
             </Select>
           </div>
 
-          <div className="relative mb-4 flex-grow">
+          <div className="relative mb-4 h-32">
             <Textarea
               placeholder="输入要翻译的文本"
               className="h-full resize-none pr-10"
@@ -220,7 +220,7 @@ export default function TranslatePage() {
               )}
             </Button>
           </div>
-          <div className="relative mb-4 flex-grow">
+          <div className="relative mb-4 h-32">
             <Textarea
               readOnly
               placeholder="翻译结果"
