@@ -12,15 +12,11 @@ import {
 import { AlertCircle, Ban, Check, ChevronLeft, Star } from "lucide-react";
 import Loading from "./@loading";
 import { Badge } from "@/src/ui/components/ui/badge";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/src/ui/components/ui/alert";
 
 import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { Button } from "@/src/ui/components/ui/button";
 import PeriodSelector from "./@period";
+import PaymentsAlert from "@/src/ui/components/payment/payments_alert";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -45,18 +41,7 @@ export default function CheckoutPage() {
         </h1>
       </div>
 
-      <Alert className="bg-blue-100 border-blue-400 text-blue-900">
-        <AlertCircle className="h-4 w-4" />
-        <AlertTitle>可使用的支付方式</AlertTitle>
-        <AlertDescription>
-          <div className="flex flex-wrap gap-2 mt-2">
-            <Badge variant="secondary">USDT</Badge>
-            <Badge variant="secondary">信用卡</Badge>
-            <Badge variant="secondary">支付宝</Badge>
-            <Badge variant="secondary">微信支付</Badge>
-          </div>
-        </AlertDescription>
-      </Alert>
+      <PaymentsAlert />
 
       {plans.data.map((plan) => (
         <Card key={plan.label} className="mt-4 relative">

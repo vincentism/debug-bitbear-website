@@ -3,6 +3,7 @@
 import React from "react";
 import { useRouter } from "next/navigation";
 import { ChevronRight, Star } from "lucide-react";
+import PaymentsAlert from "@/src/ui/components/payment/payments_alert";
 
 interface Product {
   icon: React.ReactNode;
@@ -49,6 +50,8 @@ export default function ProductList() {
     <div className="p-4">
       <div className="flex justify-center items-center mb-6">{premiumIcon}</div>
       <div className="space-y-4">
+        <PaymentsAlert />
+
         {products.map((product, index) => (
           <div
             key={index}
