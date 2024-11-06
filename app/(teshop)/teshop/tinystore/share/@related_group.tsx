@@ -57,6 +57,13 @@ export default function RelatedGroup() {
       {groups?.targets?.map((group) => (
         <Settings group={group} />
       ))}
+
+      {/* 提示 */}
+      {groups?.targets?.length > 0 && (
+        <div className="mt-4 text-sm text-gray-600">
+          * 从群组中删除机器人，这里会同步移除
+        </div>
+      )}
     </>
   );
 }
