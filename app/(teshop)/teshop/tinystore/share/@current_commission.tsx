@@ -25,7 +25,7 @@ export default function CurrentCommission({
         >
           <div className="space-y-1">
             <h2 className="text-sm text-gray-400">当前佣金</h2>
-            <p className="text-2xl font-bold">¥ 0.00</p>
+            <p className="text-2xl font-bold">$ 0.00</p>
           </div>
           {!onlyCommission && (
             <div className="text-gray-400 flex items-center gap-2">

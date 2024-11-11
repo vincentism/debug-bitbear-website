@@ -9,7 +9,7 @@ import { Badge } from "@/src/ui/components/ui/badge";
 export default function PaymentsAlert() {
   return (
     <>
-      <Alert className=" border-blue-400 ">
+      <Alert>
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>可使用的支付方式</AlertTitle>
         <AlertDescription>
