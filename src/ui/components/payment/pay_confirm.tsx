@@ -224,7 +224,7 @@ export function PaymentModal({
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="usdt" id="usdt" />
-                  <Label htmlFor="usdt">USDT (Tron)</Label>
+                  <Label htmlFor="usdt">USDT (TRC20)</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="alipay" id="alipay" />
@@ -255,7 +255,7 @@ export function PaymentModal({
             <>
               <div className="bg-gray-100 p-4 rounded-md">
                 <p className="text-sm text-gray-600 mb-2">
-                  USDT(Tron)钱包地址：(点击复制)
+                  USDT(TRC20)钱包地址：(点击复制)
                 </p>
                 <p
                   className="font-mono text-xs break-all cursor-pointer"
