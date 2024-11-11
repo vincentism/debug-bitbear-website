@@ -253,7 +253,7 @@ export function PaymentModal({
           </div>
           {isSubmitting && paymentMethod === "usdt" && (
             <>
-              <div className="bg-gray-100 p-4 rounded-md">
+              <div className="p-4 rounded-md border border-gray-200">
                 <p className="text-sm text-gray-600 mb-2">
                   USDT(TRC20)钱包地址：(点击复制)
                 </p>

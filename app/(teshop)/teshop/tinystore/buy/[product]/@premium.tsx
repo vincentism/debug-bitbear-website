@@ -21,6 +21,7 @@ import {
   FormMessage,
 } from "@/src/ui/components/ui/form";
 import { useForm } from "react-hook-form";
+import { GetReferralId } from "@/src/ui/components/product/referral";
 
 type Period = "biannually" | "annually" | "quarterly";
 
@@ -71,6 +72,8 @@ export default function TelegramPremium() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
   }
+
+  const referralId = GetReferralId();
 
   const PeriodSelector = ({ onPeriodChange }) => {
     const [period, setPeriod] = useState<Period>("annually");
@@ -148,7 +151,10 @@ export default function TelegramPremium() {
             periodSelector={(onPeriodChange) => (
               <PeriodSelector onPeriodChange={onPeriodChange} />
             )}
-            extraFields={{ username: form.getValues("username") }}
+            extraFields={{
+              username: form.getValues("username"),
+              ...(referralId ? { referral_id: `${referralId}` } : {}),
+            }}
           >
             <Button
               type="submit"
