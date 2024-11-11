@@ -1,10 +1,14 @@
 import { Plus } from "lucide-react";
 import { getBotName, GroupConfig, productName } from "./@utils";
 import { useToast } from "@/src/ui/components/ui/use-toast";
-import { useBoundGroups } from "@/src/ui/components/product/products";
+import { useBoundGroups } from "@/src/ui/components/product/helper";
 import Loading from "./@loading";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Settings } from "./@settings";
 
 export default function RelatedGroup() {
+  const router = useRouter();
   const { toast } = useToast();
 
   const { groups, isLoading, error, mutate } =
@@ -26,9 +30,9 @@ export default function RelatedGroup() {
               title: "提示",
               description: (
                 <>
-                  如未弹出群组选择框，请手动添加机器人或手机端操作。
+                  1. 如未弹出群组选择框，请手动添加机器人或手机端操作。
                   <br />
-                  如群中已存在该机器人，请将机器人从群中移除，并重新添加。
+                  2. 如群中已存在该机器人，请将机器人从群中移除，并重新添加。
                 </>
               ),
               duration: 5000,
@@ -41,12 +45,25 @@ export default function RelatedGroup() {
       </div>
 
       <div className="mt-4 text-center text-sm text-gray-400">
-        <div>
-          当前无任何群组，请先添加群组
-          <br />
-          点击「右下角+」添加群组
-        </div>
+        {groups?.targets?.length === 0 && (
+          <div>
+            当前无任何群组，请先添加群组
+            <br />
+            点击「右下角+」添加群组
+          </div>
+        )}
       </div>
+
+      {groups?.targets?.map((group) => (
+        <Settings group={group} />
+      ))}
+
+      {/* 提示 */}
+      {groups?.targets?.length > 0 && (
+        <div className="mt-4 text-sm text-gray-600">
+          * 从群组中删除机器人，这里会同步移除
+        </div>
+      )}
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 import { PurchasedTicket } from "../../tickets/checkout/@service";
-import { BoundGroup } from "@/src/ui/components/product/types";
+import { BoundGroup } from "@/src/ui/components/product/common";
 
 export const getBotName = () => {
   if (window.Telegram.WebApp.initDataUnsafe.user.username === "moli520") {

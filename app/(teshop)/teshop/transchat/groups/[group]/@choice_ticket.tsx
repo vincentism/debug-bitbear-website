@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Card, CardContent } from "@/src/ui/components/ui/card";
 import { ScrollArea } from "@/src/ui/components/ui/scroll-area";
-import { ChevronRight } from "lucide-react";
 import {
   Dialog,
   DialogClose,

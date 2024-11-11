@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/src/ui/components/ui/card";
 import { ChevronRight } from "lucide-react";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
-import { BoundGroup, ProductDetail } from "./types";
+import { BoundGroup, ProductDetail } from "./common";
 
 const products = [
   {

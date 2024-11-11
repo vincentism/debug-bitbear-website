@@ -11,7 +11,7 @@ import {
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
 import { getBotName } from "./@service";
 import { useState } from "react";
-import { useBoundGroups } from "@/src/ui/components/product/products";
+import { useBoundGroups } from "@/src/ui/components/product/helper";
 import { TargetConfig } from "./[group]/@service";
 
 export default function GroupsPage() {
@@ -107,7 +107,9 @@ export default function GroupsPage() {
                 height={35}
                 className="rounded-full"
               />
-              <span className="flex-grow ml-4 text-lg">{group.name}</span>
+              <span className="flex-grow ml-4 text-lg truncate w-48">
+                {group.name}
+              </span>
               <ChevronRight className="h-6 w-6 inline" />
             </Link>
           </li>

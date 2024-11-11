@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Card, CardContent } from "@/src/ui/components/ui/card";
 import { ScrollArea } from "@/src/ui/components/ui/scroll-area";
 import { Avatar } from "@/src/ui/components/ui/avatar";
-import { ChevronRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -15,7 +14,7 @@ import { Button } from "@/src/ui/components/ui/button";
 import { Checkbox } from "@/src/ui/components/ui/checkbox";
 import { Label } from "@/src/ui/components/ui/label";
 import { TargetConfig } from "../../groups/[group]/@service";
-import { useBoundGroups } from "@/src/ui/components/product/products";
+import { useBoundGroups } from "@/src/ui/components/product/helper";
 
 interface Group {
   id: string;
