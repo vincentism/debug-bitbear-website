@@ -100,7 +100,12 @@ export default function GroupsPage() {
                 height={35}
                 className="rounded-full"
               />
-              <span className="flex-grow ml-4 text-lg">{group.name}</span>
+              <span className="flex-grow ml-4 text-lg truncate w-32">
+                {group.name}
+              </span>
+              <span className="lex-grow ml-4 text-sm text-gray-600">
+                {group.related_ticket_id ? "Paid" : "Free"}
+              </span>
               <ChevronRight className="h-6 w-6 inline" />
             </Link>
           </li>
