@@ -1,8 +1,11 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
+import useSWR from "swr";
+import { Balance } from "./@utils";
 
 export default function CurrentCommission({
   onlyCommission,
@@ -10,6 +13,15 @@ export default function CurrentCommission({
   onlyCommission?: boolean;
 }) {
   const router = useRouter();
+  const axios = useAxios();
+
+  const { data: balance } = useSWR<Result<Balance>>(
+    `/api/commission/balance`,
+    (url: string) =>
+      axios()
+        .then((ax) => ax.get(url))
+        .then((res) => res.data)
+  );
 
   return (
     <>
@@ -25,7 +37,9 @@ export default function CurrentCommission({
         >
           <div className="space-y-1">
             <h2 className="text-sm text-gray-400">当前佣金</h2>
-            <p className="text-2xl font-bold">$ 0.00</p>
+            <p className="text-2xl font-bold">
+              $ {balance?.data.available_amount}
+            </p>
           </div>
           {!onlyCommission && (
             <div className="text-gray-400 flex items-center gap-2">

@@ -70,7 +70,7 @@ export default function TelegramPremium() {
   ];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    // console.log(values);
   }
 
   const referralId = GetReferralId();

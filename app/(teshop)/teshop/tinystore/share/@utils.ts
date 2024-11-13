@@ -10,3 +10,7 @@ export const getBotName = () => {
 };
 
 export const productName = "TinyTelegramStore";
+
+export type Balance = {
+  available_amount: number;
+};
