@@ -2,10 +2,11 @@
 
 import { cn } from "@/lib/utils";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import { Balance } from "./@utils";
+import { toast } from "@/src/ui/components/ui/use-toast";
 
 export default function CurrentCommission({
   onlyCommission,
@@ -22,6 +23,10 @@ export default function CurrentCommission({
         .then((ax) => ax.get(url))
         .then((res) => res.data)
   );
+
+  const handleWithdraw = () => {
+    console.info("---- withdraw");
+  };
 
   return (
     <>
@@ -49,6 +54,27 @@ export default function CurrentCommission({
               </div>
               <ChevronRight className="w-4 h-4 text-gray-400" />
             </div>
+          )}
+
+          {onlyCommission && (
+            <button
+              className="w-16 h-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg shadow-lg flex items-center justify-center text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+              onClick={() => {
+                if (balance?.data.available_amount < 100) {
+                  toast({
+                    title: "提示",
+                    description: "提现金额必须大于100",
+                    duration: 2000,
+                    variant: "destructive",
+                  });
+                  return;
+                }
+                handleWithdraw();
+              }}
+            >
+              <Plus className="w-4 h-4" />
+              提现
+            </button>
           )}
         </div>
       </div>
