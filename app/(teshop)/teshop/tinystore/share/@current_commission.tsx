@@ -7,6 +7,17 @@ import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import { Balance } from "./@utils";
 import { toast } from "@/src/ui/components/ui/use-toast";
+import { Button } from "@/src/ui/components/ui/button";
+import {
+  DialogHeader,
+  DialogFooter,
+  DialogTrigger,
+  DialogTitle,
+  DialogContent,
+  Dialog,
+} from "@/src/ui/components/ui/dialog";
+import { Label } from "@/src/ui/components/ui/label";
+import { Input } from "@/src/ui/components/ui/input";
 
 export default function CurrentCommission({
   onlyCommission,
@@ -24,6 +35,7 @@ export default function CurrentCommission({
         .then((res) => res.data)
   );
 
+  // 提现
   const handleWithdraw = () => {
     console.info("---- withdraw");
   };
@@ -57,24 +69,51 @@ export default function CurrentCommission({
           )}
 
           {onlyCommission && (
-            <button
-              className="w-16 h-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg shadow-lg flex items-center justify-center text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-              onClick={() => {
-                if (balance?.data.available_amount < 100) {
-                  toast({
-                    title: "提示",
-                    description: "提现金额必须大于100",
-                    duration: 2000,
-                    variant: "destructive",
-                  });
-                  return;
-                }
-                handleWithdraw();
-              }}
-            >
-              <Plus className="w-4 h-4" />
-              提现
-            </button>
+            <>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <button
+                    className="w-16 h-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg shadow-lg flex items-center justify-center text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                    onClick={() => {
+                      if (balance?.data.available_amount < 100) {
+                        toast({
+                          title: "提示",
+                          description: "提现金额必须大于100",
+                          duration: 2000,
+                          variant: "destructive",
+                        });
+                        return;
+                      }
+                    }}
+                  >
+                    <Plus className="w-4 h-4" />
+                    提现
+                  </button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>提现</DialogTitle>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <div className="grid gap-2">
+                      <Label htmlFor="amount">USDT(TRC20)地址</Label>
+                      <Input
+                        id="amount"
+                        type="text"
+                        placeholder="请输入正确的USDT(TRC20)地址"
+                        className="col-span-3"
+                      />
+                      <span className="text-xs text-gray-400">
+                        * 错误的地址将导致您无法收到提现，损失将由您自行承担
+                      </span>
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <Button onClick={handleWithdraw}>确认提现</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+            </>
           )}
         </div>
       </div>
