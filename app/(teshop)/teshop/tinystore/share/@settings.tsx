@@ -15,6 +15,7 @@ import { Switch } from "@/src/ui/components/ui/switch";
 import { useState } from "react";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import { useAxios } from "@/src/ui/utils/useAxios";
+import { cn } from "@/lib/utils";
 
 export function Settings({ group }: { group: BoundGroup<GroupConfig> }) {
   const axios = useAxios();
@@ -74,6 +75,24 @@ export function Settings({ group }: { group: BoundGroup<GroupConfig> }) {
             <div className="flex-1">
               <h3 className="font-medium text-sm text-gray-100 truncate w-48">
                 {group.name}
+                <div className="flex items-center gap-2">
+                  <span
+                    className={cn(
+                      "text-xs text-gray-400",
+                      !group.config.enabled_everday_ad && "line-through"
+                    )}
+                  >
+                    广告营销
+                  </span>
+                  <span
+                    className={cn(
+                      "text-xs text-gray-400",
+                      !group.config.enabled_order_notify && "line-through"
+                    )}
+                  >
+                    订单通知
+                  </span>
+                </div>
               </h3>
             </div>
 
@@ -97,6 +116,7 @@ export function Settings({ group }: { group: BoundGroup<GroupConfig> }) {
                     checked={enabledEverdayAd}
                     onCheckedChange={(checked) => {
                       setEnabledEverdayAd(checked);
+                      group.config.enabled_everday_ad = checked;
                       handleUpdateConfig(checked, enabledOrderNotify);
                     }}
                   />
@@ -112,6 +132,7 @@ export function Settings({ group }: { group: BoundGroup<GroupConfig> }) {
                     checked={enabledOrderNotify}
                     onCheckedChange={(checked) => {
                       setEnabledOrderNotify(checked);
+                      group.config.enabled_order_notify = checked;
                       handleUpdateConfig(enabledEverdayAd, checked);
                     }}
                   />
