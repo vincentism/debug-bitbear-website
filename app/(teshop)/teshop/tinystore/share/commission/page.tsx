@@ -9,6 +9,8 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/src/ui/components/ui/tabs";
+import Records from "./@records";
+import Withdraws from "./@withdraws";
 
 export default function Page() {
   const router = useRouter();
@@ -34,33 +36,14 @@ export default function Page() {
           <TabsContent value="history">
             <div className="space-y-2">
               <div className="rounded-lg border py-2 px-4">
-                <div className="flex justify-between items-center">
-                  <div>
-                    <p className="font-lg font-bold">
-                      Telegram Premium - 年度订阅
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-bold">+$2.00</p>
-                    <p className="text-sm text-gray-400">2024-01-20</p>
-                  </div>
-                </div>
+                <Records />
               </div>
             </div>
           </TabsContent>
           <TabsContent value="withdraw">
             <div className="space-y-4">
-              <div className="rounded-lg border p-4">
-                <div className="flex justify-between items-center">
-                  <div>
-                    <p className="text-sm text-gray-400">提现编号 #W123456</p>
-                    <p className="font-medium">USDT 提现</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-bold">-$50.00</p>
-                    <p className="text-sm text-gray-400">2024-01-19</p>
-                  </div>
-                </div>
+              <div className="rounded-lg border py-2 px-4">
+                <Withdraws />
               </div>
             </div>
           </TabsContent>
