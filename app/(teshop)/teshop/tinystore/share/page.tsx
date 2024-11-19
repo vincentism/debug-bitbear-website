@@ -23,8 +23,8 @@ export default function Page() {
         <div className="border-dashed border rounded-lg p-2 px-4 flex justify-between items-center">
           <div className="space-x-2">
             <p className="text-sm text-gray-400">
-              将机器人添加到群组中，成交即返佣10%！！ <br />满 100 USDT
-              即可提现！
+              将机器人添加到群组中，成交即返佣10%(仅限USDT支付)！！ <br />满 100
+              USDT 即可提现！
             </p>
           </div>
         </div>
