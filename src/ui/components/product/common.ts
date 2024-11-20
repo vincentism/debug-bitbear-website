@@ -1,4 +1,5 @@
 import React from "react";
+import { TransChatBotBindConfig, TransChatBotConfig } from "./transchat";
 
 export type PeriodLabel = "monthly" | "quarterly" | "annually";
 
@@ -38,6 +39,26 @@ export interface Plan {
   // doller_annually: string; // 美元年付
 }
 
+export interface ProductDetail {
+  label: string;
+  plans: Plan[];
+  commission: number;
+}
+
+export interface BoundGroup<T> {
+  id: number;
+  name: string;
+  avatar: string;
+  related_ticket_id?: number;
+  product: string;
+  bind_target: string;
+  config: T;
+  metadata: {
+    supported_languages: { [code: string]: string };
+  };
+};
+
+
 export interface Product {
   id: string;
   name: string;
@@ -52,23 +73,6 @@ export interface Product {
     addition?: (product: Product, ticket: Ticket, onClick?: () => void, disabled?: boolean) => React.ReactNode;
   };
 }
-
-export interface LangTarget {
-  source: string;
-  target: string;
-}
-
-export interface TransChatBotConfig {
-  plan: "normal" | "openai" | string;
-  platform: "telegram" | string;
-}
-
-export interface TransChatBotBindConfig {
-  enabled: boolean | false;
-  targets: LangTarget[];
-  bind_target_name?: string;
-}
-
 
 export interface Ticket {
   id: number;

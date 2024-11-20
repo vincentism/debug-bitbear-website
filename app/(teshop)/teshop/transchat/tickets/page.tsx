@@ -1,7 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/src/ui/components/ui/button";
 import { AlertCircle, ChevronRight, Plus } from "lucide-react";
@@ -12,11 +10,7 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/src/ui/components/ui/use-toast";
-import {
-  PurchasedTicket,
-  ticketExpired,
-  usePurchasedTickets,
-} from "./checkout/@service";
+import { ticketExpired, usePurchasedTickets } from "./checkout/@service";
 import { cn } from "@/lib/utils";
 
 // 购买的套餐列表

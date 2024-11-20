@@ -5,8 +5,10 @@ import {
 } from "@/src/ui/components/ui/avatar";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/src/ui/components/ui/card";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import useSWR from "swr";
+import { BoundGroup, ProductDetail } from "./common";
 
 const products = [
   {
@@ -69,4 +71,37 @@ export default function Products(props: Props) {
         ))}
     </div>
   );
+}
+
+export const useProductDetail = (product: string) => {
+  const axios = useAxios();
+  const {
+    data: detail,
+    isLoading,
+    error,
+    mutate,
+  } = useSWR(`/api/goods/${product}/detail`, (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<ProductDetail>>(url))
+      .then((res) => res.data.data)
+  );
+
+  return { detail, isLoading, error, mutate };
+};
+
+export function useBoundGroups<T>(product: string) {
+  const axios = useAxios();
+
+  const {
+    data: groups,
+    isLoading,
+    error,
+    mutate,
+  } = useSWR(`/api/target/${product}/all`, (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<{ targets: BoundGroup<T>[] }>>(url))
+      .then((res) => res.data.data)
+  );
+
+  return { groups, isLoading, error, mutate };
 }

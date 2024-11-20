@@ -21,6 +21,8 @@ import {
   FormMessage,
 } from "@/src/ui/components/ui/form";
 import { useForm } from "react-hook-form";
+import { GetReferralId } from "@/src/ui/components/product/referral";
+import { toast } from "@/src/ui/components/ui/use-toast";
 
 type Period = "biannually" | "annually" | "quarterly";
 
@@ -69,8 +71,10 @@ export default function TelegramPremium() {
   ];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    // console.log(values);
   }
+
+  const referralId = GetReferralId();
 
   const PeriodSelector = ({ onPeriodChange }) => {
     const [period, setPeriod] = useState<Period>("annually");
@@ -130,6 +134,9 @@ export default function TelegramPremium() {
                     </FormControl>
                     <FormDescription className="text-gray-300">
                       请输入自己或他人 Telegram 用户名
+                      <span className="block text-red-500">
+                        如果您或他人已开通 Premium，无法重复续订。
+                      </span>
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -148,11 +155,27 @@ export default function TelegramPremium() {
             periodSelector={(onPeriodChange) => (
               <PeriodSelector onPeriodChange={onPeriodChange} />
             )}
-            extraFields={{ username: form.getValues("username") }}
+            extraFields={{
+              username: form.getValues("username"),
+              ...(referralId ? { referral_id: `${referralId}` } : {}),
+            }}
           >
             <Button
               type="submit"
               className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
+              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+                const user = window.Telegram.WebApp.initDataUnsafe.user;
+                if (
+                  user?.username === form.getValues("username") &&
+                  user?.is_premium
+                ) {
+                  toast({
+                    title: "提示",
+                    description: "您已开通 Premium，无法重复续订。",
+                  });
+                  e.preventDefault();
+                }
+              }}
             >
               提交
             </Button>

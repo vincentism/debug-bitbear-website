@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Card, CardContent } from "@/src/ui/components/ui/card";
 import { ScrollArea } from "@/src/ui/components/ui/scroll-area";
 import { Avatar } from "@/src/ui/components/ui/avatar";
-import { ChevronRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -12,9 +11,10 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import { useBoundGroups } from "../../groups/@service";
 import { Checkbox } from "@/src/ui/components/ui/checkbox";
 import { Label } from "@/src/ui/components/ui/label";
+import { TargetConfig } from "../../groups/[group]/@service";
+import { useBoundGroups } from "@/src/ui/components/product/helper";
 
 interface Group {
   id: string;
@@ -30,7 +30,8 @@ interface ChoiceGroupProps {
 export default function ChoiceGroup({ onChoice, children }: ChoiceGroupProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
-  const { groups, isLoading, error, mutate } = useBoundGroups();
+  const { groups, isLoading, error, mutate } =
+    useBoundGroups<TargetConfig>("TransChat");
 
   useEffect(() => {
     mutate();

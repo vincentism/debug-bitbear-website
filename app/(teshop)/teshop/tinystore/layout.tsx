@@ -1,5 +1,7 @@
 "use client";
 
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HelpCircle, ShoppingCart, Sparkles } from "lucide-react";
@@ -18,29 +20,36 @@ export default function RootLayout({
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-gray-900">
-      <main className="pb-16">{children}</main>
-      <footer className="fixed bottom-0 left-0 w-full bg-black text-white px-4 py-2 shadow-lg">
-        <nav className="flex justify-around items-center">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex flex-col items-center p-2 px-6 rounded-lg transition-colors duration-200 ${
-                  pathname.includes(item.href)
-                    ? "bg-gray-800 text-blue-400"
-                    : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
-                }`}
-              >
-                <Icon className="w-6 h-6 mb-1" />
-                <span className="text-xs">{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      </footer>
-    </div>
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <div className="min-h-screen bg-gray-900">
+        <main className="pb-16">{children}</main>
+        <footer className="fixed bottom-0 left-0 w-full bg-black text-white px-4 py-2 shadow-lg">
+          <nav className="flex justify-around items-center">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex flex-col items-center p-2 px-6 rounded-lg transition-colors duration-200 ${
+                    pathname.includes(item.href)
+                      ? "bg-gray-800 text-blue-400"
+                      : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
+                  }`}
+                >
+                  <Icon className="w-6 h-6 mb-1" />
+                  <span className="text-xs">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </footer>
+      </div>
+    </NextThemesProvider>
   );
 }
