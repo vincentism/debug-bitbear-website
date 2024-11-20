@@ -102,7 +102,7 @@ export default function CurrentCommission({
                 <DialogTrigger asChild>
                   <button
                     className="w-16 h-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg shadow-lg flex items-center justify-center text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                    onClick={() => {
+                    onClick={(e) => {
                       if (balance?.data.available_amount < 100) {
                         toast({
                           title: "提示",
@@ -110,6 +110,7 @@ export default function CurrentCommission({
                           duration: 2000,
                           variant: "destructive",
                         });
+                        e.preventDefault();
                         return;
                       }
                     }}
