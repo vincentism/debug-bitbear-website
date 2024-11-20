@@ -35,16 +35,12 @@ export default function Page() {
           </TabsList>
           <TabsContent value="history">
             <div className="space-y-2">
-              <div className="rounded-lg border py-2 px-4">
-                <Records />
-              </div>
+              <Records />
             </div>
           </TabsContent>
           <TabsContent value="withdraw">
             <div className="space-y-4">
-              <div className="rounded-lg border py-2 px-4">
-                <Withdraws />
-              </div>
+              <Withdraws />
             </div>
           </TabsContent>
         </Tabs>

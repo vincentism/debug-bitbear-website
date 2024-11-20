@@ -24,19 +24,24 @@ export default function Records() {
   return (
     <>
       {data?.data.map((record) => (
-        <div className="flex justify-between items-center">
-          <div>
-            <p className="font-lg font-bold">{record.subject}</p>
-          </div>
-          <div className="text-right">
-            <p className="text-lg font-bold">+${record.amount}</p>
-            <p className="text-sm text-gray-400">
-              {new Date(record.created_at * 1000).toLocaleDateString("zh-CN", {
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit",
-              })}
-            </p>
+        <div className="rounded-lg border py-2 px-4">
+          <div className="flex justify-between items-center">
+            <div>
+              <p className="font-lg font-bold">{record.subject}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-lg font-bold">+${record.amount}</p>
+              <p className="text-sm text-gray-400">
+                {new Date(record.created_at * 1000).toLocaleDateString(
+                  "zh-CN",
+                  {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                  }
+                )}
+              </p>
+            </div>
           </div>
         </div>
       ))}
