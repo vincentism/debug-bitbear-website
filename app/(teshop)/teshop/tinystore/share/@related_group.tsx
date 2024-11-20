@@ -55,7 +55,7 @@ export default function RelatedGroup() {
       </div>
 
       {groups?.targets?.map((group) => (
-        <Settings group={group} />
+        <Settings group={group} key={group.id} />
       ))}
 
       {/* 提示 */}
