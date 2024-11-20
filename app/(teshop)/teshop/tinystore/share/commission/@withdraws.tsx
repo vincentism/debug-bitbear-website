@@ -26,7 +26,7 @@ export default function Withdraws() {
   return (
     <>
       {data?.data.map((withdraw) => (
-        <div className="rounded-lg border py-2 px-4">
+        <div className="rounded-lg border py-2 px-4" key={withdraw.id}>
           <div className="flex justify-between items-center">
             <div>
               <p className="text-sm text-gray-400">提现编号 #{withdraw.id}</p>

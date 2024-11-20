@@ -24,7 +24,7 @@ export default function Records() {
   return (
     <>
       {data?.data.map((record) => (
-        <div className="rounded-lg border py-2 px-4">
+        <div className="rounded-lg border py-2 px-4" key={record.id}>
           <div className="flex justify-between items-center">
             <div>
               <p className="font-lg font-bold">{record.subject}</p>
