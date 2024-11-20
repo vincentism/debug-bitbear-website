@@ -25,6 +25,8 @@ export default function RootLayout({
           onLoad={() => {
             if (window.Telegram) {
               window.Telegram.WebApp.ready();
+              window.Telegram.WebApp.disableVerticalSwipes();
+              window.Telegram.WebApp.expand();
               console.log("Telegram Web App ready");
             }
           }}
