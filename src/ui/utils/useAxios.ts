@@ -53,7 +53,7 @@ export function useAxios(): () => Promise<AxiosInstance> {
             title: t("session.unauthorized"),
             variant: "destructive",
           });
-          router.push("/login");
+          // router.push("/login");
         } else {
           toast({
             title: response?.data?.msg || 'Unknow Error',
