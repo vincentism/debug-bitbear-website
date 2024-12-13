@@ -29,6 +29,13 @@ const products = [
     description: "群组翻译助手，支持数十种语言互译",
     avatar: "/logos/bot_transchat_avatar.webp",
   },
+  {
+    name: "[App]万能计算器",
+    href: "https://apps.apple.com/us/app/smart-scientific-calculator/id6448260851",
+    description: "涵盖数学、科学、生活、编程、财务的万能计算器！",
+    avatar: "/logos/app_smart_calculator_avatar.png",
+    target: "_blank",
+  },
 ];
 
 type Props = {
@@ -48,7 +55,13 @@ export default function Products(props: Props) {
           <Card
             key={product.name}
             className=" cursor-pointer"
-            onClick={() => router.push(product.href)}
+            onClick={() => {
+              if (product.target) {
+                Telegram.WebApp.openLink(product.href);
+              } else {
+                router.push(product.href);
+              }
+            }}
           >
             <CardContent className="flex flex-col p-2">
               <div className="flex items-center justify-between">

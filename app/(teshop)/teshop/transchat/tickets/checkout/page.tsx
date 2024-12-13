@@ -64,21 +64,20 @@ export default function CheckoutPage() {
           <CardHeader>
             <CardTitle>{plan.name}</CardTitle>
             <CardDescription>
-              <span className="text-2xl font-bold">${plan.monthly.usd}</span>/
-              每月
-              <div className={"mt-1"}>
-                <span className="text-sm">${plan.annually.usd}</span>/ 每年
-                <Badge className="!normal-case mb-4 ml-2" variant="outline">
+              <span className="text-2xl font-bold">${plan.monthly.usd}</span>/月
+              <span className={"mt-1"}>
+                <span className="text-sm"> - ${plan.annually.usd}</span>/年
+                <Badge className="!normal-case ml-2" variant="outline">
                   <span className="text-[10px] text-green-600 font-semibold">
                     -20%OFF
                   </span>
                 </Badge>
-              </div>
+              </span>
             </CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2">
-              <li className="flex items-center text-gray-600 text-sm">
+              <li className="flex items-center text-gray-600 text-sm font-bold">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
                 可绑定群组: &nbsp;{plan.features.max_group}
               </li>
@@ -99,6 +98,10 @@ export default function CheckoutPage() {
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
                 变更群组
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
+                免广告
               </li>
               <li className="flex items-center text-gray-600 text-sm">
                 {plan.features.tts ? (
