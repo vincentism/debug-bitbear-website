@@ -33,3 +33,7 @@ jobs:
           curl -s -X POST https://api.telegram.org/bot6422627534:AAHtruCr21XNOJn0DvaUnaAVlp6dFjiFKzU/sendMessage \
             -H "Content-Type: application/json" \
             -d '{ "text": "🎉BitBear Website ${{ github.ref_name }} 已自动化构建完成！", "chat_id": '378456357' }'
+
+      - name: Deploy to dokploy
+        run: |
+          curl -X GET https://dokploy.bitbear.net/api/deploy/jhNhHf30ElMSrcBeyoY1D
