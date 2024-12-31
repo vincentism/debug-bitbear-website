@@ -85,11 +85,18 @@ export default async function TransChat(props: Props) {
               className={"mt-4 grid grid-cols-3 gap-3 content-end justify-end"}
             >
               <Button asChild>
-                <Link href={"https://t.me/TransChat_bot?startapp"}>
-                  {dictionary.payment.buy}
+                <Link href={"/product/transchat"}>
+                  {dictionary.payment.detail}
                 </Link>
               </Button>
-              <div></div>
+
+              <div>
+                <Button asChild variant={"outline"}>
+                  <Link href={"https://t.me/TransChat_bot?startapp"}>
+                    {dictionary.payment.open_bot} <sup> Telegram</sup>
+                  </Link>
+                </Button>
+              </div>
               <div></div>
             </div>
           </div>

@@ -16,6 +16,14 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+export const metadata = {
+  title: {
+    default: "Translate group chats in Telegram | TransChat Bot",
+  },
+  description:
+    "TransChat Bot is a Telegram bot that provides real-time translation of group chats. It supports multiple languages and can be easily customized to suit your needs.",
+};
+
 export default function Page() {
   const features = [
     {

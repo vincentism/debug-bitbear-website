@@ -2,7 +2,6 @@
   "common_no_groups_available": "Not available groups",
   "common_no_groups_added": "tap the \"Add bot to group chat\" button below to add.",
   "common_add_group": "Add bot to group chat",
-
   "navbar": {
     "home": "Home",
     "dashboard": "Dashboard"
@@ -17,6 +16,8 @@
     "digital_usdtc_complated_label": "USDT Payment Completed",
     "digital_completed": "After completing the transfer, please click the “USDT Payment Completed” button below. Will be processed within 3-30 minutes. Please be patient and do not click repeatedly🫡.",
     "buy": "Buy",
+    "detail": "Detail",
+    "open_bot": "Open bot",
     "pay": "Pay",
     "renew": "Renew",
     "notice": {
@@ -31,7 +32,6 @@
     "forgot_password": "Forgot password",
     "user_login": "User",
     "unauthorized": "Authorization expired, please login again.",
-    
     "sign_up": {
       "email_label": "Email address",
       "password_label": "Create a Password",
