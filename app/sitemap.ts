@@ -8,12 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
-    // {
-    //   url: 'https://bitbear.net/app/reports',
-    //   lastModified: new Date(),
-    //   changeFrequency: 'weekly',
-    //   priority: 1,
-    // },
+    {
+      url: 'https://bitbear.net/product/transchat',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 1,
+    },
     // {
     //   url: 'https://bitbear.net/blog',
     //   lastModified: new Date(),
