@@ -77,6 +77,17 @@ export default function CheckoutPage() {
           </CardHeader>
           <CardContent>
             <ul className="space-y-2">
+              {plan.features.quality == 5 ? (
+                <li className="flex items-center text-gray-600 text-sm font-bold">
+                  <Check className="h-4 w-4 mr-2 text-green-500" />
+                  AI模型: GPT-4o
+                </li>
+              ) : (
+                <li className="flex items-center text-gray-600 text-sm ">
+                  <Check className="h-4 w-4 mr-2 text-green-500" />
+                  AI模型: 高级模型
+                </li>
+              )}
               <li className="flex items-center text-gray-600 text-sm font-bold">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
                 可绑定群组: &nbsp;{plan.features.max_group}

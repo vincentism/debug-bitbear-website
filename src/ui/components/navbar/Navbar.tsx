@@ -15,6 +15,10 @@ export default async function Navbar({ params: { lang } }) {
       name: dictionary?.navbar.home,
       url: "/",
     },
+    {
+      name: "TransChat Bot",
+      url: "/product/transchat",
+    },
     // {
     //   name: dictionary.product.ai.reports.name,
     //   url: "/app/reports",
