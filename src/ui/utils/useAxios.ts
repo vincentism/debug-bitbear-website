@@ -25,10 +25,6 @@ export function useAxios(): () => Promise<AxiosInstance> {
 
   instance.interceptors.request.use(
     function (config) {
-      if (window.Telegram) {
-        const app = window.Telegram.WebApp;
-        config.headers["X-Telegram-Web-App-Hash"] = app.initDataUnsafe.hash;
-      }
       config.headers["Authorization"] = `Bearer ${accessToken}`;
       config.headers["Content-Type"] = "application/json";
       return config;
@@ -66,17 +62,18 @@ export function useAxios(): () => Promise<AxiosInstance> {
   );
 
   return async function () {
-    if (window.Telegram) {
+    if (window?.Telegram) {
       const app = window.Telegram.WebApp;
-      const user = app;
-      if (user) {
-        accessToken = app.initData
+      if (app.initData) {
+        document.cookie = `webapp_user_data=${app.initData}; path=/; max-age=86400`;
       }
       return instance;
     } else {
       const params = urlParseHashParams(window.location.hash);
-      if (params && params['tgWebAppData'])
-        accessToken = params['tgWebAppData']
+      if (params['tgWebAppData']) {
+        document.cookie = `webapp_user_data=${params['tgWebAppData']}; path=/; max-age=86400`;
+        return instance
+      }
     }
 
     const session = await getSession();

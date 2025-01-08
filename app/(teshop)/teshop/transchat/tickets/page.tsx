@@ -40,7 +40,7 @@ export default function TicketsPage() {
         </Button>
       </div>
 
-      {!isLoading && tickets.length === 0 && (
+      {!isLoading && tickets?.length === 0 && (
         <Alert className="mb-6 border border-green-500 bg-green-100 text-green-800">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>提示</AlertTitle>
@@ -51,7 +51,7 @@ export default function TicketsPage() {
       )}
 
       <ul className="space-y-4">
-        {tickets.map((ticket) => (
+        {tickets?.map((ticket) => (
           <li key={ticket.label}>
             <Link
               href={`/teshop/transchat/tickets/${ticket.id}`}
