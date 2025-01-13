@@ -25,7 +25,9 @@ export function useAxios(): () => Promise<AxiosInstance> {
 
   instance.interceptors.request.use(
     function (config) {
-      config.headers["Authorization"] = `Bearer ${accessToken}`;
+      if (window.Telegram) {
+        setWebappUserCookie(window.Telegram.WebApp.initData)
+      }
       config.headers["Content-Type"] = "application/json";
       return config;
     },
@@ -65,13 +67,13 @@ export function useAxios(): () => Promise<AxiosInstance> {
     if (window?.Telegram) {
       const app = window.Telegram.WebApp;
       if (app.initData) {
-        document.cookie = `webapp_user_data=${app.initData}; path=/; max-age=86400`;
+        setWebappUserCookie(app.initData)
       }
       return instance;
     } else {
       const params = urlParseHashParams(window.location.hash);
       if (params['tgWebAppData']) {
-        document.cookie = `webapp_user_data=${params['tgWebAppData']}; path=/; max-age=86400`;
+        setWebappUserCookie(params['tgWebAppData'])
         return instance
       }
     }
@@ -81,6 +83,10 @@ export function useAxios(): () => Promise<AxiosInstance> {
 
     return instance;
   };
+}
+
+function setWebappUserCookie(cookie: string) {
+  document.cookie = `webapp_user_data=${cookie}; path=/; max-age=86400`;
 }
 
 function urlParseHashParams(locationHash: string): Record<string, string> {
