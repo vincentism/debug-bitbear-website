@@ -54,6 +54,7 @@ export default function TicketsPage() {
         {tickets?.map((ticket) => (
           <li key={ticket.label}>
             <Link
+              prefetch={true}
               href={`/teshop/transchat/tickets/${ticket.id}`}
               className="flex items-center p-2 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200"
             >
