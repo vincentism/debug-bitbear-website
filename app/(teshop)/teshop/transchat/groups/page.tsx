@@ -97,6 +97,7 @@ export default function GroupsPage() {
         {groups.targets.map((group) => (
           <li key={group.id}>
             <Link
+              prefetch={true}
               href={`/teshop/transchat/groups/${group.id}`}
               className="flex items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200"
             >

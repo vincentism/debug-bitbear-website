@@ -27,6 +27,7 @@ export default function RootLayout({
             const Icon = item.icon;
             return (
               <Link
+                prefetch={true}
                 key={item.href}
                 href={item.href}
                 className={`flex flex-col items-center p-2 px-6 rounded-lg transition-colors duration-200 ${
