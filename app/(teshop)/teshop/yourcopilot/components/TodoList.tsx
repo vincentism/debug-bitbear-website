@@ -26,6 +26,8 @@ import {
   MoreHorizontal,
   Edit,
   Flag,
+  Settings,
+  Banknote,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -43,66 +45,66 @@ interface TodoItem {
 
 export function TodoList() {
   const [todos, setTodos] = useState<TodoItem[]>([
-    {
-      id: "1",
-      text: "任务1上课的佳丽饭啊索朗多吉饭啦卡是假的份；lakes地方；阿里快递肌肤",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "2",
-      text: "任务2",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "3",
-      text: "任务3",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "4",
-      text: "任务4",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "5",
-      text: "任务5",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "6",
-      text: "任务6",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "7",
-      text: "任务7",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "8",
-      text: "任务8",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "9",
-      text: "任务9",
-      completed: false,
-      createdAt: new Date(),
-    },
-    {
-      id: "10",
-      text: "任务10",
-      completed: false,
-      createdAt: new Date(),
-    },
+    // {
+    //   id: "1",
+    //   text: "任务1上课的佳丽饭啊索朗多吉饭啦卡是假的份；lakes地方；阿里快递肌肤",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "2",
+    //   text: "任务2",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "3",
+    //   text: "任务3",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "4",
+    //   text: "任务4",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "5",
+    //   text: "任务5",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "6",
+    //   text: "任务6",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "7",
+    //   text: "任务7",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "8",
+    //   text: "任务8",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "9",
+    //   text: "任务9",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
+    // {
+    //   id: "10",
+    //   text: "任务10",
+    //   completed: false,
+    //   createdAt: new Date(),
+    // },
   ]);
   const [newTodo, setNewTodo] = useState("");
   const [activeTab, setActiveTab] = useState("active");
@@ -137,7 +139,15 @@ export function TodoList() {
 
   return (
     <>
-      <button className="fixed bottom-28 right-6 inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-12 w-12 rounded-full z-10">
+      <div className="flex items-center justify-between mb-2">
+        <h2 className="text-lg font-semibold">智体</h2>
+        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
+          <Settings className="h-5 w-5" />
+          <span className="sr-only">智体设置</span>
+        </Button>
+      </div>
+
+      <button className="fixed bottom-28 right-6 inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-12 w-12 rounded-full z-10 shadow-md">
         <Plus className="h-6 w-6" />
         <span className="sr-only">新增任务</span>
       </button>
@@ -148,9 +158,9 @@ export function TodoList() {
         onValueChange={setActiveTab}
         className="w-full"
       >
-        <TabsList className="grid w-full grid-cols-2 mb-4">
+        <TabsList className="grid w-full grid-cols-2 mb-2">
           <TabsTrigger value="active" className="flex items-center gap-2">
-            待完成
+            待办
             {activeTodos.length > 0 && (
               <Badge variant="secondary" className="ml-1">
                 {activeTodos.length}
@@ -158,7 +168,7 @@ export function TodoList() {
             )}
           </TabsTrigger>
           <TabsTrigger value="completed" className="flex items-center gap-2">
-            已完成
+            出入账
             {completedTodos.length > 0 && (
               <Badge variant="secondary" className="ml-1">
                 {completedTodos.length}
@@ -169,13 +179,17 @@ export function TodoList() {
 
         <TabsContent
           value="active"
-          className="mt-0 max-h-[calc(100vh-200px)] overflow-y-auto scrollbar-hide"
+          className="mt-0 max-h-[calc(95vh-200px)] overflow-y-auto scrollbar-hide"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {activeTodos.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground text-base">
+            <div className="text-center py-8 text-muted-foreground text-xs">
               <CheckCircle2 className="h-12 w-12 mx-auto mb-3 opacity-20" />
-              <p>太棒了！所有任务已完成</p>
+              <div className="space-y-2">
+                <p className="text-sm font-bold">太棒了！所有任务已完成</p>
+                <p>🔔 私聊机器人发送文字/语音创建TODO</p>
+                <p>✨也可直接点击右下角「+」按钮创建任务</p>
+              </div>
             </div>
           ) : (
             <div className="space-y-2">
@@ -234,8 +248,15 @@ export function TodoList() {
 
         <TabsContent value="completed" className="mt-0">
           {completedTodos.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              <p>暂无已完成事项</p>
+            <div className="text-center py-8 text-muted-foreground text-xs">
+              <Banknote className="h-12 w-12 mx-auto mb-3 opacity-20" />
+              <div className="space-y-2">
+                <p className="text-sm font-bold">暂无出入账</p>
+                <p>🔔 私聊机器人发送「消费」即可记录财务收支</p>
+                <p>示例1: 吃火锅花了100元 - 记录支出</p>
+                <p>示例2: 收到50元红包 - 记录收入</p>
+                <p>✨也可直接点击右下角「+」按钮创建收支</p>
+              </div>
             </div>
           ) : (
             <div className="space-y-2">
