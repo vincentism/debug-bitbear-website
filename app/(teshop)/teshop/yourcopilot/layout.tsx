@@ -4,7 +4,7 @@ import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookA, Sparkles, Users } from "lucide-react";
+import { BookA, Sparkles, Users, Settings } from "lucide-react";
 
 const navItems = [
   {
@@ -14,6 +14,7 @@ const navItems = [
   },
   { href: "/teshop/yourcopilot/todos", label: "知识库", icon: BookA },
   { href: "/teshop/yourcopilot/todos", label: "群管理", icon: Users },
+  { href: "/teshop/yourcopilot/todos", label: "设置", icon: Settings },
 ];
 
 export default function RootLayout({

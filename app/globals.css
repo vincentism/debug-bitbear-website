@@ -56,6 +56,6 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    font-family: -apple-system, sans-serif;
+    font-family: "苹方-简", -apple-system, "微软雅黑", sans-serif;
   }
 }

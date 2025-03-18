@@ -1,0 +1,8 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# 技术栈
+- UI完成基于shadcn ui库、tailwind css框架
+- next.js 作为纯浏览器运行的前端框架

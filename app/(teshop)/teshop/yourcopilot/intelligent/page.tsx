@@ -1,8 +1,12 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
+import { TodoList } from "../components/TodoList";
 
 export default function Page() {
-  return <div>智能体</div>;
+  return (
+    <div className="container mx-auto py-8">
+      <TodoList />
+    </div>
+  );
 }
