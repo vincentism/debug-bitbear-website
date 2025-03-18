@@ -127,7 +127,7 @@ export function TodoList() {
           <CheckCircle2 className="h-12 w-12 mx-auto mb-3 opacity-20" />
           <div className="space-y-2">
             <p className="text-sm font-bold">太棒了！所有任务已完成</p>
-            <p>🔔 私聊机器人发送文字/语音创建TODO</p>
+            <p>🔔 私聊机器人发送文字/语音创建待办</p>
             <p>示例1: 明天中午12点接待菲律宾的朋友</p>
             <p>示例2: 今天晚上7点去健身房</p>
             <p>✨也可直接点击右下角「+」按钮创建任务</p>
