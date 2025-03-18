@@ -29,7 +29,68 @@ interface TodoItem {
 }
 
 export function TodoList() {
-  const [todos, setTodos] = useState<TodoItem[]>([]);
+  const [todos, setTodos] = useState<TodoItem[]>([
+    {
+      id: "1",
+      text: "任务1上课的佳丽饭啊索朗多吉饭啦卡是假的份；lakes地方；阿里快递肌肤",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "1",
+      text: "任务1",
+      completed: false,
+      createdAt: new Date(),
+    },
+  ]);
   const [newTodo, setNewTodo] = useState("");
   const [activeTab, setActiveTab] = useState("active");
 
@@ -74,107 +135,114 @@ export function TodoList() {
         onValueChange={setActiveTab}
         className="w-full"
       >
-        <div className="">
-          <TabsList className="grid w-full grid-cols-2 mb-4">
-            <TabsTrigger value="active" className="flex items-center gap-2">
-              待完成
-              {activeTodos.length > 0 && (
-                <Badge variant="secondary" className="ml-1">
-                  {activeTodos.length}
-                </Badge>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="completed" className="flex items-center gap-2">
-              已完成
-              {completedTodos.length > 0 && (
-                <Badge variant="secondary" className="ml-1">
-                  {completedTodos.length}
-                </Badge>
-              )}
-            </TabsTrigger>
-          </TabsList>
-        </div>
+        <TabsList className="grid w-full grid-cols-2 mb-4">
+          <TabsTrigger value="active" className="flex items-center gap-2">
+            待完成
+            {activeTodos.length > 0 && (
+              <Badge variant="secondary" className="ml-1">
+                {activeTodos.length}
+              </Badge>
+            )}
+          </TabsTrigger>
+          <TabsTrigger value="completed" className="flex items-center gap-2">
+            已完成
+            {completedTodos.length > 0 && (
+              <Badge variant="secondary" className="ml-1">
+                {completedTodos.length}
+              </Badge>
+            )}
+          </TabsTrigger>
+        </TabsList>
 
-        <CardContent className="pt-0">
-          <TabsContent value="active" className="mt-0">
-            <AnimatePresence>
-              {activeTodos.length === 0 ? (
-                <div className="text-center py-8 text-muted-foreground text-base">
-                  <CheckCircle2 className="h-12 w-12 mx-auto mb-3 opacity-20" />
-                  <p>太棒了！所有任务已完成</p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  {activeTodos.map((todo) => (
-                    <motion.div
-                      key={todo.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex items-center p-3 border rounded-lg hover:bg-accent hover:bg-opacity-50 transition-colors"
-                    >
-                      <Checkbox
-                        checked={todo.completed}
-                        onCheckedChange={() => toggleTodo(todo.id)}
-                        className="mr-3 h-5 w-5 rounded-full"
-                      />
-                      <span className="flex-grow">{todo.text}</span>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => deleteTodo(todo.id)}
-                        className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-            </AnimatePresence>
-          </TabsContent>
-
-          <TabsContent value="completed" className="mt-0">
-            <AnimatePresence>
-              {completedTodos.length === 0 ? (
-                <div className="text-center py-8 text-muted-foreground">
-                  <p>暂无已完成事项</p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  {completedTodos.map((todo) => (
-                    <motion.div
-                      key={todo.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex items-center p-3 border border-dashed rounded-lg bg-muted bg-opacity-50"
-                    >
-                      <Checkbox
-                        checked={todo.completed}
-                        onCheckedChange={() => toggleTodo(todo.id)}
-                        className="mr-3 h-5 w-5 rounded-full"
-                      />
-                      <span className="flex-grow line-through text-muted-foreground">
+        <TabsContent
+          value="active"
+          className="mt-0 max-h-[calc(100vh-200px)] overflow-y-auto scrollbar-hide"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          <AnimatePresence>
+            {activeTodos.length === 0 ? (
+              <div className="text-center py-8 text-muted-foreground text-base">
+                <CheckCircle2 className="h-12 w-12 mx-auto mb-3 opacity-20" />
+                <p>太棒了！所有任务已完成</p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {activeTodos.map((todo) => (
+                  <motion.div
+                    key={todo.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex items-center p-3 border rounded-lg hover:bg-accent hover:bg-opacity-50 transition-colors"
+                  >
+                    <Checkbox
+                      checked={todo.completed}
+                      onCheckedChange={() => toggleTodo(todo.id)}
+                      className="mr-3 h-5 w-5 rounded-full"
+                    />
+                    <div className="flex-grow flex flex-col">
+                      <span className="font-medium truncate block max-w-[240px]">
                         {todo.text}
                       </span>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => deleteTodo(todo.id)}
-                        className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-            </AnimatePresence>
-          </TabsContent>
-        </CardContent>
+                      <span className="text-xs text-muted-foreground truncate block max-w-[240px]">
+                        {todo.createdAt.toLocaleDateString("zh-CN")}
+                      </span>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => deleteTodo(todo.id)}
+                      className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </AnimatePresence>
+        </TabsContent>
+
+        <TabsContent value="completed" className="mt-0">
+          <AnimatePresence>
+            {completedTodos.length === 0 ? (
+              <div className="text-center py-8 text-muted-foreground">
+                <p>暂无已完成事项</p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {completedTodos.map((todo) => (
+                  <motion.div
+                    key={todo.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex items-center p-3 border border-dashed rounded-lg bg-muted bg-opacity-50"
+                  >
+                    <Checkbox
+                      checked={todo.completed}
+                      onCheckedChange={() => toggleTodo(todo.id)}
+                      className="mr-3 h-5 w-5 rounded-full"
+                    />
+                    <span className="flex-grow line-through text-muted-foreground">
+                      {todo.text}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => deleteTodo(todo.id)}
+                      className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </AnimatePresence>
+        </TabsContent>
       </Tabs>
     </>
   );
