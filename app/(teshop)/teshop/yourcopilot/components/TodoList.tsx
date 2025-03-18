@@ -18,8 +18,21 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/src/ui/components/ui/tabs";
-import { Plus, Trash2, CalendarClock, CheckCircle2 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  Plus,
+  Trash2,
+  CalendarClock,
+  CheckCircle2,
+  MoreHorizontal,
+  Edit,
+  Flag,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/src/ui/components/ui/dropdown-menu";
 
 interface TodoItem {
   id: string;
@@ -37,56 +50,56 @@ export function TodoList() {
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "2",
+      text: "任务2",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "3",
+      text: "任务3",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "4",
+      text: "任务4",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "5",
+      text: "任务5",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "6",
+      text: "任务6",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "7",
+      text: "任务7",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "8",
+      text: "任务8",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "9",
+      text: "任务9",
       completed: false,
       createdAt: new Date(),
     },
     {
-      id: "1",
-      text: "任务1",
+      id: "10",
+      text: "任务10",
       completed: false,
       createdAt: new Date(),
     },
@@ -159,89 +172,118 @@ export function TodoList() {
           className="mt-0 max-h-[calc(100vh-200px)] overflow-y-auto scrollbar-hide"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          <AnimatePresence>
-            {activeTodos.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground text-base">
-                <CheckCircle2 className="h-12 w-12 mx-auto mb-3 opacity-20" />
-                <p>太棒了！所有任务已完成</p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {activeTodos.map((todo) => (
-                  <motion.div
-                    key={todo.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="flex items-center p-3 border rounded-lg hover:bg-accent hover:bg-opacity-50 transition-colors"
-                  >
-                    <Checkbox
-                      checked={todo.completed}
-                      onCheckedChange={() => toggleTodo(todo.id)}
-                      className="mr-3 h-5 w-5 rounded-full"
-                    />
-                    <div className="flex-grow flex flex-col">
-                      <span className="font-medium truncate block max-w-[240px]">
-                        {todo.text}
-                      </span>
-                      <span className="text-xs text-muted-foreground truncate block max-w-[240px]">
-                        {todo.createdAt.toLocaleDateString("zh-CN")}
-                      </span>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => deleteTodo(todo.id)}
-                      className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-          </AnimatePresence>
+          {activeTodos.length === 0 ? (
+            <div className="text-center py-8 text-muted-foreground text-base">
+              <CheckCircle2 className="h-12 w-12 mx-auto mb-3 opacity-20" />
+              <p>太棒了！所有任务已完成</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {activeTodos.map((todo) => (
+                <div
+                  key={todo.id}
+                  className="flex items-center p-3 border rounded-lg hover:bg-accent hover:bg-opacity-50 transition-colors"
+                >
+                  <Checkbox
+                    checked={todo.completed}
+                    onCheckedChange={() => toggleTodo(todo.id)}
+                    className="mr-3 h-5 w-5 rounded-full"
+                  />
+                  <div className="flex-grow flex flex-col">
+                    <span className="font-medium truncate block max-w-[240px]">
+                      {todo.text}
+                    </span>
+                    <span className="text-xs text-muted-foreground truncate block max-w-[240px]">
+                      {todo.createdAt.toLocaleDateString("zh-CN")}
+                      {todo.createdAt.toLocaleTimeString("zh-CN")}
+                    </span>
+                  </div>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
+                      >
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-40">
+                      <DropdownMenuItem className="cursor-pointer">
+                        <Edit className="mr-2 h-4 w-4" />
+                        <span>编辑</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="cursor-pointer">
+                        <Flag className="mr-2 h-4 w-4" />
+                        <span>标记重要</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="cursor-pointer text-destructive focus:text-destructive"
+                        onClick={() => deleteTodo(todo.id)}
+                      >
+                        <Trash2 className="mr-2 h-4 w-4" />
+                        <span>删除</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="completed" className="mt-0">
-          <AnimatePresence>
-            {completedTodos.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <p>暂无已完成事项</p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {completedTodos.map((todo) => (
-                  <motion.div
-                    key={todo.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="flex items-center p-3 border border-dashed rounded-lg bg-muted bg-opacity-50"
-                  >
-                    <Checkbox
-                      checked={todo.completed}
-                      onCheckedChange={() => toggleTodo(todo.id)}
-                      className="mr-3 h-5 w-5 rounded-full"
-                    />
-                    <span className="flex-grow line-through text-muted-foreground">
-                      {todo.text}
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => deleteTodo(todo.id)}
-                      className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-          </AnimatePresence>
+          {completedTodos.length === 0 ? (
+            <div className="text-center py-8 text-muted-foreground">
+              <p>暂无已完成事项</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {completedTodos.map((todo) => (
+                <div
+                  key={todo.id}
+                  className="flex items-center p-3 border border-dashed rounded-lg bg-muted bg-opacity-50"
+                >
+                  <Checkbox
+                    checked={todo.completed}
+                    onCheckedChange={() => toggleTodo(todo.id)}
+                    className="mr-3 h-5 w-5 rounded-full"
+                  />
+                  <span className="flex-grow line-through text-muted-foreground">
+                    {todo.text}
+                  </span>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 rounded-full opacity-50 hover:opacity-100"
+                      >
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-40">
+                      <DropdownMenuItem className="cursor-pointer">
+                        <Edit className="mr-2 h-4 w-4" />
+                        <span>编辑</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="cursor-pointer">
+                        <Flag className="mr-2 h-4 w-4" />
+                        <span>标记重要</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="cursor-pointer text-destructive focus:text-destructive"
+                        onClick={() => deleteTodo(todo.id)}
+                      >
+                        <Trash2 className="mr-2 h-4 w-4" />
+                        <span>删除</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
       </Tabs>
     </>
