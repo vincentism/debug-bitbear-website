@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { TodoList } from "../components/TodoList";
+import { Intelligent } from "@/src/ui/components/intelligent/Intelligent";
 
 export default function Page() {
   return (
     <div className="container mx-auto py-8">
-      <TodoList />
+      <Intelligent />
     </div>
   );
 }
