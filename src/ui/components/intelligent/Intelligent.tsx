@@ -80,7 +80,7 @@ export function Intelligent() {
             )} */}
           </TabsTrigger>
           <TabsTrigger value="completed" className="flex items-center gap-2">
-            出入账
+            记帐
             {/* {completedTodos.length > 0 && (
               <Badge variant="secondary" className="ml-1">
                 {completedTodos.length}
