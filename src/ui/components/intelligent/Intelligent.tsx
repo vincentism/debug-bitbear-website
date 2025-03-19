@@ -1,52 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { Checkbox } from "@/src/ui/components/ui/checkbox";
-import { Input } from "@/src/ui/components/ui/input";
 import { Button } from "@/src/ui/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from "@/src/ui/components/ui/card";
-import { Badge } from "@/src/ui/components/ui/badge";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/src/ui/components/ui/tabs";
-import {
-  Plus,
-  Trash2,
-  CalendarClock,
-  CheckCircle2,
-  MoreHorizontal,
-  Edit,
-  Flag,
-  Settings,
-  Banknote,
-} from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/src/ui/components/ui/dropdown-menu";
+import { Plus, Settings } from "lucide-react";
 import { TodoList } from "./TodoList";
 import { Revenue } from "./Revenue";
 
-interface TodoItem {
-  id: string;
-  text: string;
-  completed: boolean;
-  createdAt: Date;
-}
-
 export function Intelligent() {
-  const [newTodo, setNewTodo] = useState("");
   const [activeTab, setActiveTab] = useState("active");
 
   return (
