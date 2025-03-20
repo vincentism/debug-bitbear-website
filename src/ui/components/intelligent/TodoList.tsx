@@ -28,69 +28,68 @@ interface TodoItem {
 
 export function TodoList() {
   const [todos, setTodos] = useState<TodoItem[]>([
-    // {
-    //   id: "1",
-    //   text: "任务1上课的佳丽饭啊索朗多吉饭啦卡是假的份；lakes地方；阿里快递肌肤",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "2",
-    //   text: "任务2",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "3",
-    //   text: "任务3",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "4",
-    //   text: "任务4",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "5",
-    //   text: "任务5",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "6",
-    //   text: "任务6",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "7",
-    //   text: "任务7",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "8",
-    //   text: "任务8",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "9",
-    //   text: "任务9",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
-    // {
-    //   id: "10",
-    //   text: "任务10",
-    //   completed: false,
-    //   createdAt: new Date(),
-    // },
+    {
+      id: "1",
+      text: "任务1上课的佳丽饭啊索朗多吉饭啦卡是假的份；lakes地方；阿里快递肌肤",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "2",
+      text: "任务2",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "3",
+      text: "任务3",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "4",
+      text: "任务4",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "5",
+      text: "任务5",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "6",
+      text: "任务6",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "7",
+      text: "任务7",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "8",
+      text: "任务8",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "9",
+      text: "任务9",
+      completed: false,
+      createdAt: new Date(),
+    },
+    {
+      id: "10",
+      text: "任务10",
+      completed: false,
+      createdAt: new Date(),
+    },
   ]);
   const [newTodo, setNewTodo] = useState("");
-  const [activeTab, setActiveTab] = useState("active");
 
   const addTodo = () => {
     if (newTodo.trim() !== "") {
@@ -150,7 +149,7 @@ export function TodoList() {
                   {todo.text}
                 </span>
                 <span className="text-xs text-muted-foreground truncate block max-w-[240px]">
-                  {todo.createdAt.toLocaleDateString("zh-CN")}
+                  {todo.createdAt.toLocaleDateString("zh-CN")}&nbsp;
                   {todo.createdAt.toLocaleTimeString("zh-CN")}
                 </span>
               </div>
