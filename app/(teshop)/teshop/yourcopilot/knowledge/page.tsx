@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/src/ui/components/ui/dropdown-menu";
-import { MoreHorizontal, Plus, Settings } from "lucide-react";
+import { MoreHorizontal, Plus, Settings, Play } from "lucide-react";
 
 // 模拟数据
 const knowledgeItems = [
@@ -39,6 +39,11 @@ export default function Page() {
       <button className="fixed bottom-28 right-6 inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-12 w-12 rounded-full z-10 shadow-md">
         <Plus className="h-6 w-6" />
         <span className="sr-only">新增任务</span>
+      </button>
+
+      <button className="fixed bottom-28 left-6 inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-12 w-12 rounded-full z-10 shadow-md">
+        <Play className="h-6 w-6" />
+        <span className="sr-only">尝试</span>
       </button>
 
       <div className="flex items-center justify-between mb-2">
