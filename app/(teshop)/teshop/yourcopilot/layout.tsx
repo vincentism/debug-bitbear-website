@@ -12,9 +12,9 @@ const navItems = [
     label: "智体",
     icon: Sparkles,
   },
-  { href: "/teshop/yourcopilot/todos", label: "知识库", icon: BookA },
-  { href: "/teshop/yourcopilot/todos", label: "群管理", icon: Users },
-  { href: "/teshop/yourcopilot/todos", label: "设置", icon: Settings },
+  { href: "/teshop/yourcopilot/knowledge", label: "知识库", icon: BookA },
+  { href: "/teshop/yourcopilot/groups", label: "群管理", icon: Users },
+  { href: "/teshop/yourcopilot/settings", label: "设置", icon: Settings },
 ];
 
 export default function RootLayout({
@@ -32,7 +32,7 @@ export default function RootLayout({
       disableTransitionOnChange
     >
       <div className="min-h-screen">
-        <main className="pb-16">{children}</main>
+        <main className="container py-6">{children}</main>
         <footer className="fixed bottom-0 left-0 w-full z-50">
           <div className="mx-auto max-w-md px-3 py-3">
             <div className="rounded-2xl bg-background/80 backdrop-blur-lg border border-border/40 shadow-lg">
