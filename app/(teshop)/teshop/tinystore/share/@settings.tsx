@@ -62,7 +62,7 @@ export function Settings({ group }: { group: BoundGroup<GroupConfig> }) {
     <>
       <Dialog>
         <DialogTrigger asChild>
-          <div className="flex items-center gap-4 p-4 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors cursor-pointer">
+          <div className="flex items-center gap-4 p-4 mb-1 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors cursor-pointer">
             {/* 左侧图标 */}
             <img
               src={group.avatar}
