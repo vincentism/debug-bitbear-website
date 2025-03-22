@@ -33,15 +33,15 @@ export default async function TransChat(props: Props) {
           </div>
           <div className="flex-1">
             <h1 className="text-xl font-bold">
-              {dictionary.product.bot.translate.name} (bot)
+              {dictionary?.product.bot.translate.name} (bot)
             </h1>
             <div color="muted" className="mt-4 text-sm">
-              {dictionary.product.bot.translate.description}
+              {dictionary?.product.bot.translate.description}
             </div>
             <div className={"mt-2"}>
               <select className="select select-bordered select-xs w-full max-w-xs p-2 px-2 border">
                 {languages
-                  .filter((_, index) => index != 0)
+                  ?.filter((_, index) => index != 0)
                   .map((lang) => (
                     <option key={lang} value={lang}>
                       {lang}
@@ -56,7 +56,7 @@ export default async function TransChat(props: Props) {
                   color={"green"}
                   className={"mr-1"}
                 />
-                {dictionary.product.bot.translate.plans.normal.name}
+                {dictionary?.product.bot.translate.plans.normal.name}
               </div>
               <div className={"flex items-center"}>
                 <AiFillCheckCircle
@@ -64,7 +64,7 @@ export default async function TransChat(props: Props) {
                   color={"green"}
                   className={"mr-1"}
                 />
-                {dictionary.product.bot.translate.plans.openai.name}
+                {dictionary?.product.bot.translate.plans.openai.name}
               </div>
               <div className={"flex items-center"}>
                 <AiFillCheckCircle
@@ -72,13 +72,13 @@ export default async function TransChat(props: Props) {
                   color={"green"}
                   className={"mr-1"}
                 />
-                {dictionary.product.bot.translate.voice_description}
+                {dictionary?.product.bot.translate.voice_description}
               </div>
             </div>
             <div className="mt-4">
               <h3 className={"font-semibold text-gray-500"}>
-                {dictionary.product.bot.translate.display_price.monthly}{" "}
-                {dictionary.product.bot.translate.display_price.annually}
+                {dictionary?.product.bot.translate.display_price.monthly}{" "}
+                {dictionary?.product.bot.translate.display_price.annually}
               </h3>
             </div>
             <div
@@ -86,14 +86,14 @@ export default async function TransChat(props: Props) {
             >
               <Button asChild>
                 <Link href={"/product/transchat"}>
-                  {dictionary.payment.detail}
+                  {dictionary?.payment.detail}
                 </Link>
               </Button>
 
               <div>
                 <Button asChild variant={"outline"}>
                   <Link href={"https://t.me/TransChat_bot?startapp"}>
-                    {dictionary.payment.open_bot} <sup> Telegram</sup>
+                    {dictionary?.payment.open_bot} <sup> Telegram</sup>
                   </Link>
                 </Button>
               </div>
