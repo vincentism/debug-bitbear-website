@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/src/ui/components/ui/dropdown-menu";
-import { MoreHorizontal, Settings } from "lucide-react";
+import { MoreHorizontal, Settings, Edit, Trash2 } from "lucide-react";
 
 // 模拟数据
 const knowledgeItems = [
@@ -65,8 +65,17 @@ export function Knowledge() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem>编辑</DropdownMenuItem>
-                  <DropdownMenuItem>删除</DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer">
+                    <Edit className="mr-2 h-4 w-4" />
+                    <span>编辑</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    className="cursor-pointer text-destructive focus:text-destructive"
+                    onClick={() => deleteTodo(todo.id)}
+                  >
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    <span>删除</span>
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
