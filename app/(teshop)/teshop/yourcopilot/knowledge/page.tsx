@@ -2,13 +2,13 @@
 
 import React from "react";
 import { Knowledge } from "@/src/ui/components/knowledge/Knowledge";
-import { AddKnowledge } from "@/src/ui/components/knowledge/Add";
+import { AddOrUpdateKnowledge } from "@/src/ui/components/knowledge/AddOrUpdate";
 import { Playground } from "@/src/ui/components/knowledge/Playground";
 
 export default function Page() {
   return (
     <>
-      <AddKnowledge />
+      <AddOrUpdateKnowledge />
       <Playground />
       <Knowledge />
     </>
