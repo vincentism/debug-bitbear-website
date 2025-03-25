@@ -12,12 +12,13 @@ import { Button } from "@/src/ui/components/ui/button";
 import { PlusButton } from "../libraries/Button";
 import { Input } from "@/src/ui/components/ui/input";
 import { Textarea } from "@/src/ui/components/ui/textarea";
+import { useState } from "react";
 
 type Knowledge = {
   id: number;
-  title: string;
+  summary: string;
   description: string;
-  type: "text" | "pdf" | "word" | "rss" | "markdown";
+  type: "text" | "notion" | "pdf" | "rss";
 };
 
 type AddOrUpdateKnowledgeProps = {
@@ -26,6 +27,10 @@ type AddOrUpdateKnowledgeProps = {
 
 export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
   const isUpdate = !!props.knowledge;
+  const [summary, setSummary] = useState(props.knowledge?.summary || "");
+  const [description, setDescription] = useState(
+    props.knowledge?.description || ""
+  );
 
   return (
     <Drawer>
@@ -39,17 +44,21 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Input
-                  id="title"
+                  id="summary"
                   className="col-span-4"
-                  placeholder="知识库简述"
+                  placeholder="标题（不影响结果）"
+                  value={summary}
+                  onChange={(e) => setSummary(e.target.value)}
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Textarea
                   id="description"
                   className="col-span-4"
-                  placeholder="知识库文本内容"
+                  placeholder="知识库内容"
                   rows={10}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
             </div>
