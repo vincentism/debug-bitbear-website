@@ -7,6 +7,10 @@ import {
   DropdownMenuTrigger,
 } from "@/src/ui/components/ui/dropdown-menu";
 import { MoreHorizontal, Settings, Edit, Trash2 } from "lucide-react";
+import { useAxios, Result } from "@/src/ui/utils/useAxios";
+import useSWR from "swr";
+
+import { KnowledgeList } from "./types";
 
 // 模拟数据
 const knowledgeItems = [
@@ -31,6 +35,36 @@ const knowledgeItems = [
 ];
 
 export function Knowledge() {
+  const axios = useAxios();
+
+  const {
+    data: plans,
+    isLoading,
+    error,
+  } = useSWR<Result<KnowledgeList>>(`/api/rag/list`, (url: string) =>
+    axios()
+      .then((ax) => ax.get(url))
+      .then((res) => res.data)
+  );
+
+  if (isLoading)
+    return (
+      <div className="space-y-4">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div
+            key={index}
+            className="flex items-center p-3 border rounded-lg animate-pulse"
+          >
+            <div className="flex-grow flex flex-col space-y-2">
+              <div className="h-4 bg-muted rounded w-3/4"></div>
+              <div className="h-3 bg-muted rounded w-1/2"></div>
+            </div>
+            <div className="h-8 w-8 bg-muted rounded-full"></div>
+          </div>
+        ))}
+      </div>
+    );
+
   return (
     <>
       <div className="flex items-center justify-between mb-2">
