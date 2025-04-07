@@ -38,7 +38,7 @@ export function Knowledge() {
   const axios = useAxios();
 
   const {
-    data: plans,
+    data: knowledges,
     isLoading,
     error,
   } = useSWR<Result<KnowledgeList>>(`/api/rag/list`, (url: string) =>
