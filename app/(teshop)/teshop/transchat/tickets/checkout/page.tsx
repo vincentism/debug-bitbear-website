@@ -52,12 +52,17 @@ export default function CheckoutPage() {
           )}
           {plan.label === "openai-large" && (
             <Badge className="absolute top-2 right-2 bg-red-500 text-white">
-              最具性价比!!
+              性价比!!
             </Badge>
           )}
           {plan.label === "openai-ultra" && (
             <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
-              土豪特供!!
+              推荐!!
+            </Badge>
+          )}
+          {plan.label === "openai-mega" && (
+            <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
+              量大管饱!!
             </Badge>
           )}
 
