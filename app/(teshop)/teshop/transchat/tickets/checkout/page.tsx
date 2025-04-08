@@ -61,7 +61,7 @@ export default function CheckoutPage() {
             </Badge>
           )}
           {plan.label === "openai-mega" && (
-            <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
+            <Badge className="absolute top-2 right-2 bg-blue-500 text-white">
               量大管饱!!
             </Badge>
           )}
@@ -110,10 +110,6 @@ export default function CheckoutPage() {
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
                 无翻译次数限制
-              </li>
-              <li className="flex items-center text-gray-600 text-sm">
-                <Check className="h-4 w-4 mr-2 text-green-500" />
-                变更群组
               </li>
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
