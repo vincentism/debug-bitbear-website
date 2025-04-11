@@ -65,6 +65,11 @@ export default function CheckoutPage() {
               量大管饱!!
             </Badge>
           )}
+          {plan.label === "openai-zetta" && (
+            <Badge className="absolute top-2 right-2 bg-purple-500 text-white">
+              核弹容量!!
+            </Badge>
+          )}
 
           <CardHeader>
             <CardTitle>{plan.name}</CardTitle>
