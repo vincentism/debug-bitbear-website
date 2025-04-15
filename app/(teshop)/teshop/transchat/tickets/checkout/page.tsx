@@ -90,12 +90,12 @@ export default function CheckoutPage() {
               {plan.features.quality == 5 ? (
                 <li className="flex items-center text-gray-600 text-sm font-bold">
                   <Check className="h-4 w-4 mr-2 text-green-500" />
-                  AI模型: GPT-4.1 Mini
+                  AI模型: GPT4.1
                 </li>
               ) : (
                 <li className="flex items-center text-gray-600 text-sm ">
                   <Check className="h-4 w-4 mr-2 text-green-500" />
-                  AI模型: 高级模型
+                  AI模型: 快速模型
                 </li>
               )}
               <li className="flex items-center text-gray-600 text-sm font-bold">
