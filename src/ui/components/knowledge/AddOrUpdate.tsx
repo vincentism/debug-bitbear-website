@@ -14,7 +14,6 @@ import { Input } from "@/src/ui/components/ui/input";
 import { Textarea } from "@/src/ui/components/ui/textarea";
 import { useState } from "react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
-import useSWR from "swr";
 
 type Knowledge = {
   id: number;
@@ -32,28 +31,26 @@ type AddOrUpdateKnowledgeResponse = {
 };
 
 export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
+  const axios = useAxios();
+
   const isUpdate = !!props.knowledge;
   const [summary, setSummary] = useState(props.knowledge?.summary || "");
   const [description, setDescription] = useState(
     props.knowledge?.description || ""
   );
 
-  const axios = useAxios();
-
-  const { data, isLoading, error } = useSWR<
-    Result<AddOrUpdateKnowledgeResponse>
-  >(`/api/rag/add_or_update`, (url: string) =>
+  const handleSubmit = () => {
     axios()
       .then((ax) =>
-        ax.post(url, {
+        ax.post<AddOrUpdateKnowledgeResponse>(`/api/rag/add_or_update`, {
           id: props.knowledge?.id,
           source_type: "text",
           summary: summary,
           content: description,
         })
       )
-      .then((res) => res.data)
-  );
+      .then((res) => res.data);
+  };
 
   return (
     <Drawer>
@@ -88,9 +85,9 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
           </DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <Button>Submit</Button>
+          <Button onClick={handleSubmit}>提交</Button>
           <DrawerClose>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
