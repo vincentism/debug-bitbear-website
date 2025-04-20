@@ -61,12 +61,12 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
         <DrawerHeader>
           <DrawerTitle>{isUpdate ? "Update" : "Add"} Knowledge</DrawerTitle>
           <DrawerDescription>
-            <div className="grid gap-4 py-4">
+            <div className="grid gap-4 py-2">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Input
                   id="summary"
                   className="col-span-4"
-                  placeholder="标题（不影响结果）"
+                  placeholder="标题（仅展示，不影响问答结果）"
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
                 />
@@ -85,10 +85,12 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
           </DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <Button onClick={handleSubmit}>提交</Button>
-          <DrawerClose>
-            <Button variant="outline">取消</Button>
-          </DrawerClose>
+          <div className="flex justify-between space-x-2">
+            <DrawerClose asChild>
+              <Button variant="outline">取消</Button>
+            </DrawerClose>
+            <Button onClick={handleSubmit}>提交</Button>
+          </div>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
