@@ -7,11 +7,11 @@ import { usePathname } from "next/navigation";
 import { BookA, Sparkles, Users, Settings } from "lucide-react";
 
 const navItems = [
-  {
-    href: "/teshop/yourcopilot/intelligent",
-    label: "智体",
-    icon: Sparkles,
-  },
+  // {
+  //   href: "/teshop/yourcopilot/intelligent",
+  //   label: "智体",
+  //   icon: Sparkles,
+  // },
   { href: "/teshop/yourcopilot/knowledge", label: "知识库", icon: BookA },
   { href: "/teshop/yourcopilot/groups", label: "群管理", icon: Users },
   { href: "/teshop/yourcopilot/settings", label: "设置", icon: Settings },
