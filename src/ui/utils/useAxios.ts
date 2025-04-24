@@ -11,6 +11,8 @@ export type Result<T> = {
   msg: string;
 };
 
+const cookieName = 'webapp_user_data';
+
 export function useAxios(): () => Promise<AxiosInstance> {
   const { t } = useTranslation();
   const router = useRouter();
@@ -26,7 +28,13 @@ export function useAxios(): () => Promise<AxiosInstance> {
   instance.interceptors.request.use(
     function (config) {
       if (window.Telegram) {
-        setWebappUserCookie(window.Telegram.WebApp.initData)
+        const initData = window.Telegram.WebApp.initData;
+        setWebappUserCookie(initData);
+        // 设置未成功
+        const noneCoookie = document.cookie.indexOf(cookieName) == -1
+        if (noneCoookie) {
+          config.headers["Authorization"] = `Bearer ${initData}`;
+        }
       }
       config.headers["Content-Type"] = "application/json";
       return config;
@@ -86,8 +94,10 @@ export function useAxios(): () => Promise<AxiosInstance> {
 }
 
 function setWebappUserCookie(cookie: string) {
-  console.log("setWebappUserCookie: cookie=", cookie.trim());
-  document.cookie = `webapp_user_data=${cookie.trim()}; path=/; max-age=86400`;
+  if (cookie.trim().length == 0) {
+    return
+  }
+  document.cookie = `${cookieName}=${cookie};path=/;max-age=86400`;
 }
 
 function urlParseHashParams(locationHash: string): Record<string, string> {
