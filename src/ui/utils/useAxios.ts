@@ -25,7 +25,6 @@ export function useAxios(): () => Promise<AxiosInstance> {
 
   instance.interceptors.request.use(
     function (config) {
-      console.log("Interceptor: initData=", window.Telegram?.WebApp?.initData);
       if (window.Telegram) {
         setWebappUserCookie(window.Telegram.WebApp.initData)
       }
@@ -66,7 +65,6 @@ export function useAxios(): () => Promise<AxiosInstance> {
 
   return async function () {
     if (window?.Telegram) {
-      console.log("Async func (Telegram): initData=", window?.Telegram?.WebApp?.initData);
       const app = window.Telegram.WebApp;
       if (app.initData) {
         setWebappUserCookie(app.initData)
@@ -74,7 +72,6 @@ export function useAxios(): () => Promise<AxiosInstance> {
       return instance;
     } else {
       const params = urlParseHashParams(window.location.hash);
-      console.log("Async func (Hash): tgWebAppData=", params['tgWebAppData']);
       if (params['tgWebAppData']) {
         setWebappUserCookie(params['tgWebAppData'])
         return instance
@@ -89,7 +86,8 @@ export function useAxios(): () => Promise<AxiosInstance> {
 }
 
 function setWebappUserCookie(cookie: string) {
-  document.cookie = `webapp_user_data=${cookie}; path=/; max-age=86400`;
+  console.log("setWebappUserCookie: cookie=", cookie.trim());
+  document.cookie = `webapp_user_data=${cookie.trim()}; path=/; max-age=86400`;
 }
 
 function urlParseHashParams(locationHash: string): Record<string, string> {
