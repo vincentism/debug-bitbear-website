@@ -52,12 +52,22 @@ export default function CheckoutPage() {
           )}
           {plan.label === "openai-large" && (
             <Badge className="absolute top-2 right-2 bg-red-500 text-white">
-              最具性价比!!
+              性价比!!
             </Badge>
           )}
           {plan.label === "openai-ultra" && (
             <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
-              土豪特供!!
+              推荐!!
+            </Badge>
+          )}
+          {plan.label === "openai-mega" && (
+            <Badge className="absolute top-2 right-2 bg-blue-500 text-white">
+              量大管饱!!
+            </Badge>
+          )}
+          {plan.label === "openai-zetta" && (
+            <Badge className="absolute top-2 right-2 bg-purple-500 text-white">
+              核弹容量!!
             </Badge>
           )}
 
@@ -80,12 +90,12 @@ export default function CheckoutPage() {
               {plan.features.quality == 5 ? (
                 <li className="flex items-center text-gray-600 text-sm font-bold">
                   <Check className="h-4 w-4 mr-2 text-green-500" />
-                  AI模型: GPT-4o
+                  AI模型: GPT4.1
                 </li>
               ) : (
                 <li className="flex items-center text-gray-600 text-sm ">
                   <Check className="h-4 w-4 mr-2 text-green-500" />
-                  AI模型: 高级模型
+                  AI模型: 快速模型
                 </li>
               )}
               <li className="flex items-center text-gray-600 text-sm font-bold">
@@ -105,10 +115,6 @@ export default function CheckoutPage() {
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
                 无翻译次数限制
-              </li>
-              <li className="flex items-center text-gray-600 text-sm">
-                <Check className="h-4 w-4 mr-2 text-green-500" />
-                变更群组
               </li>
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />

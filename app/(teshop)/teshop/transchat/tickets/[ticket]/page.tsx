@@ -175,11 +175,13 @@ export default function TicketDetailPage({
             <PeriodSelector onPeriodChange={onPeriodChange} />
           )}
         >
-          <Button variant="outline" className="" size="sm">
+          <Button variant="default" className="" size="sm">
             <RefreshCw className="mr-2 h-4 w-4" /> 续费
           </Button>
         </PaymentModal>
       </div>
+
+      <hr className="mt-4" />
 
       <div className="flex justify-between items-center mb-4 mt-2">
         <h2 className="text-xl font-semibold">绑定的群聊</h2>
