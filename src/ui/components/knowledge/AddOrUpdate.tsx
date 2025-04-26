@@ -12,7 +12,7 @@ import { Button } from "@/src/ui/components/ui/button";
 import { PlusButton } from "../libraries/Button";
 import { Input } from "@/src/ui/components/ui/input";
 import { Textarea } from "@/src/ui/components/ui/textarea";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import { useToast } from "@/src/ui/components/ui/use-toast";
 
@@ -25,6 +25,7 @@ type Knowledge = {
 
 type AddOrUpdateKnowledgeProps = {
   knowledge?: Knowledge;
+  onSuccess?: (data: AddOrUpdateKnowledgeResponse) => void;
 };
 
 type AddOrUpdateKnowledgeResponse = {
@@ -63,6 +64,7 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
         });
         setSummary("");
         setDescription("");
+        props.onSuccess?.(res.data); // 调用新增成功的函数
         return res.data;
       });
   };

@@ -32,7 +32,7 @@ export default function RootLayout({
       disableTransitionOnChange
     >
       <div className="min-h-screen">
-        <main className="container py-6">{children}</main>
+        <main className="container py-2">{children}</main>
         <footer className="fixed bottom-0 left-0 w-full z-50">
           <div className="mx-auto max-w-md px-3 py-3">
             <div className="rounded-2xl bg-background/80 backdrop-blur-lg border border-border/40 shadow-lg">

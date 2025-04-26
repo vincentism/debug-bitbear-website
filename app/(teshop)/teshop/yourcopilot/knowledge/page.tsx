@@ -1,14 +1,19 @@
 "use client";
 
-import React from "react";
-import { Knowledge } from "@/src/ui/components/knowledge/Knowledge";
+import React, { useState } from "react";
+import {
+  Knowledge,
+  useRefreshKnowledgeList,
+} from "@/src/ui/components/knowledge/Knowledge";
 import { AddOrUpdateKnowledge } from "@/src/ui/components/knowledge/AddOrUpdate";
 import { Playground } from "@/src/ui/components/knowledge/Playground";
 
 export default function Page() {
+  const refreshKnowledgeList = useRefreshKnowledgeList();
+
   return (
     <>
-      <AddOrUpdateKnowledge />
+      <AddOrUpdateKnowledge onSuccess={() => refreshKnowledgeList()} />
       <Playground />
       <Knowledge />
     </>

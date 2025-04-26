@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Button } from "@/src/ui/components/ui/button";
 import {
   DropdownMenu,
@@ -11,22 +11,55 @@ import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
 import { is_completed, is_processing, KnowledgeList } from "./types";
+import { atom, selector, useRecoilState, useRecoilValue } from "recoil";
 
 export const useKnowledgeList = () => {
   const axios = useAxios();
 
-  const { data: knowledges, isLoading } = useSWR(
-    `/api/rag/list`,
-    (url: string) =>
-      axios()
-        .then((ax) => ax.get<Result<KnowledgeList>>(url))
-        .then((res) => res.data.data)
+  const {
+    data: knowledges,
+    isLoading,
+    mutate,
+  } = useSWR(`/api/rag/list`, (url: string) =>
+    axios()
+      .then((ax) => ax.get<Result<KnowledgeList>>(url))
+      .then((res) => res.data.data)
   );
-  return { knowledges, isLoading };
+  return { knowledges, isLoading, mutate };
 };
 
-export function Knowledge() {
-  const { knowledges, isLoading } = useKnowledgeList();
+const updateKnowledgeState = atom({
+  key: "update_knowledge_state",
+  default: 0,
+});
+
+function useUpdateKnowledgeState() {
+  const [knowledgeState, setUpdateKnowledgeState] =
+    useRecoilState(updateKnowledgeState);
+  return {
+    knowledgeState,
+    setUpdateKnowledgeState,
+  };
+}
+export function useRefreshKnowledgeList() {
+  const { setUpdateKnowledgeState } = useUpdateKnowledgeState();
+  return () => {
+    setUpdateKnowledgeState(Date.now());
+  };
+}
+
+interface KnowledgeProps {}
+
+export function Knowledge(props: KnowledgeProps) {
+  const { knowledgeState } = useUpdateKnowledgeState();
+  const { knowledges, isLoading, mutate } = useKnowledgeList();
+
+  useEffect(() => {
+    if (knowledgeState > 0) {
+      mutate();
+    }
+  }, [knowledgeState]);
+
   if (isLoading)
     return (
       <div className="space-y-4">
@@ -44,6 +77,8 @@ export function Knowledge() {
         ))}
       </div>
     );
+
+  if (!knowledges) return null;
 
   return (
     <>
