@@ -61,6 +61,8 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
           description: "知识库提交成功，可以在知识库列表中查看",
           variant: "success",
         });
+        setSummary("");
+        setDescription("");
         return res.data;
       });
   };
