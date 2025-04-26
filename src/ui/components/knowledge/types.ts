@@ -5,6 +5,18 @@ enum KnowledgeState {
   FAILED = 3,
 }
 
+const is_processing = (state: KnowledgeState) => {
+  return [KnowledgeState.PROCESSING, KnowledgeState.PENDING].includes(state);
+};
+
+const is_completed = (state: KnowledgeState) => {
+  return [KnowledgeState.COMPLETED].includes(state);
+};
+
+const is_failed = (state: KnowledgeState) => {
+  return state === KnowledgeState.FAILED;
+};
+
 interface KnowledgeItem {
   id: string;
   source_type: string;
@@ -12,8 +24,8 @@ interface KnowledgeItem {
   size: number;
   state: KnowledgeState
   state_desc: string;
-  CreatedAt: Date;
-  UpdatedAt: Date;
+  created_at: number;
+  updated_at: number;
 }
 
 interface KnowledgeDetail extends KnowledgeItem {
@@ -24,5 +36,5 @@ interface KnowledgeList {
   list: KnowledgeItem[];
 }
 
-export { KnowledgeState };
+export { KnowledgeState, is_processing, is_completed, is_failed };
 export type { KnowledgeItem, KnowledgeDetail, KnowledgeList };

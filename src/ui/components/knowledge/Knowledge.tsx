@@ -10,43 +10,23 @@ import { MoreHorizontal, Settings, Edit, Trash2 } from "lucide-react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
-import { KnowledgeList } from "./types";
+import { is_completed, is_processing, KnowledgeList } from "./types";
 
-// 模拟数据
-const knowledgeItems = [
-  {
-    id: 1,
-    title: "产品使用指南",
-    updatedAt: new Date("2024-03-20"),
-    createdAt: new Date("2024-03-15"),
-  },
-  {
-    id: 2,
-    title: "常见问题解答",
-    updatedAt: new Date("2024-03-19"),
-    createdAt: new Date("2024-03-10"),
-  },
-  {
-    id: 3,
-    title: "系统配置说明",
-    updatedAt: new Date("2024-03-18"),
-    createdAt: new Date("2024-03-05"),
-  },
-];
-
-export function Knowledge() {
+export const useKnowledgeList = () => {
   const axios = useAxios();
 
-  const {
-    data: knowledges,
-    isLoading,
-    error,
-  } = useSWR<Result<KnowledgeList>>(`/api/rag/list`, (url: string) =>
-    axios()
-      .then((ax) => ax.get(url))
-      .then((res) => res.data)
+  const { data: knowledges, isLoading } = useSWR(
+    `/api/rag/list`,
+    (url: string) =>
+      axios()
+        .then((ax) => ax.get<Result<KnowledgeList>>(url))
+        .then((res) => res.data.data)
   );
+  return { knowledges, isLoading };
+};
 
+export function Knowledge() {
+  const { knowledges, isLoading } = useKnowledgeList();
   if (isLoading)
     return (
       <div className="space-y-4">
@@ -76,7 +56,7 @@ export function Knowledge() {
       </div>
       <div>
         <div className="space-y-4">
-          {knowledgeItems.map((item) => (
+          {knowledges.list.map((item) => (
             <div
               key={item.id}
               className="flex items-center p-3 border rounded-lg hover:bg-accent hover:bg-opacity-50 transition-colors"
@@ -84,12 +64,30 @@ export function Knowledge() {
               <div className="flex-grow flex flex-col">
                 <div className="space-y-1  flex-grow flex flex-col">
                   <h3 className="font-medium truncate block max-w-[240px]">
-                    {item.title}
+                    {item.summary}
                   </h3>
-                  <p className="text-xs text-muted-foreground truncate block max-w-[240px]">
-                    {item.updatedAt.toLocaleDateString("zh-CN")}&nbsp;
-                    {item.updatedAt.toLocaleTimeString("zh-CN")}
-                  </p>
+                  <div className="flex items-center space-x-2">
+                    <p className="text-xs text-muted-foreground truncate block max-w-[240px]">
+                      {new Date(item.updated_at).toLocaleDateString("zh-CN")}
+                      &nbsp;
+                      {new Date(item.updated_at).toLocaleTimeString("zh-CN")}
+                    </p>
+                    <span
+                      className={`text-xs px-2 py-0.5 rounded-full ${
+                        is_processing(item.state)
+                          ? "bg-yellow-100 text-yellow-800"
+                          : is_completed(item.state)
+                          ? "bg-green-100 text-green-800"
+                          : "bg-red-100 text-red-800"
+                      }`}
+                    >
+                      {is_completed(item.state)
+                        ? "完成"
+                        : is_processing(item.state)
+                        ? "处理中"
+                        : "失败"}
+                    </span>
+                  </div>
                 </div>
               </div>
               <DropdownMenu>
@@ -105,7 +103,7 @@ export function Knowledge() {
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     className="cursor-pointer text-destructive focus:text-destructive"
-                    onClick={() => deleteTodo(todo.id)}
+                    onClick={() => {}}
                   >
                     <Trash2 className="mr-2 h-4 w-4" />
                     <span>删除</span>
