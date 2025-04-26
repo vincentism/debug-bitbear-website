@@ -9,14 +9,12 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
-import { useToast } from "@/src/ui/components/ui/use-toast";
 import { ticketExpired, usePurchasedTickets } from "./checkout/@service";
 import { cn } from "@/lib/utils";
 
 // 购买的套餐列表
 export default function TicketsPage() {
   const router = useRouter();
-  const { toast } = useToast();
 
   const { tickets, isLoading, error: httpError } = usePurchasedTickets();
   if (isLoading) {

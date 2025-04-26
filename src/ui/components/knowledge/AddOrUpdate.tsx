@@ -12,8 +12,9 @@ import { Button } from "@/src/ui/components/ui/button";
 import { PlusButton } from "../libraries/Button";
 import { Input } from "@/src/ui/components/ui/input";
 import { Textarea } from "@/src/ui/components/ui/textarea";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
+import { useToast } from "@/src/ui/components/ui/use-toast";
 
 type Knowledge = {
   id: number;
@@ -32,12 +33,15 @@ type AddOrUpdateKnowledgeResponse = {
 
 export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
   const axios = useAxios();
+  const { toast } = useToast();
 
   const isUpdate = !!props.knowledge;
   const [summary, setSummary] = useState(props.knowledge?.summary || "");
   const [description, setDescription] = useState(
     props.knowledge?.description || ""
   );
+
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
   const handleSubmit = () => {
     axios()
@@ -49,7 +53,16 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
           content: description,
         })
       )
-      .then((res) => res.data);
+      .then((res) => {
+        if (cancelRef.current) {
+          cancelRef.current.click();
+        }
+        toast({
+          description: "知识库提交成功，可以在知识库列表中查看",
+          variant: "success",
+        });
+        return res.data;
+      });
   };
 
   return (
@@ -87,7 +100,9 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
         <DrawerFooter>
           <div className="flex justify-between space-x-2">
             <DrawerClose asChild>
-              <Button variant="outline">取消</Button>
+              <Button variant="outline" ref={cancelRef}>
+                取消
+              </Button>
             </DrawerClose>
             <Button onClick={handleSubmit}>提交</Button>
           </div>
