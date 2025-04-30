@@ -15,6 +15,7 @@ import { Textarea } from "@/src/ui/components/ui/textarea";
 import { useState, useRef, useEffect } from "react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import { useToast } from "@/src/ui/components/ui/use-toast";
+import { useTranslation } from "react-i18next";
 
 type Knowledge = {
   id: number;
@@ -35,6 +36,7 @@ type AddOrUpdateKnowledgeResponse = {
 export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
   const axios = useAxios();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const isUpdate = !!props.knowledge;
   const [summary, setSummary] = useState(props.knowledge?.summary || "");
@@ -59,7 +61,7 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
           cancelRef.current.click();
         }
         toast({
-          description: "知识库提交成功，可以在知识库列表中查看",
+          description: t("yourcopilot.add_or_update_success"),
           variant: "success",
         });
         setSummary("");

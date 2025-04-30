@@ -177,5 +177,8 @@
     "products": {
       "bot": "Bots"
     }
+  },
+  "yourcopilot": {
+    "add_or_update_success": "Knowledge base submitted successfully, you can view it in the knowledge base list"
   }
 }
