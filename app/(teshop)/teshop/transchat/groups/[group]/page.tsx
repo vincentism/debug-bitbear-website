@@ -11,7 +11,7 @@ import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./@choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import ChoiceLang from "./@choice_lang";
-import { cn } from "@/lib/utils";
+import { cn } from "@/src/lib/utils";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: string } }) {

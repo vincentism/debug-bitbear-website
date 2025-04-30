@@ -4,11 +4,11 @@ import { Inter } from "next/font/google";
 import Link from "next/link";
 import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
-import { Locale, i18n } from "@/lib/i18n/dictionary";
+import { Locale, i18n } from "@/src/lib/i18n/dictionary";
 import { WebsiteInsights } from "@/src/ui/components/insights";
 import Navbar from "@/src/ui/components/navbar/Navbar";
 import { Title } from "@/src/types/constant";
-import { cn } from "@/lib/utils";
+import { cn } from "@/src/lib/utils";
 import React from "react";
 
 const inter = Inter({ subsets: ["latin"] });

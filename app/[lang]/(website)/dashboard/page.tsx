@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { AiOutlineRobot } from "react-icons/ai";
 
 import { useActiveTab } from "@/src/state/userTabs";
-import i18n from "@/lib/i18n/i18n";
 import { LangProps } from "@/src/types/props";
 import Transbot from "./transbot/transbot";
 

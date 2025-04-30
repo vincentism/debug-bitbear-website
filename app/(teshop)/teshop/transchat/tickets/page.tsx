@@ -10,7 +10,7 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
 import { ticketExpired, usePurchasedTickets } from "./checkout/@service";
-import { cn } from "@/lib/utils";
+import { cn } from "@/src/lib/utils";
 
 // 购买的套餐列表
 export default function TicketsPage() {

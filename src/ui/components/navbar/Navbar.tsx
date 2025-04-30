@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import ThemeIcon from "./togger";
 import LoginButton from "@/src/ui/LoginButton";
 import { LangProps } from "@/src/types/props";
-import { getDictionary } from "@/lib/i18n/dictionary";
+import { getDictionary } from "@/src/lib/i18n/dictionary";
 
 interface Props extends LangProps {}
 

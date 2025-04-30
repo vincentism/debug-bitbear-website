@@ -17,7 +17,7 @@ import {
 import { Button } from "@/src/ui/components/ui/button";
 import Link from "next/link";
 import { ChevronsRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/src/lib/utils";
 
 interface Language {
   code: string;

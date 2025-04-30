@@ -8,7 +8,7 @@ import {
   AiOutlineLogout,
 } from "react-icons/ai";
 import Link from "next/link";
-import i18n from "@/lib/i18n/i18n";
+import i18n from "@/src/lib/i18n/i18n";
 import { supabase, onLogout, getSession } from "@/src/ui/utils/supabase";
 import { Button } from "./components/ui/button";
 
