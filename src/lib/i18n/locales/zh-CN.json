@@ -179,6 +179,11 @@
     }
   },
   "yourcopilot": {
-      "add_or_update_success": "知识库提交成功，可以在知识库列表中查看"
+    "add_or_update_success": "知识库提交成功，可以在知识库列表中查看",
+    "knowledge_state": {
+      "processing": "处理中",
+      "completed": "完成",
+      "failed": "失败"
+    }
   }
 }

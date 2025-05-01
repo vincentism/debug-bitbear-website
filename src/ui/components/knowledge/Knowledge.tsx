@@ -12,11 +12,13 @@ import useSWR from "swr";
 
 import {
   is_completed,
+  is_failed,
   is_processing,
   KnowledgeList,
   KnowledgeState,
 } from "./types";
 import { atom, selector, useRecoilState, useRecoilValue } from "recoil";
+import { useTranslation } from "react-i18next";
 
 export const useKnowledgeList = () => {
   const axios = useAxios();
@@ -58,6 +60,7 @@ interface KnowledgeProps {}
 export function Knowledge(props: KnowledgeProps) {
   const { knowledgeState } = useUpdateKnowledgeState();
   const { knowledges, isLoading, mutate } = useKnowledgeList();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (knowledgeState > 0) {
@@ -86,9 +89,10 @@ export function Knowledge(props: KnowledgeProps) {
   if (!knowledges) return null;
 
   const stateName = (state: KnowledgeState) => {
-    if (is_processing(state)) return "处理中";
-    if (is_completed(state)) return "完成";
-    return "失败";
+    if (is_processing(state))
+      return t("yourcopilot.knowledge_state.processing");
+    if (is_completed(state)) return t("yourcopilot.knowledge_state.completed");
+    return t("yourcopilot.knowledge_state.failed");
   };
   const stateColor = (state: KnowledgeState) => {
     if (is_processing(state)) return "bg-yellow-100 text-yellow-800";
@@ -129,6 +133,9 @@ export function Knowledge(props: KnowledgeProps) {
                       )}`}
                     >
                       {stateName(item.state)}
+                      {is_failed(item.state) && (
+                        <span className="text-red-500">{item.state_desc}</span>
+                      )}
                     </span>
                   </div>
                 </div>
