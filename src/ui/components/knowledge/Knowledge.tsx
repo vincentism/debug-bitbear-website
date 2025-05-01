@@ -10,7 +10,12 @@ import { MoreHorizontal, Settings, Edit, Trash2 } from "lucide-react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
-import { is_completed, is_processing, KnowledgeList } from "./types";
+import {
+  is_completed,
+  is_processing,
+  KnowledgeList,
+  KnowledgeState,
+} from "./types";
 import { atom, selector, useRecoilState, useRecoilValue } from "recoil";
 
 export const useKnowledgeList = () => {
@@ -80,6 +85,17 @@ export function Knowledge(props: KnowledgeProps) {
 
   if (!knowledges) return null;
 
+  const stateName = (state: KnowledgeState) => {
+    if (is_processing(state)) return "处理中";
+    if (is_completed(state)) return "完成";
+    return "失败";
+  };
+  const stateColor = (state: KnowledgeState) => {
+    if (is_processing(state)) return "bg-yellow-100 text-yellow-800";
+    if (is_completed(state)) return "bg-green-100 text-green-800";
+    return "bg-red-100 text-red-800";
+  };
+
   return (
     <>
       <div className="flex items-center justify-between mb-2">
@@ -108,19 +124,11 @@ export function Knowledge(props: KnowledgeProps) {
                       {new Date(item.updated_at).toLocaleTimeString("zh-CN")}
                     </p>
                     <span
-                      className={`text-xs px-2 py-0.5 rounded-full ${
-                        is_processing(item.state)
-                          ? "bg-yellow-100 text-yellow-800"
-                          : is_completed(item.state)
-                          ? "bg-green-100 text-green-800"
-                          : "bg-red-100 text-red-800"
-                      }`}
+                      className={`text-xs px-2 py-0.5 rounded-full ${stateColor(
+                        item.state
+                      )}`}
                     >
-                      {is_completed(item.state)
-                        ? "完成"
-                        : is_processing(item.state)
-                        ? "处理中"
-                        : "失败"}
+                      {stateName(item.state)}
                     </span>
                   </div>
                 </div>
