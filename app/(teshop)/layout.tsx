@@ -23,6 +23,7 @@ export default function RootLayout({
           src="https://telegram.org/js/telegram-web-app.js"
           strategy="beforeInteractive"
           onLoad={() => {
+            console.info("telegram web app in onLoad()");
             window.addEventListener("load", function () {
               console.log("所有资源，包括脚本，都已加载完毕！");
               window.Telegram.WebApp.ready();
