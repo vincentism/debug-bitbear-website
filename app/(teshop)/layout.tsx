@@ -25,15 +25,16 @@ export default function RootLayout({
         <Script
           src="https://telegram.org/js/telegram-web-app.js"
           strategy="beforeInteractive"
-          onLoad={() => {
-            if (window.Telegram) {
+        />
+        <Script id="window-on-load">
+          {` window.addEventListener("load", function () {
+              console.log("all ready load.");
               window.Telegram.WebApp.ready();
               window.Telegram.WebApp.disableVerticalSwipes();
               window.Telegram.WebApp.expand();
-              console.log("Telegram Web App ready");
-            }
-          }}
-        />
+              console.log("Telegram Web App ready.");
+            });`}
+        </Script>
         <main>
           <RecoilRoot>{children}</RecoilRoot>
         </main>
