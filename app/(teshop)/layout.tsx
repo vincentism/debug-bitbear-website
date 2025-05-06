@@ -24,13 +24,6 @@ export default function RootLayout({
           strategy="beforeInteractive"
           onLoad={() => {
             console.info("telegram web app in onLoad()");
-            window.addEventListener("load", function () {
-              console.log("所有资源，包括脚本，都已加载完毕！");
-              window.Telegram.WebApp.ready();
-              window.Telegram.WebApp.disableVerticalSwipes();
-              window.Telegram.WebApp.expand();
-              console.log("Telegram Web App ready");
-            });
             if (window.Telegram) {
               window.Telegram.WebApp.ready();
               window.Telegram.WebApp.disableVerticalSwipes();
@@ -39,6 +32,15 @@ export default function RootLayout({
             }
           }}
         />
+        <Script id="window-on-load">
+          {` window.addEventListener("load", function () {
+              console.log("all ready load.");
+              window.Telegram.WebApp.ready();
+              window.Telegram.WebApp.disableVerticalSwipes();
+              window.Telegram.WebApp.expand();
+              console.log("Telegram Web App ready.");
+            });`}
+        </Script>
         <main>{children}</main>
         <Toaster />
         <GoogleAnalytics id="G-5LLE14W192" />
