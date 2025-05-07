@@ -203,7 +203,9 @@
       "buy": "Purchase a Plan",
       "no_plans": "You have not purchased any packages yet. Click the \"{{button_name}}\" button at the top right corner to add a new package.",
       "expired_date": "Expiration date: {{date}}",
-      "usage_info": "Usage: {{used}}/{{total}}"
+      "usage_info": "Usage: {{used}}/{{total}}",
+      "month": "Month",
+      "year": "Year"
     }
   }
 }

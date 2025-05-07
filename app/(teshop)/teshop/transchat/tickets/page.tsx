@@ -9,7 +9,6 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
-import { useToast } from "@/src/ui/components/ui/use-toast";
 import { ticketExpired, usePurchasedTickets } from "./checkout/@service";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";

@@ -17,9 +17,11 @@ import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { Button } from "@/src/ui/components/ui/button";
 import PeriodSelector from "./@period";
 import PaymentsAlert from "@/src/ui/components/payment/payments_alert";
+import { useTranslation } from "react-i18next";
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { plans, isLoading, error: httpError } = usePlans("TransChat");
 
   if (httpError) {
@@ -37,7 +39,7 @@ export default function CheckoutPage() {
           <a onClick={() => router.back()} className="absolute left-4">
             <ChevronLeft className="h-6 w-6 inline" />
           </a>
-          <span className="inline">购买套餐</span>
+          <span className="inline">{t("transchat.plans.buy")}</span>
         </h1>
       </div>
 
@@ -74,9 +76,11 @@ export default function CheckoutPage() {
           <CardHeader>
             <CardTitle>{plan.name}</CardTitle>
             <CardDescription>
-              <span className="text-2xl font-bold">${plan.monthly.usd}</span>/月
+              <span className="text-2xl font-bold">${plan.monthly.usd}</span>/
+              {t("transchat.plans.month")}
               <span className={"mt-1"}>
-                <span className="text-sm"> - ${plan.annually.usd}</span>/年
+                <span className="text-sm"> - ${plan.annually.usd}</span>/
+                {t("transchat.plans.year")}
                 <Badge className="!normal-case ml-2" variant="outline">
                   <span className="text-[10px] text-green-600 font-semibold">
                     -20%OFF

@@ -203,7 +203,9 @@
       "buy": "购买套餐",
       "no_plans": "您还没有购买任何套餐。点击右上角的「{{button_name}}」按钮来添加新的套餐。",
       "expired_date": "到期日期: {{date}}",
-      "usage_info": "已绑定群: {{used}}/{{total}}"
+      "usage_info": "已绑定群: {{used}}/{{total}}",
+      "month": "月",
+      "year": "年"
     }
   }
 }
