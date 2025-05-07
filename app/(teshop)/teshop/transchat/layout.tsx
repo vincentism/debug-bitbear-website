@@ -3,20 +3,38 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Users, Package, HelpCircle, Languages } from "lucide-react";
-
-const navItems = [
-  { href: "/teshop/transchat/translate", label: "翻译", icon: Languages },
-  { href: "/teshop/transchat/groups", label: "群聊", icon: Users },
-  { href: "/teshop/transchat/tickets", label: "套餐", icon: Package },
-  { href: "/teshop/transchat/help", label: "帮助", icon: HelpCircle },
-];
+import { useTranslation } from "react-i18next";
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   const pathname = usePathname();
+
+  const navItems = [
+    {
+      href: "/teshop/transchat/translate",
+      label: t("transchat.menu.translate"),
+      icon: Languages,
+    },
+    {
+      href: "/teshop/transchat/groups",
+      label: t("transchat.menu.groups"),
+      icon: Users,
+    },
+    {
+      href: "/teshop/transchat/tickets",
+      label: t("transchat.menu.plans"),
+      icon: Package,
+    },
+    {
+      href: "/teshop/transchat/help",
+      label: t("transchat.menu.help"),
+      icon: HelpCircle,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900">

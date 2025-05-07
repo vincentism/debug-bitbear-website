@@ -62,12 +62,16 @@
     "successful": "操作成功"
   },
   "confirm": {
+    "tip": "提示",
     "sure_to_delete": "你确定要删除吗？",
     "sure_to_unbind": "你确定要解绑吗？",
     "close": "关闭",
     "confirm": "确认",
     "delete": "删除",
-    "unbind": "解除绑定"
+    "unbind": "解除绑定",
+    "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
+    "add_group": "添加群",
+    "refresh_group": "刷新群组"
   },
   "platform": {
     "telegram-group": "Telegram 群组",
@@ -176,6 +180,30 @@
   "user": {
     "products": {
       "bot": "机器人"
+    }
+  },
+  "transchat": {
+    "menu": {
+      "translate": "翻译",
+      "groups": "群组",
+      "plans": "套餐",
+      "help": "帮助"
+    },
+    "translate": {
+      "placeholder": "请输入要翻译的文本",
+      "result_placeholder": "翻译结果"
+    },
+    "groups": {
+      "my_groups": "群管理",
+      "relate_alert_1": "1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。",
+      "relate_alert_2": "2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
+    },
+    "plans": {
+      "plans": "套餐",
+      "buy": "购买套餐",
+      "no_plans": "您还没有购买任何套餐。点击右上角的「{{button_name}}」按钮来添加新的套餐。",
+      "expired_date": "到期日期: {{date}}",
+      "usage_info": "已绑定群: {{used}}/{{total}}"
     }
   }
 }

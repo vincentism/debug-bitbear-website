@@ -6,6 +6,8 @@ import "../globals.css";
 import "./teshop.css";
 import { GoogleAnalytics } from "@/src/ui/components/insights";
 
+import "@/lib/i18n/i18n"; // i18n的翻译初始化
+
 export default function RootLayout({
   children,
 }: {

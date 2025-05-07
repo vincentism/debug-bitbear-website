@@ -62,12 +62,16 @@
     "successful": "Successful"
   },
   "confirm": {
+    "tip": "Tip",
     "sure_to_delete": "Are you sure to delete?",
     "sure_to_unbind": "Are you sure to unbind?",
     "close": "Close",
     "confirm": "Confirm",
     "delete": "Delete",
-    "unbind": "Unbind"
+    "unbind": "Unbind",
+    "no_group": "You have not linked any group chat yet. Click the \"Add groups\" button in the upper right corner to add a new group chat.",
+    "add_group": "Add groups",
+    "refresh_group": "Refresh groups"
   },
   "platform": {
     "telegram-group": "Telegram Group",
@@ -176,6 +180,30 @@
   "user": {
     "products": {
       "bot": "Bots"
+    }
+  },
+  "transchat": {
+    "menu": {
+      "translate": "Translate",
+      "groups": "Groups",
+      "plans": "Plans",
+      "help": "Help"
+    },
+    "translate": {
+      "placeholder": "Please enter the text to translate",
+      "result_placeholder": "Translation result"
+    },
+    "groups": {
+      "my_groups": "Group Management",
+      "relate_alert_1": "1️⃣ When there is no response (usually on PC), try manually adding the bot to the group.",
+      "relate_alert_2": "2️⃣ If your group does not appear below, try removing the bot from the group and adding it back in."
+    },
+    "plans": {
+      "plans": "Plans",
+      "buy": "Purchase a Plan",
+      "no_plans": "You have not purchased any packages yet. Click the \"{{button_name}}\" button at the top right corner to add a new package.",
+      "expired_date": "Expiration date: {{date}}",
+      "usage_info": "Usage: {{used}}/{{total}}"
     }
   }
 }
