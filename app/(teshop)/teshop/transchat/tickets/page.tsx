@@ -38,7 +38,7 @@ export default function TicketsPage() {
             router.push("/teshop/transchat/tickets/checkout");
           }}
         >
-          <Plus className="mr-2 h-4 w-4" /> {t("transchat.plans.buy")}
+          <Plus className="mr-2 h-4 w-4" /> {t("transchat.plans.buy_title")}
         </Button>
       </div>
 
@@ -48,7 +48,7 @@ export default function TicketsPage() {
           <AlertTitle>{t("confirm.tip")}</AlertTitle>
           <AlertDescription>
             {t("transchat.plans.no_plans", {
-              button_name: t("transchat.plans.buy"),
+              button_name: t("transchat.plans.buy_title"),
             })}
           </AlertDescription>
         </Alert>

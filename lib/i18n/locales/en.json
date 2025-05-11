@@ -200,7 +200,8 @@
     },
     "plans": {
       "plans": "Plans",
-      "buy": "Purchase a Plan",
+      "buy_title": "Purchase a Plan",
+      "purchase": "Purchase",
       "no_plans": "You have not purchased any packages yet. Click the \"{{button_name}}\" button at the top right corner to add a new package.",
       "expired_date": "Expiration date: {{date}}",
       "usage_info": "Usage: {{used}}/{{total}}",
@@ -213,12 +214,22 @@
         "alipay": "Alipay",
         "wechat": "WeChat"
       },
-      "plan_badge": {
+      "badge": {
         "most_popular": "Most Popular!!",
         "best_value": "Best Value!!",
         "best_choice": "Best Choice!!",
         "big_size": "Big Size!!",
         "big_bomb": "Big Bomb!!"
+      },
+      "detail": {
+        "model": "AI Model",
+        "model_name_gpt41": "GPT4.1",
+        "model_name_normal": "Quick Model",
+        "bound_groups_number": "Bound groups(Number)",
+        "translation_effect": "Translation effect",
+        "unlimited_translation": "Unlimited translation",
+        "no_ads": "No Ads",
+        "voice_translation": "Voice Translation"
       }
     }
   }

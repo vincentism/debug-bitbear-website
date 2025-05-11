@@ -201,6 +201,7 @@
     "plans": {
       "plans": "套餐",
       "buy": "购买套餐",
+      "purchase": "购买",
       "no_plans": "您还没有购买任何套餐。点击右上角的「{{button_name}}」按钮来添加新的套餐。",
       "expired_date": "到期日期: {{date}}",
       "usage_info": "已绑定群: {{used}}/{{total}}",
@@ -213,12 +214,22 @@
         "alipay": "支付宝",
         "wechat": "微信"
       },
-      "plan_badge": {
+      "badge": {
         "most_popular": "最受欢迎!!",
         "best_value": "性价比!!",
         "best_choice": "推荐!!",
         "big_size": "量大管饱!!",
         "big_bomb": "核弹容量!!"
+      },
+      "detail": {
+        "model": "AI模型",
+        "model_name_gpt41": "GPT4.1",
+        "model_name_normal": "快速模型",
+        "bound_groups_number": "可绑定群组数",
+        "translation_effect": "翻译效果",
+        "unlimited_translation": "无限翻译次数",
+        "no_ads": "免广告",
+        "voice_translation": "语音翻译"
       }
     }
   }
