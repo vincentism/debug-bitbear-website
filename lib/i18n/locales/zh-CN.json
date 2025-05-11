@@ -205,7 +205,14 @@
       "expired_date": "到期日期: {{date}}",
       "usage_info": "已绑定群: {{used}}/{{total}}",
       "month": "月",
-      "year": "年"
+      "year": "年",
+      "support_payment_methods": "支持的支付方式",
+      "payment_methods": {
+        "credit_card": "信用卡",
+        "usdt": "USDT",
+        "alipay": "支付宝",
+        "wechat": "微信"
+      }
     }
   }
 }

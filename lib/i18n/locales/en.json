@@ -205,7 +205,14 @@
       "expired_date": "Expiration date: {{date}}",
       "usage_info": "Usage: {{used}}/{{total}}",
       "month": "Month",
-      "year": "Year"
+      "year": "Year",
+      "support_payment_methods": "Supported Payment Methods",
+      "payment_methods": {
+        "credit_card": "Credit Card",
+        "usdt": "USDT",
+        "alipay": "Alipay",
+        "wechat": "WeChat"
+      }
     }
   }
 }
