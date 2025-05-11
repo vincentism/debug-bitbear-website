@@ -212,6 +212,13 @@
         "usdt": "USDT",
         "alipay": "Alipay",
         "wechat": "WeChat"
+      },
+      "plan_badge": {
+        "most_popular": "Most Popular!!",
+        "best_value": "Best Value!!",
+        "best_choice": "Best Choice!!",
+        "big_size": "Big Size!!",
+        "big_bomb": "Big Bomb!!"
       }
     }
   }

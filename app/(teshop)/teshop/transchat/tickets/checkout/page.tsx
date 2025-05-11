@@ -49,27 +49,27 @@ export default function CheckoutPage() {
         <Card key={plan.label} className="mt-4 relative">
           {plan.label === "openai" && (
             <Badge className="absolute top-2 right-2 bg-green-500 text-white">
-              最受欢迎!!
+              {t("transchat.plans.plan_badge.most_popular")}
             </Badge>
           )}
           {plan.label === "openai-large" && (
             <Badge className="absolute top-2 right-2 bg-red-500 text-white">
-              性价比!!
+              {t("transchat.plans.plan_badge.best_value")}
             </Badge>
           )}
           {plan.label === "openai-ultra" && (
             <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
-              推荐!!
+              {t("transchat.plans.plan_badge.best_choice")}
             </Badge>
           )}
           {plan.label === "openai-mega" && (
             <Badge className="absolute top-2 right-2 bg-blue-500 text-white">
-              量大管饱!!
+              {t("transchat.plans.plan_badge.big_size")}
             </Badge>
           )}
           {plan.label === "openai-zetta" && (
             <Badge className="absolute top-2 right-2 bg-purple-500 text-white">
-              核弹容量!!
+              {t("transchat.plans.plan_badge.big_bomb")}
             </Badge>
           )}
 
