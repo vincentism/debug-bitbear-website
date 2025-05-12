@@ -195,7 +195,9 @@ export function PaymentModal({
       <DialogContent className="sm:max-w-[425px] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("payment_conform.title")}</DialogTitle>
-          <DialogDescription>请选择支付方式并完成付款</DialogDescription>
+          <DialogDescription>
+            {t("payment_conform.description")}
+          </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-2 text-sm">
           <Card className="w-full shadow-md">
@@ -208,7 +210,7 @@ export function PaymentModal({
           {periodSelector((p) => setPeriod(p))}
 
           <div className="flex flex-col space-y-2">
-            <span>选择支付方式：</span>
+            <span>{t("payment_conform.select_payment_method")}</span>
             <RadioGroup
               value={paymentMethod}
               onValueChange={(value) =>
@@ -219,16 +221,20 @@ export function PaymentModal({
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="lemonsqueezy" id="lemonsqueezy" />
                   <Label htmlFor="lemonsqueezy">
-                    信用卡/Paypal/Apple Pay/支付宝/微信
+                    {t("payment_conform.lemonsqueezy_label")}
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="usdt" id="usdt" />
-                  <Label htmlFor="usdt">USDT (TRC20)</Label>
+                  <Label htmlFor="usdt">
+                    {t("payment_conform.usdt_label")}
+                  </Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="alipay" id="alipay" />
-                  <Label htmlFor="alipay">支付宝 (PC端)</Label>
+                  <Label htmlFor="alipay">
+                    {t("payment_conform.alipay_label")}
+                  </Label>
                 </div>
               </div>
             </RadioGroup>
@@ -236,18 +242,19 @@ export function PaymentModal({
           <div className="flex items-center justify-end">
             {paymentMethod === "alipay" ? (
               <span className="text-sm font-bold">
-                总计: ¥{plan[period].rmb}
+                {t("payment_conform.total_alipay", {
+                  amount: plan[period].rmb,
+                })}
               </span>
             ) : paymentMethod === "usdt" ? (
               <div>
                 <span className="text-sm font-bold">
-                  {/* 总计 {plan[period].usd} U */}
-                  总计: {uniquifier} U
+                  {t("payment_conform.total_usdt", { amount: uniquifier })}
                 </span>
               </div>
             ) : (
               <span className="text-sm font-bold">
-                总计: ${plan[period].usd}
+                {t("payment_conform.total_usd", { amount: plan[period].usd })}
               </span>
             )}
           </div>
@@ -255,7 +262,7 @@ export function PaymentModal({
             <>
               <div className="p-4 rounded-md border border-gray-200">
                 <p className="text-sm text-gray-600 mb-2">
-                  USDT(TRC20)钱包地址：(点击复制)
+                  {t("payment_conform.usdt_address_tip")}
                 </p>
                 <p
                   className="font-mono text-xs break-all cursor-pointer"
@@ -272,11 +279,13 @@ export function PaymentModal({
                 </p>
               </div>
               <div className="text-[12px] text-red-600 bg-red-100 p-2 rounded-md border border-red-300 shadow-sm">
-                USDT支付请【精确到小数点】便于自动化完成购物流程。
+                {t("payment_conform.usdt_notice_1")}
                 <br />
-                有效期30分钟，请在有效期内完成支付。
+                {t("payment_conform.usdt_notice_2")}
                 <p className="">
-                  订单有效期：{new Date(expiredAt * 1000).toLocaleString()}
+                  {t("payment_conform.order_expire_time", {
+                    time: new Date(expiredAt * 1000).toLocaleString(),
+                  })}
                 </p>
               </div>
             </>
@@ -287,7 +296,9 @@ export function PaymentModal({
           onClick={handleSubmitOrder}
           disabled={isSubmitting}
         >
-          {isSubmitting ? "待确认..." : "提交订单"}
+          {isSubmitting
+            ? t("payment_conform.confirming")
+            : t("payment_conform.submit_order")}
           {isSubmitting && <Loader2 className="w-4 h-4 ml-2 animate-spin" />}
         </Button>
       </DialogContent>

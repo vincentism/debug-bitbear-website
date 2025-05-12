@@ -183,7 +183,21 @@
     }
   },
   "payment_conform": {
-    "title": "支付确认"
+    "title": "支付确认",
+    "description": "请选择支付方式并完成付款",
+    "select_payment_method": "选择支付方式：",
+    "lemonsqueezy_label": "信用卡/Paypal/Apple Pay/支付宝/微信",
+    "usdt_label": "USDT (TRC20)",
+    "alipay_label": "支付宝 (PC端)",
+    "total_alipay": "总计: ¥{{amount}}",
+    "total_usdt": "总计: {{amount}} U",
+    "total_usd": "总计: ${{amount}}",
+    "usdt_address_tip": "USDT(TRC20)钱包地址：(点击复制)",
+    "usdt_notice_1": "USDT支付请【精确到小数点】便于自动化完成购物流程。",
+    "usdt_notice_2": "有效期30分钟，请在有效期内完成支付。",
+    "order_expire_time": "订单有效期：{{time}}",
+    "confirming": "待确认...",
+    "submit_order": "提交订单"
   },
   "transchat": {
     "menu": {
