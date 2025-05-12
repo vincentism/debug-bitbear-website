@@ -9,8 +9,6 @@ import { RecoilRoot } from "recoil";
 
 import "@/src/lib/i18n/i18n"; // i18n的翻译初始化
 
-import "@/lib/i18n/i18n"; // i18n的翻译初始化
-
 export default function RootLayout({
   children,
 }: {
