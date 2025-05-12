@@ -182,6 +182,9 @@
       "bot": "机器人"
     }
   },
+  "payment_conform": {
+    "title": "支付确认"
+  },
   "transchat": {
     "menu": {
       "translate": "翻译",

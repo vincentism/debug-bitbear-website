@@ -26,6 +26,7 @@ import {
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { Loader2 } from "lucide-react";
 import { Plan } from "./plan";
+import { useTranslation } from "react-i18next";
 
 const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
 
@@ -52,6 +53,7 @@ export function PaymentModal({
   periodSelector,
   extraFields,
 }: PaymentModalProps) {
+  const { t } = useTranslation();
   const axios = useAxios();
   const { toast } = useToast();
   const [period, setPeriod] = useState<string>(defaultPeriod || "monthly");
@@ -148,7 +150,7 @@ export function PaymentModal({
         if (data.data.status === "paid") {
           clearInterval(intervalId.current);
           toast({
-            description: "订单已完成",
+            description: "Successfully paid!!",
             variant: "success",
             duration: 2000,
           });
@@ -176,11 +178,9 @@ export function PaymentModal({
         setIsSubmitting(true);
         setOutTradeNo(data.out_trade_no);
         pollOrderStatus(data.out_trade_no);
-        console.log("提交订单成功", data);
       }
     } catch (error) {
       setIsSubmitting(false);
-      console.error("提交订单失败", error);
     }
   }
 
@@ -194,7 +194,7 @@ export function PaymentModal({
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>支付确认</DialogTitle>
+          <DialogTitle>{t("payment_conform.title")}</DialogTitle>
           <DialogDescription>请选择支付方式并完成付款</DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-2 text-sm">

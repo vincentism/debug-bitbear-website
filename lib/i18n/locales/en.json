@@ -182,6 +182,9 @@
       "bot": "Bots"
     }
   },
+  "payment_conform": {
+    "title": "Payment Confirmation"
+  },
   "transchat": {
     "menu": {
       "translate": "Translate",
