@@ -217,7 +217,7 @@
     },
     "plans": {
       "plans": "套餐",
-      "buy": "购买套餐",
+      "buy_title": "购买套餐",
       "purchase": "购买",
       "no_plans": "您还没有购买任何套餐。点击右上角的「{{button_name}}」按钮来添加新的套餐。",
       "expired_date": "到期日期: {{date}}",
@@ -249,5 +249,10 @@
         "voice_translation": "语音翻译"
       }
     }
+  },
+  "period_selector": {
+    "choose_period": "选择付款周期：",
+    "monthly": "月付",
+    "annually": "年付"
   }
 }
