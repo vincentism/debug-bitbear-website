@@ -11,22 +11,26 @@ import {
 import { useRouter } from "next/navigation";
 import { ticketExpired, usePurchasedTickets } from "./checkout/@service";
 import { cn } from "@/src/lib/utils";
+import { useTranslation } from "react-i18next";
 
 // 购买的套餐列表
 export default function TicketsPage() {
   const router = useRouter();
+  const { t } = useTranslation();
 
   const { tickets, isLoading, error: httpError } = usePurchasedTickets();
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-screen">加载中...</div>
+      <div className="flex justify-center items-center h-screen">
+        Loading...
+      </div>
     );
   }
 
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">我的套餐</h1>
+        <h1 className="text-2xl font-bold">{t("transchat.plans.plans")}</h1>
         <Button
           variant="default"
           size="sm"
@@ -34,16 +38,18 @@ export default function TicketsPage() {
             router.push("/teshop/transchat/tickets/checkout");
           }}
         >
-          <Plus className="mr-2 h-4 w-4" /> 购买套餐
+          <Plus className="mr-2 h-4 w-4" /> {t("transchat.plans.buy_title")}
         </Button>
       </div>
 
       {!isLoading && tickets?.length === 0 && (
         <Alert className="mb-6 border border-green-500 bg-green-100 text-green-800">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>提示</AlertTitle>
+          <AlertTitle>{t("confirm.tip")}</AlertTitle>
           <AlertDescription>
-            您还没有购买任何套餐。点击右上角的「购买套餐」按钮来添加新的套餐。
+            {t("transchat.plans.no_plans", {
+              button_name: t("transchat.plans.buy_title"),
+            })}
           </AlertDescription>
         </Alert>
       )}
@@ -64,10 +70,13 @@ export default function TicketsPage() {
                     ticketExpired(ticket) ? "text-red-500" : "text-gray-400"
                   )}
                 >
-                  到期日期: {ticket.expire}
+                  {t("transchat.plans.expired_date", { date: ticket.expire })}
                 </p>
                 <p className="text-sm text-gray-400">
-                  已绑定群: {ticket.usage.used}/{ticket.usage.total}
+                  {t("transchat.plans.usage_info", {
+                    used: ticket.usage.used,
+                    total: ticket.usage.total,
+                  })}
                 </p>
               </div>
               <ChevronRight className="h-6 w-6 inline" />

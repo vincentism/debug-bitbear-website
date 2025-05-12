@@ -13,8 +13,10 @@ import { getBotName } from "./@service";
 import { useState } from "react";
 import { useBoundGroups } from "@/src/ui/components/product/helper";
 import { TargetConfig } from "./[group]/@service";
+import { useTranslation } from "react-i18next";
 
 export default function GroupsPage() {
+  const { t } = useTranslation();
   const [alertWhenRelate, setAlertWhenRelate] = useState(false);
   const {
     groups,
@@ -49,7 +51,9 @@ export default function GroupsPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">我的群聊</h1>
+        <h1 className="text-2xl font-bold">
+          {t("transchat.groups.my_groups")}
+        </h1>
         <Button
           variant="default"
           size="sm"
@@ -64,17 +68,17 @@ export default function GroupsPage() {
             }, 10000);
           }}
         >
-          <Plus className="mr-2 h-4 w-4" /> 关联群
+          <Plus className="mr-2 h-4 w-4" /> {t("confirm.add_group")}
         </Button>
       </div>
       {alertWhenRelate && (
         <Alert className="mb-6 bg-blue-100 border-blue-400 text-blue-900">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>提示</AlertTitle>
+          <AlertTitle>{t("confirm.tip")}</AlertTitle>
           <AlertDescription>
-            1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。
+            {t("transchat.groups.relate_alert_1")}
             <br />
-            2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。
+            {t("transchat.groups.relate_alert_2")}
           </AlertDescription>
           <a
             className="absolute top-2 right-2"
@@ -87,10 +91,8 @@ export default function GroupsPage() {
       {!isLoading && groups.targets.length === 0 && (
         <Alert className="mb-6">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>提示</AlertTitle>
-          <AlertDescription>
-            您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。
-          </AlertDescription>
+          <AlertTitle>{t("confirm.tip")}</AlertTitle>
+          <AlertDescription>{t("confirm.no_group")}</AlertDescription>
         </Alert>
       )}
       <ul className="space-y-4">
@@ -122,7 +124,7 @@ export default function GroupsPage() {
       <div className="mt-4 flex justify-center">
         <Button variant="outline" size="sm" onClick={() => mutate()}>
           <RefreshCw className="mr-2 h-4 w-4" />
-          刷新列表
+          {t("confirm.refresh_group")}
         </Button>
       </div>
     </div>

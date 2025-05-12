@@ -19,6 +19,7 @@ import { toast } from "@/src/ui/components/ui/use-toast";
 import Loading from "./@loading";
 import { AxiosInstance } from "axios";
 import { LoaderCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface Language {
   code: string;
@@ -68,6 +69,7 @@ const handleTranslate = (
 };
 
 export default function TranslatePage() {
+  const { t } = useTranslation();
   const axios = useAxios();
   const [translateInputRef, setTranslateInputRef] = useState("");
   const [translateResultRef, setTranslateResultRef] = useState("");
@@ -122,7 +124,7 @@ export default function TranslatePage() {
 
     if (translateInputRef.length === 0) {
       toast({
-        title: "请输入要翻译的文本",
+        title: t("transchat.translate.placeholder"),
         variant: "destructive",
         duration: 1000,
       });
@@ -191,7 +193,7 @@ export default function TranslatePage() {
 
           <div className="relative mb-4 h-32">
             <Textarea
-              placeholder="输入要翻译的文本"
+              placeholder={t("transchat.translate.placeholder")}
               className="h-full resize-none pr-10"
               id="translate-input"
               onChange={(e) => setTranslateInputRef(e.target.value)}
@@ -223,7 +225,7 @@ export default function TranslatePage() {
           <div className="relative mb-4 h-32">
             <Textarea
               readOnly
-              placeholder="翻译结果"
+              placeholder={t("transchat.translate.result_placeholder")}
               className="h-full resize-none pr-10"
               value={translateResultRef}
               // onChange={(e) => setTranslateResultRef(e.target.value)}

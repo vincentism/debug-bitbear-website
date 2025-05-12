@@ -5,19 +5,29 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 import { Badge } from "@/src/ui/components/ui/badge";
+import { useTranslation } from "react-i18next";
 
 export default function PaymentsAlert() {
+  const { t } = useTranslation();
   return (
     <>
       <Alert>
         <AlertCircle className="h-4 w-4" />
-        <AlertTitle>可使用的支付方式</AlertTitle>
+        <AlertTitle>{t("transchat.plans.support_payment_methods")}</AlertTitle>
         <AlertDescription>
           <div className="flex flex-wrap gap-2 mt-2">
-            <Badge variant="secondary">USDT</Badge>
-            <Badge variant="secondary">信用卡</Badge>
-            <Badge variant="secondary">支付宝</Badge>
-            <Badge variant="secondary">微信支付</Badge>
+            <Badge variant="secondary">
+              {t("transchat.plans.payment_methods.usdt")}
+            </Badge>
+            <Badge variant="secondary">
+              {t("transchat.plans.payment_methods.credit_card")}
+            </Badge>
+            <Badge variant="secondary">
+              {t("transchat.plans.payment_methods.alipay")}
+            </Badge>
+            <Badge variant="secondary">
+              {t("transchat.plans.payment_methods.wechat")}
+            </Badge>
           </div>
         </AlertDescription>
       </Alert>

@@ -62,12 +62,16 @@
     "successful": "操作成功"
   },
   "confirm": {
+    "tip": "提示",
     "sure_to_delete": "你确定要删除吗？",
     "sure_to_unbind": "你确定要解绑吗？",
     "close": "关闭",
     "confirm": "确认",
     "delete": "删除",
-    "unbind": "解除绑定"
+    "unbind": "解除绑定",
+    "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
+    "add_group": "添加群",
+    "refresh_group": "刷新群组"
   },
   "platform": {
     "telegram-group": "Telegram 群组",
@@ -185,5 +189,78 @@
       "completed": "完成",
       "failed": "失败"
     }
+  },
+  "payment_conform": {
+    "title": "支付确认",
+    "description": "请选择支付方式并完成付款",
+    "select_payment_method": "选择支付方式：",
+    "lemonsqueezy_label": "信用卡/Paypal/Apple Pay/支付宝/微信",
+    "usdt_label": "USDT (TRC20)",
+    "alipay_label": "支付宝 (PC端)",
+    "total_alipay": "总计: ¥{{amount}}",
+    "total_usdt": "总计: {{amount}} U",
+    "total_usd": "总计: ${{amount}}",
+    "usdt_address_tip": "USDT(TRC20)钱包地址：(点击复制)",
+    "usdt_notice_1": "USDT支付请【精确到小数点】便于自动化完成购物流程。",
+    "usdt_notice_2": "有效期30分钟，请在有效期内完成支付。",
+    "order_expire_time": "订单有效期：{{time}}",
+    "confirming": "待确认...",
+    "submit_order": "提交订单"
+  },
+  "transchat": {
+    "menu": {
+      "translate": "翻译",
+      "groups": "群组",
+      "plans": "套餐",
+      "help": "帮助"
+    },
+    "translate": {
+      "placeholder": "请输入要翻译的文本",
+      "result_placeholder": "翻译结果"
+    },
+    "groups": {
+      "my_groups": "群管理",
+      "relate_alert_1": "1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。",
+      "relate_alert_2": "2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
+    },
+    "plans": {
+      "plans": "套餐",
+      "buy_title": "购买套餐",
+      "purchase": "购买",
+      "no_plans": "您还没有购买任何套餐。点击右上角的「{{button_name}}」按钮来添加新的套餐。",
+      "expired_date": "到期日期: {{date}}",
+      "usage_info": "已绑定群: {{used}}/{{total}}",
+      "month": "月",
+      "year": "年",
+      "support_payment_methods": "支持的支付方式",
+      "payment_methods": {
+        "credit_card": "信用卡",
+        "usdt": "USDT",
+        "alipay": "支付宝",
+        "wechat": "微信"
+      },
+      "badge": {
+        "most_popular": "最受欢迎!!",
+        "best_value": "性价比!!",
+        "best_choice": "推荐!!",
+        "big_size": "量大管饱!!",
+        "big_bomb": "核弹容量!!"
+      },
+      "detail": {
+        "model": "AI模型",
+        "model_name_gpt41": "GPT4.1",
+        "model_name_normal": "快速模型",
+        "bound_groups_number": "可绑定群组数",
+        "translation_effect": "翻译效果",
+        "unlimited_translation": "无限翻译次数",
+        "no_ads": "免广告",
+        "voice_translation": "语音翻译"
+      }
+    }
+  },
+  "period_selector": {
+    "choose_period": "选择付款周期：",
+    "monthly": "月付",
+    "annually": "年付"
   }
 }

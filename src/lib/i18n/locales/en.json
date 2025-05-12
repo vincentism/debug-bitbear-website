@@ -62,12 +62,16 @@
     "successful": "Successful"
   },
   "confirm": {
+    "tip": "Tip",
     "sure_to_delete": "Are you sure to delete?",
     "sure_to_unbind": "Are you sure to unbind?",
     "close": "Close",
     "confirm": "Confirm",
     "delete": "Delete",
-    "unbind": "Unbind"
+    "unbind": "Unbind",
+    "no_group": "You have not linked any group chat yet. Click the \"Add groups\" button in the upper right corner to add a new group chat.",
+    "add_group": "Add groups",
+    "refresh_group": "Refresh groups"
   },
   "platform": {
     "telegram-group": "Telegram Group",
@@ -185,5 +189,78 @@
       "completed": "Completed",
       "failed": "Failed"
     }
+  },
+  "payment_conform": {
+    "title": "Payment Confirmation",
+    "description": "Please select a payment method and complete the payment",
+    "select_payment_method": "Select payment method:",
+    "lemonsqueezy_label": "Credit Card/Paypal/Apple Pay/Alipay/WeChat",
+    "usdt_label": "USDT (TRC20)",
+    "alipay_label": "Alipay (PC)",
+    "total_alipay": "Total: ¥{{amount}}",
+    "total_usdt": "Total: {{amount}} U",
+    "total_usd": "Total: ${{amount}}",
+    "usdt_address_tip": "USDT(TRC20) wallet address: (click to copy)",
+    "usdt_notice_1": "For USDT payment, please use the exact amount (to the decimal) for automated processing.",
+    "usdt_notice_2": "Valid for 30 minutes, please complete the payment within the validity period.",
+    "order_expire_time": "Order valid until: {{time}}",
+    "confirming": "Confirming...",
+    "submit_order": "Submit Order"
+  },
+  "transchat": {
+    "menu": {
+      "translate": "Translate",
+      "groups": "Groups",
+      "plans": "Plans",
+      "help": "Help"
+    },
+    "translate": {
+      "placeholder": "Please enter the text to translate",
+      "result_placeholder": "Translation result"
+    },
+    "groups": {
+      "my_groups": "Group Management",
+      "relate_alert_1": "1️⃣ When there is no response (usually on PC), try manually adding the bot to the group.",
+      "relate_alert_2": "2️⃣ If your group does not appear below, try removing the bot from the group and adding it back in."
+    },
+    "plans": {
+      "plans": "Plans",
+      "buy_title": "Purchase a Plan",
+      "purchase": "Purchase",
+      "no_plans": "You have not purchased any packages yet. Click the \"{{button_name}}\" button at the top right corner to add a new package.",
+      "expired_date": "Expiration date: {{date}}",
+      "usage_info": "Usage: {{used}}/{{total}}",
+      "month": "Month",
+      "year": "Year",
+      "support_payment_methods": "Supported Payment Methods",
+      "payment_methods": {
+        "credit_card": "Credit Card",
+        "usdt": "USDT",
+        "alipay": "Alipay",
+        "wechat": "WeChat"
+      },
+      "badge": {
+        "most_popular": "Most Popular!!",
+        "best_value": "Best Value!!",
+        "best_choice": "Best Choice!!",
+        "big_size": "Big Size!!",
+        "big_bomb": "Big Bomb!!"
+      },
+      "detail": {
+        "model": "AI Model",
+        "model_name_gpt41": "GPT4.1",
+        "model_name_normal": "Quick Model",
+        "bound_groups_number": "Bound groups(Number)",
+        "translation_effect": "Translation effect",
+        "unlimited_translation": "Unlimited translation",
+        "no_ads": "No Ads",
+        "voice_translation": "Voice Translation"
+      }
+    }
+  },
+  "period_selector": {
+    "choose_period": "Choose payment period:",
+    "monthly": "Monthly",
+    "annually": "Annually"
   }
 }
