@@ -188,6 +188,9 @@
       "processing": "处理中",
       "completed": "完成",
       "failed": "失败"
+    },
+    "knowledge": {
+      "empty": "请点击右下角的「+」按钮，添加新的知识库。"
     }
   },
   "payment_conform": {

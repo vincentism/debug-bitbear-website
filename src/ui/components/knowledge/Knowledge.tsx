@@ -6,7 +6,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/src/ui/components/ui/dropdown-menu";
-import { MoreHorizontal, Settings, Edit, Trash2 } from "lucide-react";
+import {
+  MoreHorizontal,
+  Settings,
+  Edit,
+  Trash2,
+  AlertCircle,
+} from "lucide-react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
@@ -14,9 +20,15 @@ import {
   is_completed,
   is_failed,
   is_processing,
+  KnowledgeItem,
   KnowledgeList,
   KnowledgeState,
 } from "./types";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/src/ui/components/ui/alert";
 import { atom, selector, useRecoilState, useRecoilValue } from "recoil";
 import { useTranslation } from "react-i18next";
 
@@ -58,9 +70,10 @@ export function useRefreshKnowledgeList() {
 interface KnowledgeProps {}
 
 export function Knowledge(props: KnowledgeProps) {
+  const axios = useAxios();
   const { knowledgeState } = useUpdateKnowledgeState();
-  const { knowledges, isLoading, mutate } = useKnowledgeList();
   const { t } = useTranslation();
+  const { knowledges, isLoading, mutate } = useKnowledgeList();
 
   useEffect(() => {
     if (knowledgeState > 0) {
@@ -100,6 +113,22 @@ export function Knowledge(props: KnowledgeProps) {
     return "bg-red-100 text-red-800";
   };
 
+  const handleDeleteKnowledgeClick = (kn: KnowledgeItem) => {
+    if (confirm("确定要删除该知识库吗？")) {
+      try {
+        axios()
+          .then((ax) => {
+            return ax.delete(`/api/rag/${kn.id}/delete`);
+          })
+          .then((res) => {
+            mutate();
+          });
+      } catch (error) {
+        console.error("删除失败", error);
+      }
+    }
+  };
+
   return (
     <>
       <div className="flex items-center justify-between mb-2">
@@ -111,6 +140,15 @@ export function Knowledge(props: KnowledgeProps) {
       </div>
       <div>
         <div className="space-y-4">
+          {knowledges.list?.length === 0 && (
+            <Alert className="mb-6 border border-green-500 bg-green-100 text-green-800">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>{t("confirm.tip")}</AlertTitle>
+              <AlertDescription>
+                {t("yourcopilot.knowledge.empty")}
+              </AlertDescription>
+            </Alert>
+          )}
           {knowledges.list.map((item) => (
             <div
               key={item.id}
@@ -153,7 +191,9 @@ export function Knowledge(props: KnowledgeProps) {
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     className="cursor-pointer text-destructive focus:text-destructive"
-                    onClick={() => {}}
+                    onClick={async () => {
+                      handleDeleteKnowledgeClick(item);
+                    }}
                   >
                     <Trash2 className="mr-2 h-4 w-4" />
                     <span>删除</span>

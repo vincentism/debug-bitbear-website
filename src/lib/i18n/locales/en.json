@@ -188,6 +188,9 @@
       "processing": "Processing",
       "completed": "Completed",
       "failed": "Failed"
+    },
+    "knowledge": {
+      "empty": "Please click the \"+\" button in the bottom right corner to add a new knowledge base."
     }
   },
   "payment_conform": {
