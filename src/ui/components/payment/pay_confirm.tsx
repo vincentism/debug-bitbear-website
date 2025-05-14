@@ -28,7 +28,7 @@ import { Loader2 } from "lucide-react";
 import { Plan } from "./plan";
 import { useTranslation } from "react-i18next";
 
-const usdtAddress = "TXUZGeGWXfT2AEMrawvUXmGTVaw5GtwR2E";
+const usdtAddress = "TQvGoTBvF3b7JsKL6RCsKjg63WsX5mLbjr";
 
 interface PaymentModalProps {
   product: string;
