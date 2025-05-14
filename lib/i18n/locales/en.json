@@ -249,5 +249,10 @@
         "voice_translation": "Voice Translation"
       }
     }
+  },
+  "period_selector": {
+    "choose_period": "Choose payment period:",
+    "monthly": "Monthly",
+    "annually": "Annually"
   }
 }

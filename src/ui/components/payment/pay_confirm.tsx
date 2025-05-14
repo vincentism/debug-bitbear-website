@@ -203,7 +203,7 @@ export function PaymentModal({
           <Card className="w-full shadow-md">
             <CardHeader>
               <CardTitle>{plan.name}</CardTitle>
-              <CardDescription>{plan.description}</CardDescription>
+              <CardDescription>Plan</CardDescription>
             </CardHeader>
           </Card>
 
