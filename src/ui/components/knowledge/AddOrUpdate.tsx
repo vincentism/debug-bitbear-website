@@ -16,16 +16,11 @@ import { useState, useRef, useEffect } from "react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import { useToast } from "@/src/ui/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
-
-type Knowledge = {
-  id: number;
-  summary: string;
-  description: string;
-  type: "text" | "notion" | "pdf" | "rss";
-};
+import { KnowledgeItem, KnowledgeDetail } from "./types";
+import useSWR from "swr";
 
 type AddOrUpdateKnowledgeProps = {
-  knowledge?: Knowledge;
+  knowledge?: KnowledgeItem;
   onSuccess?: (data: AddOrUpdateKnowledgeResponse) => void;
 };
 
@@ -40,9 +35,19 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
 
   const isUpdate = !!props.knowledge;
   const [summary, setSummary] = useState(props.knowledge?.summary || "");
-  const [description, setDescription] = useState(
-    props.knowledge?.description || ""
-  );
+  const [description, setDescription] = useState("");
+
+  const knowledgeDetailKey = props.knowledge
+    ? `/api/rag/${props.knowledge.id}/detail`
+    : null;
+  useSWR(knowledgeDetailKey, (url) => {
+    return axios()
+      .then((ax) => ax.get<KnowledgeDetail>(url).then((res) => res.data))
+      .then((res) => {
+        setSummary(res.summary);
+        setDescription(res.params.content);
+      });
+  });
 
   const cancelRef = useRef<HTMLButtonElement>(null);
 

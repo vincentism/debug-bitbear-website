@@ -67,7 +67,9 @@ export function useRefreshKnowledgeList() {
   };
 }
 
-interface KnowledgeProps {}
+interface KnowledgeProps {
+  onEdit?: (knowledge: KnowledgeItem) => void;
+}
 
 export function Knowledge(props: KnowledgeProps) {
   const axios = useAxios();
@@ -130,7 +132,7 @@ export function Knowledge(props: KnowledgeProps) {
   };
 
   const handleEditKnowledgeClick = (kn: KnowledgeItem) => {
-    console.log(kn);
+    props.onEdit?.(kn);
   };
 
   return (

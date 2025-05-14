@@ -7,15 +7,25 @@ import {
 } from "@/src/ui/components/knowledge/Knowledge";
 import { AddOrUpdateKnowledge } from "@/src/ui/components/knowledge/AddOrUpdate";
 import { Playground } from "@/src/ui/components/knowledge/Playground";
+import { KnowledgeItem } from "@/src/ui/components/knowledge/types";
 
 export default function Page() {
   const refreshKnowledgeList = useRefreshKnowledgeList();
+  const [editingKnowledge, setEditingKnowledge] = useState<
+    KnowledgeItem | undefined
+  >();
 
   return (
     <>
-      <AddOrUpdateKnowledge onSuccess={() => refreshKnowledgeList()} />
+      <AddOrUpdateKnowledge
+        knowledge={editingKnowledge}
+        onSuccess={() => {
+          refreshKnowledgeList();
+          setEditingKnowledge(undefined);
+        }}
+      />
       <Playground />
-      <Knowledge />
+      <Knowledge onEdit={setEditingKnowledge} />
     </>
   );
 }
