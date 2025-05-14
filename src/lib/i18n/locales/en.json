@@ -190,7 +190,8 @@
       "failed": "Failed"
     },
     "knowledge": {
-      "empty": "Please click the \"+\" button in the bottom right corner to add a new knowledge base."
+      "empty": "Please click the \"+\" button in the bottom right corner to add a new knowledge base.",
+      "delete_knowledge": "Are you sure to delete the knowledge base?"
     }
   },
   "payment_conform": {

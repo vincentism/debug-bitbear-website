@@ -79,7 +79,7 @@ export function Knowledge(props: KnowledgeProps) {
     if (knowledgeState > 0) {
       mutate();
     }
-  }, [knowledgeState]);
+  }, [knowledgeState, mutate]);
 
   if (isLoading)
     return (
@@ -114,14 +114,14 @@ export function Knowledge(props: KnowledgeProps) {
   };
 
   const handleDeleteKnowledgeClick = (kn: KnowledgeItem) => {
-    if (confirm("确定要删除该知识库吗？")) {
+    if (confirm(t("yourcopilot.knowledge.delete_knowledge"))) {
       try {
         axios()
           .then((ax) => {
             return ax.delete(`/api/rag/${kn.id}/delete`);
           })
           .then((res) => {
-            mutate();
+            mutate(); // 刷新知识库列表
           });
       } catch (error) {
         console.error("删除失败", error);

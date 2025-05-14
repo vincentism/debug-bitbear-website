@@ -190,7 +190,8 @@
       "failed": "失败"
     },
     "knowledge": {
-      "empty": "请点击右下角的「+」按钮，添加新的知识库。"
+      "empty": "请点击右下角的「+」按钮，添加新的知识库。",
+      "delete_knowledge": "确定要删除该知识库吗？"
     }
   },
   "payment_conform": {
