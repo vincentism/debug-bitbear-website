@@ -187,7 +187,7 @@
     "description": "Please select a payment method and complete the payment",
     "select_payment_method": "Select payment method:",
     "lemonsqueezy_label": "Credit Card/Paypal/Apple Pay/Alipay/WeChat",
-    "usdt_label": "USDT (TRC20)",
+    "usdt_label": "Crypto(USDT/USDC)",
     "alipay_label": "Alipay (PC)",
     "total_alipay": "Total: ¥{{amount}}",
     "total_usdt": "Total: {{amount}} U",

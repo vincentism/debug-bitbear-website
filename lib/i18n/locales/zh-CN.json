@@ -187,7 +187,7 @@
     "description": "请选择支付方式并完成付款",
     "select_payment_method": "选择支付方式：",
     "lemonsqueezy_label": "信用卡/Paypal/Apple Pay/支付宝/微信",
-    "usdt_label": "USDT (TRC20)",
+    "usdt_label": "数字货币(USDT/USDC)",
     "alipay_label": "支付宝 (PC端)",
     "total_alipay": "总计: ¥{{amount}}",
     "total_usdt": "总计: {{amount}} U",

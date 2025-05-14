@@ -277,8 +277,8 @@ export function PaymentModal({
           {isSubmitting && paymentMethod === "usdt" && (
             <>
               <div className="p-4 rounded-md border border-gray-200">
-                <Tabs defaultValue="usdt" className="w-[400px]">
-                  <TabsList>
+                <Tabs defaultValue="usdt" className="w-full">
+                  <TabsList className="w-full">
                     <TabsTrigger value="usdt">USDT</TabsTrigger>
                     <TabsTrigger value="xlayer">X Layer</TabsTrigger>
                   </TabsList>
@@ -287,7 +287,7 @@ export function PaymentModal({
                       {t("payment_conform.usdt_address_tip")}
                     </p>
                     <p
-                      className="font-mono text-xs break-all cursor-pointer"
+                      className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
                       onClick={() => handleCopyAddress(usdtAddress)}
                     >
                       {usdtAddress}
@@ -298,7 +298,7 @@ export function PaymentModal({
                       {t("payment_conform.xlayer_address_tip")}
                     </p>
                     <p
-                      className="font-mono text-xs break-all cursor-pointer"
+                      className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
                       onClick={() => handleCopyAddress(xlayerAddress)}
                     >
                       {xlayerAddress}
