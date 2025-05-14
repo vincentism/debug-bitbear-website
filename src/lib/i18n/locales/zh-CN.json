@@ -68,6 +68,7 @@
     "close": "关闭",
     "confirm": "确认",
     "delete": "删除",
+    "edit": "编辑",
     "unbind": "解除绑定",
     "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
     "add_group": "添加群",
@@ -190,6 +191,7 @@
       "failed": "失败"
     },
     "knowledge": {
+      "title": "知识库",
       "empty": "请点击右下角的「+」按钮，添加新的知识库。",
       "delete_knowledge": "确定要删除该知识库吗？"
     }

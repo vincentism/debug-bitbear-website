@@ -129,10 +129,16 @@ export function Knowledge(props: KnowledgeProps) {
     }
   };
 
+  const handleEditKnowledgeClick = (kn: KnowledgeItem) => {
+    console.log(kn);
+  };
+
   return (
     <>
       <div className="flex items-center justify-between mb-2">
-        <h2 className="text-lg font-semibold">知识库</h2>
+        <h2 className="text-lg font-semibold">
+          {t("yourcopilot.knowledge.title")}
+        </h2>
         <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
           <Settings className="h-5 w-5" />
           <span className="sr-only">设置</span>
@@ -185,9 +191,14 @@ export function Knowledge(props: KnowledgeProps) {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem className="cursor-pointer">
+                  <DropdownMenuItem
+                    className="cursor-pointer"
+                    onClick={() => {
+                      handleEditKnowledgeClick(item);
+                    }}
+                  >
                     <Edit className="mr-2 h-4 w-4" />
-                    <span>编辑</span>
+                    <span>{t("confirm.edit")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     className="cursor-pointer text-destructive focus:text-destructive"
@@ -196,7 +207,7 @@ export function Knowledge(props: KnowledgeProps) {
                     }}
                   >
                     <Trash2 className="mr-2 h-4 w-4" />
-                    <span>删除</span>
+                    <span>{t("confirm.delete")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
