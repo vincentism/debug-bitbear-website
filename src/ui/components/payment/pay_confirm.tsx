@@ -27,8 +27,15 @@ import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { Loader2 } from "lucide-react";
 import { Plan } from "./plan";
 import { useTranslation } from "react-i18next";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/src/ui/components/ui/tabs";
 
-const usdtAddress = "TQvGoTBvF3b7JsKL6RCsKjg63WsX5mLbjr";
+const usdtAddress = "TQvGoTBvF3b7JsKL6RCsKjg63WsX5mLbjr"; // trc20 usdt address
+const xlayerAddress = "0x76fddb8c47fa74ff8767d7c84e36933869f63b4a"; // xlayer usdt/usdc address
 
 interface PaymentModalProps {
   product: string;
@@ -184,6 +191,15 @@ export function PaymentModal({
     }
   }
 
+  const handleCopyAddress = (address: string) => {
+    navigator.clipboard.writeText(address);
+    toast({
+      duration: 2000,
+      description: t("notice.copied_to_clipboard"),
+      variant: "success",
+    });
+  };
+
   return (
     <Dialog
       onOpenChange={(o) => {
@@ -261,22 +277,34 @@ export function PaymentModal({
           {isSubmitting && paymentMethod === "usdt" && (
             <>
               <div className="p-4 rounded-md border border-gray-200">
-                <p className="text-sm text-gray-600 mb-2">
-                  {t("payment_conform.usdt_address_tip")}
-                </p>
-                <p
-                  className="font-mono text-xs break-all cursor-pointer"
-                  onClick={() => {
-                    toast({
-                      duration: 2000,
-                      description: "已复制到剪贴板",
-                      variant: "success",
-                    });
-                    navigator.clipboard.writeText(usdtAddress);
-                  }}
-                >
-                  {usdtAddress}
-                </p>
+                <Tabs defaultValue="usdt" className="w-[400px]">
+                  <TabsList>
+                    <TabsTrigger value="usdt">USDT</TabsTrigger>
+                    <TabsTrigger value="xlayer">X Layer</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="usdt">
+                    <p className="text-sm text-gray-600 mb-2">
+                      {t("payment_conform.usdt_address_tip")}
+                    </p>
+                    <p
+                      className="font-mono text-xs break-all cursor-pointer"
+                      onClick={() => handleCopyAddress(usdtAddress)}
+                    >
+                      {usdtAddress}
+                    </p>
+                  </TabsContent>
+                  <TabsContent value="xlayer">
+                    <p className="text-sm text-gray-600 mb-2">
+                      {t("payment_conform.xlayer_address_tip")}
+                    </p>
+                    <p
+                      className="font-mono text-xs break-all cursor-pointer"
+                      onClick={() => handleCopyAddress(xlayerAddress)}
+                    >
+                      {xlayerAddress}
+                    </p>
+                  </TabsContent>
+                </Tabs>
               </div>
               <div className="text-[12px] text-red-600 bg-red-100 p-2 rounded-md border border-red-300 shadow-sm">
                 {t("payment_conform.usdt_notice_1")}
