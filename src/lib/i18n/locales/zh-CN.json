@@ -72,7 +72,11 @@
     "unbind": "解除绑定",
     "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
     "add_group": "添加群",
-    "refresh_group": "刷新群组"
+    "refresh_group": "刷新群组",
+    "submit": "提交",
+    "add": "添加",
+    "update": "更新",
+    "cancel": "取消"
   },
   "platform": {
     "telegram-group": "Telegram 群组",
@@ -193,7 +197,9 @@
     "knowledge": {
       "title": "知识库",
       "empty": "请点击右下角的「+」按钮，添加新的知识库。",
-      "delete_knowledge": "确定要删除该知识库吗？"
+      "delete_knowledge": "确定要删除该知识库吗？",
+      "summary_placeholder": "标题（仅展示，不影响问答结果）",
+      "content_placeholder": "知识库内容"
     }
   },
   "payment_conform": {

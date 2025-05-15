@@ -72,7 +72,11 @@
     "unbind": "Unbind",
     "no_group": "You have not linked any group chat yet. Click the \"Add groups\" button in the upper right corner to add a new group chat.",
     "add_group": "Add groups",
-    "refresh_group": "Refresh groups"
+    "refresh_group": "Refresh groups",
+    "submit": "Submit",
+    "add": "Add",
+    "update": "Update",
+    "cancel": "Cancel"
   },
   "platform": {
     "telegram-group": "Telegram Group",
@@ -193,7 +197,9 @@
     "knowledge": {
       "title": "Knowledge Base",
       "empty": "Please click the \"+\" button in the bottom right corner to add a new knowledge base.",
-      "delete_knowledge": "Are you sure to delete the knowledge base?"
+      "delete_knowledge": "Are you sure to delete the knowledge base?",
+      "summary_placeholder": "Title (only displayed, does not affect the answer)",
+      "content_placeholder": "Knowledge base content"
     }
   },
   "payment_conform": {

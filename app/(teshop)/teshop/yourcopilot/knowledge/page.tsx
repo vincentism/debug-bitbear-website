@@ -23,6 +23,9 @@ export default function Page() {
           refreshKnowledgeList();
           setEditingKnowledge(undefined);
         }}
+        onClose={() => {
+          setEditingKnowledge(undefined);
+        }}
       />
       <Playground />
       <Knowledge onEdit={setEditingKnowledge} />

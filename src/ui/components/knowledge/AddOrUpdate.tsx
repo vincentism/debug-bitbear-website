@@ -12,7 +12,7 @@ import { Button } from "@/src/ui/components/ui/button";
 import { PlusButton } from "../libraries/Button";
 import { Input } from "@/src/ui/components/ui/input";
 import { Textarea } from "@/src/ui/components/ui/textarea";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import { useToast } from "@/src/ui/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
@@ -22,6 +22,8 @@ import useSWR from "swr";
 type AddOrUpdateKnowledgeProps = {
   knowledge?: KnowledgeItem;
   onSuccess?: (data: AddOrUpdateKnowledgeResponse) => void;
+  onClose?: () => void;
+  initialOpen?: boolean;
 };
 
 type AddOrUpdateKnowledgeResponse = {
@@ -34,22 +36,64 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
   const { t } = useTranslation();
 
   const isUpdate = !!props.knowledge;
-  const [summary, setSummary] = useState(props.knowledge?.summary || "");
+  const [summary, setSummary] = useState("");
   const [description, setDescription] = useState("");
+  const [open, setOpen] = useState(!!props.initialOpen);
+
+  const cancelRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (props.knowledge) {
+      setSummary(props.knowledge.summary);
+      // setDescription("");
+    } else {
+      setSummary("");
+      setDescription("");
+    }
+  }, [props.knowledge]);
 
   const knowledgeDetailKey = props.knowledge
     ? `/api/rag/${props.knowledge.id}/detail`
     : null;
-  useSWR(knowledgeDetailKey, (url) => {
-    return axios()
-      .then((ax) => ax.get<KnowledgeDetail>(url).then((res) => res.data))
-      .then((res) => {
-        setSummary(res.summary);
-        setDescription(res.params.content);
-      });
-  });
 
-  const cancelRef = useRef<HTMLButtonElement>(null);
+  const fetcher = useCallback(
+    (url: string) =>
+      axios().then((ax) =>
+        ax.get<Result<KnowledgeDetail>>(url).then((res) => res.data.data)
+      ),
+    [axios]
+  );
+
+  const { data: knowledgeDetail, error: fetchError } = useSWR<KnowledgeDetail>(
+    knowledgeDetailKey,
+    fetcher
+  );
+
+  useEffect(() => {
+    if (knowledgeDetail) {
+      console.log(
+        "knowledgeDetail",
+        knowledgeDetail,
+        knowledgeDetail.summary,
+        knowledgeDetail.params?.content
+      );
+      setSummary(knowledgeDetail.summary);
+      setDescription(knowledgeDetail.params?.content || "");
+      if (isUpdate) {
+        setOpen(true);
+      }
+    }
+  }, [knowledgeDetail, isUpdate]);
+
+  useEffect(() => {
+    if (fetchError) {
+      toast({
+        title: "Error fetching knowledge details",
+        description: fetchError.message,
+        variant: "destructive",
+      });
+    }
+  }, [fetchError, toast]);
 
   const handleSubmit = () => {
     axios()
@@ -62,35 +106,47 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
         })
       )
       .then((res) => {
-        if (cancelRef.current) {
-          cancelRef.current.click();
-        }
+        setOpen(false);
         toast({
           description: t("yourcopilot.add_or_update_success"),
           variant: "success",
         });
-        setSummary("");
-        setDescription("");
-        props.onSuccess?.(res.data); // 调用新增成功的函数
+        props.onSuccess?.(res.data);
         return res.data;
       });
   };
 
+  const handleOpenChange = (isOpen: boolean) => {
+    setOpen(isOpen);
+    if (!isOpen) {
+      if (props.onClose) {
+        props.onClose();
+      }
+      if (isUpdate) {
+        setSummary("");
+        setDescription("");
+      }
+    }
+  };
+
   return (
-    <Drawer>
-      <DrawerTrigger>
-        <PlusButton />
+    <Drawer open={open} onOpenChange={handleOpenChange}>
+      <DrawerTrigger asChild>
+        <PlusButton onClick={() => setOpen(true)} />
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{isUpdate ? "Update" : "Add"} Knowledge</DrawerTitle>
+          <DrawerTitle>
+            {isUpdate ? t("confirm.update") : t("confirm.add")}{" "}
+            {t("yourcopilot.knowledge.title")}
+          </DrawerTitle>
           <DrawerDescription>
             <div className="grid gap-4 py-2">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Input
                   id="summary"
                   className="col-span-4"
-                  placeholder="标题（仅展示，不影响问答结果）"
+                  placeholder={t("yourcopilot.knowledge.summary_placeholder")}
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
                 />
@@ -99,7 +155,7 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
                 <Textarea
                   id="description"
                   className="col-span-4"
-                  placeholder="知识库内容"
+                  placeholder={t("yourcopilot.knowledge.content_placeholder")}
                   rows={10}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -112,10 +168,10 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
           <div className="flex justify-between space-x-2">
             <DrawerClose asChild>
               <Button variant="outline" ref={cancelRef}>
-                取消
+                {t("confirm.cancel")}
               </Button>
             </DrawerClose>
-            <Button onClick={handleSubmit}>提交</Button>
+            <Button onClick={handleSubmit}>{t("confirm.submit")}</Button>
           </div>
         </DrawerFooter>
       </DrawerContent>
