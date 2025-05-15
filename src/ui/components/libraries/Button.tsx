@@ -2,7 +2,6 @@ import { cn } from "@/src/lib/utils";
 import { Play, Plus } from "lucide-react";
 
 interface ButtonProps {
-  ref?: React.RefObject<HTMLButtonElement>;
   onClick?: () => void;
   children?: React.ReactNode;
 }
@@ -12,28 +11,26 @@ const commonButtonStyle =
 
 function PlusButton(props: ButtonProps) {
   return (
-    <button
-      ref={props?.ref}
+    <div
       className={cn(commonButtonStyle, "right-6")}
       onClick={props?.onClick ?? (() => {})}
     >
       <Plus className="h-6 w-6" />
       <span className="sr-only">新增任务</span>
       {props?.children}
-    </button>
+    </div>
   );
 }
 
 function PlayButton(props: ButtonProps) {
   return (
-    <button
-      ref={props?.ref}
+    <div
       className={cn(commonButtonStyle, "left-6")}
       onClick={props?.onClick ?? (() => {})}
     >
       <Play className="h-6 w-6" />
       <span className="sr-only">尝试</span>
-    </button>
+    </div>
   );
 }
 

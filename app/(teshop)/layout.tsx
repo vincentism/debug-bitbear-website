@@ -21,7 +21,7 @@ export default function RootLayout({
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
       ></meta>
       <head></head>
-      <body>
+      <body className="!pointer-events-auto">
         <Script
           src="https://telegram.org/js/telegram-web-app.js"
           strategy="beforeInteractive"
