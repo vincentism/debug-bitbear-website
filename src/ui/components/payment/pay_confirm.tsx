@@ -279,7 +279,7 @@ export function PaymentModal({
               <div className="p-4 rounded-md border border-gray-200">
                 <Tabs defaultValue="usdt" className="w-full">
                   <TabsList className="w-full">
-                    <TabsTrigger value="usdt">USDT</TabsTrigger>
+                    <TabsTrigger value="usdt">Tron</TabsTrigger>
                     <TabsTrigger value="xlayer">Ethereum/XLayer</TabsTrigger>
                   </TabsList>
                   <TabsContent value="usdt">
