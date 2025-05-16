@@ -34,8 +34,8 @@ import {
   TabsTrigger,
 } from "@/src/ui/components/ui/tabs";
 
-const usdtAddress = "TQvGoTBvF3b7JsKL6RCsKjg63WsX5mLbjr"; // trc20 usdt address
-const xlayerAddress = "0x76fddb8c47fa74ff8767d7c84e36933869f63b4a"; // xlayer usdt/usdc address
+const usdtAddress = "TPNhjLrrqfYsQfF9ifW2DcP1dgNTajtNVy"; // trc20 usdt address
+const xlayerAddress = "0xa541a6503741081c321eb702a1577afd8159ea77"; // xlayer usdt/usdc address
 
 interface PaymentModalProps {
   product: string;
@@ -280,7 +280,7 @@ export function PaymentModal({
                 <Tabs defaultValue="usdt" className="w-full">
                   <TabsList className="w-full">
                     <TabsTrigger value="usdt">USDT</TabsTrigger>
-                    <TabsTrigger value="xlayer">X Layer</TabsTrigger>
+                    <TabsTrigger value="xlayer">Ethereum/XLayer</TabsTrigger>
                   </TabsList>
                   <TabsContent value="usdt">
                     <p className="text-sm text-gray-600 mb-2">
