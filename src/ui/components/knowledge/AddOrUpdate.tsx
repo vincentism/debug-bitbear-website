@@ -71,15 +71,9 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
 
   useEffect(() => {
     if (knowledgeDetail) {
-      console.log(
-        "knowledgeDetail",
-        knowledgeDetail,
-        knowledgeDetail.summary,
-        knowledgeDetail.params?.content
-      );
       setSummary(knowledgeDetail.summary);
       setDescription(knowledgeDetail.params?.content || "");
-      if (isUpdate) {
+      if (isUpdate && !open) {
         setOpen(true);
       }
     }
@@ -131,7 +125,7 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
 
   return (
     <Drawer open={open} onOpenChange={handleOpenChange}>
-      <DrawerTrigger asChild>
+      <DrawerTrigger>
         <PlusButton onClick={() => setOpen(true)} />
       </DrawerTrigger>
       <DrawerContent>
