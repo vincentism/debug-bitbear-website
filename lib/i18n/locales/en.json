@@ -26,7 +26,11 @@
   },
   "feedback": {
     "title": "Feedback",
-    "submit": "Submit"
+    "description": "Tell us your thoughts, needs, suggestions, or any questions.",
+    "submit": "Submit",
+    "placeholder": "Please enter your content",
+    "cancel": "Cancel",
+    "submitting": "Submitting..."
   },
   "unit": "$",
   "session": {

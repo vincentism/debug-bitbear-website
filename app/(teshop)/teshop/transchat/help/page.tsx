@@ -13,7 +13,7 @@ import Feedback from "@/src/ui/components/product/feedback";
 
 export default function Page() {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 space-y-2">
       <Alert className="mb-6">
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>从 bitbear.net 迁移到此</AlertTitle>

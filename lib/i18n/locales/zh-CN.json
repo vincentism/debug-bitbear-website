@@ -26,7 +26,11 @@
   },
   "feedback": {
     "title": "反馈",
-    "submit": "提交"
+    "description": "告诉我们你的想法，需求，建议，或者任何问题。",
+    "submit": "提交",
+    "placeholder": "请输入你的内容",
+    "cancel": "取消",
+    "submitting": "提交中..."
   },
   "unit": "¥",
   "session": {
