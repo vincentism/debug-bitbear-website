@@ -42,6 +42,7 @@ const Feedback = () => {
       toast({
         title: t("feedback.success"),
         variant: "success",
+        duration: 3000,
       });
     } catch (error) {
       console.error("提交反馈失败:", error);
