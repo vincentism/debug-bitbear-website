@@ -25,6 +25,7 @@
     }
   },
   "feedback": {
+    "success": "反馈已提交，感谢你的反馈！",
     "title": "反馈",
     "description": "告诉我们你的想法，需求，建议，或者任何问题。",
     "submit": "提交",

@@ -14,6 +14,7 @@ import {
 } from "@/src/ui/components/ui/drawer";
 import { Textarea } from "@/src/ui/components/ui/textarea";
 import { Button } from "@/src/ui/components/ui/button";
+import { toast } from "@/src/ui/components/ui/use-toast";
 
 const submitFeedback = (axios: Promise<AxiosInstance>, content: string) => {
   return axios.then((ax) =>
@@ -38,6 +39,10 @@ const Feedback = () => {
       await submitFeedback(axios(), content);
       setContent("");
       setIsOpen(false);
+      toast({
+        title: t("feedback.success"),
+        variant: "success",
+      });
     } catch (error) {
       console.error("提交反馈失败:", error);
     } finally {
@@ -52,8 +57,10 @@ const Feedback = () => {
         <p className="text-sm text-gray-500">{t("feedback.description")}</p>
       </div>
       <Drawer open={isOpen} onOpenChange={setIsOpen}>
-        <DrawerTrigger asChild>
-          <Button variant="outline">{t("feedback.title")}</Button>
+        <DrawerTrigger>
+          <Button variant="outline">
+            {t("feedback.submit")} {t("feedback.title")}
+          </Button>
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>

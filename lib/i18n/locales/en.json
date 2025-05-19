@@ -25,6 +25,7 @@
     }
   },
   "feedback": {
+    "success": "Feedback submitted, thank you for your feedback!",
     "title": "Feedback",
     "description": "Tell us your thoughts, needs, suggestions, or any questions.",
     "submit": "Submit",
