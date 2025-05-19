@@ -7,7 +7,7 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 import Products from "@/src/ui/components/product/products";
-import { Feedback } from "@/src/ui/components/product/feedback";
+import Feedback from "@/src/ui/components/product/feedback";
 
 export default function Page() {
   return (

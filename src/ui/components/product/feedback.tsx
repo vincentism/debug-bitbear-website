@@ -1,21 +1,28 @@
 import { AxiosInstance } from "axios";
-import { Result } from "../../utils/useAxios";
+import { Result, useAxios } from "../../utils/useAxios";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const submitFeedback = (axios: AxiosInstance, content: string) => {
-  return axios.post<Result<any>>("/api/feedback/create", {
-    content,
-  });
+const submitFeedback = (axios: Promise<AxiosInstance>, content: string) => {
+  return axios.then((ax) =>
+    ax.post<Result<any>>("/api/feedback/create", {
+      content,
+    })
+  );
 };
 
-export const Feedback = () => {
+const Feedback = () => {
+  const axios = useAxios();
   const [content, setContent] = useState("");
   const { t } = useTranslation();
 
+  const handleSubmit = async () => {
+    await submitFeedback(axios(), content);
+  };
+
   return (
     <>
-      <div className="space-y-2">
+      <div className="space-y-2 mb-2">
         <h2 className="text-lg font-bold mb-2">{t("feedback.title")}</h2>
       </div>
       <div>
@@ -23,10 +30,10 @@ export const Feedback = () => {
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
-        <button onClick={() => submitFeedback(content)}>
-          {t("feedback.submit")}
-        </button>
+        <button onClick={handleSubmit}>{t("feedback.submit")}</button>
       </div>
     </>
   );
 };
+
+export default Feedback;
