@@ -8,7 +8,8 @@ import {
 import { AlertCircle } from "lucide-react";
 import Migrate from "./migrate";
 import { Button } from "@/src/ui/components/ui/button";
-import Products from "@/src/ui/components/product/helper";
+import Products from "@/src/ui/components/product/products";
+import { Feedback } from "@/src/ui/components/product/feedback";
 
 export default function Page() {
   return (
@@ -28,6 +29,7 @@ export default function Page() {
         <AlertTitle>提示</AlertTitle>
         <AlertDescription>更多功能正在完善中...</AlertDescription>
       </Alert> */}
+      <Feedback />
       <Products hideProducts={["TransChat"]} />
     </div>
   );

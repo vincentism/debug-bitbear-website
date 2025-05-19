@@ -24,6 +24,10 @@
       "usdt_payment_success": "USDT支付请求已提交，由于区块链网络的原因，可能需要等待一段时间才能完成支付。"
     }
   },
+  "feedback": {
+    "title": "反馈",
+    "submit": "提交"
+  },
   "unit": "¥",
   "session": {
     "login": "登录",
@@ -80,6 +84,7 @@
     "discord": "Discord"
   },
   "product": {
+    "more_products": "更多产品",
     "common": {
       "monthly": "月付",
       "annually": "年付",
