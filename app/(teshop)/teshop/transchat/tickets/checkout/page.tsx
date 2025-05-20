@@ -83,7 +83,7 @@ export default function CheckoutPage() {
                 {t("transchat.plans.year")}
                 <Badge className="!normal-case ml-1" variant="outline">
                   <span className="text-[10px] text-green-600 font-semibold">
-                    -20%OFF
+                    -17%OFF
                   </span>
                 </Badge>
               </span>
