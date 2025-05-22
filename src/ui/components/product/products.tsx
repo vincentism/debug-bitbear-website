@@ -27,6 +27,12 @@ const products = [
     description: "群组翻译助手，支持数十种语言互译",
     avatar: "/logos/bot_transchat_avatar.webp",
   },
+  {
+    name: "PrintInfo",
+    href: "https://t.me/WePrintInfoBot",
+    description: "[小工具]获取您以及群聊的基本信息",
+    avatar: "/logos/bot_printinfo_avatar.png",
+  },
   // {
   //   name: "[App]万能计算器",
   //   href: "https://apps.apple.com/us/app/smart-scientific-calculator/id6448260851",
