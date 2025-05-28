@@ -45,7 +45,7 @@ export default function TicketDetailPage({
   const {
     ticket,
     isLoading,
-    error: httpError,
+    error: ticketHttpError,
     mutate,
   } = useTicketDetail(params.ticket);
 
