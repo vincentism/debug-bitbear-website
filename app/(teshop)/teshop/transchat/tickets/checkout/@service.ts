@@ -19,6 +19,13 @@ export interface PurchasedTicket {
     total: number,
     used: number,
   },
+  config: {
+    plan: string,
+    platform: string,
+    settings: {
+      token: string,
+    } | null
+  }
 }
 
 export interface PurchasedTicketDetail extends PurchasedTicket {
@@ -42,7 +49,7 @@ export const ticketExpired = (ticket: PurchasedTicket) => {
   return expiredDate < new Date();
 };
 
-export const usePurchasedTickets = () => {
+export const useTickets = () => {
   const axios = useAxios();
 
   const {
@@ -58,7 +65,7 @@ export const usePurchasedTickets = () => {
   return { tickets, isLoading, error };
 };
 
-export const usePurchasedTicketTargets = (ticketId: number) => {
+export const useTicketDetail = (ticketId: number) => {
   const axios = useAxios();
 
   const {

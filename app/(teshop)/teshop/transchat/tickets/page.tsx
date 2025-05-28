@@ -9,7 +9,7 @@ import {
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
-import { ticketExpired, usePurchasedTickets } from "./checkout/@service";
+import { ticketExpired, useTickets } from "./checkout/@service";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
@@ -18,7 +18,7 @@ export default function TicketsPage() {
   const router = useRouter();
   const { t } = useTranslation();
 
-  const { tickets, isLoading, error: httpError } = usePurchasedTickets();
+  const { tickets, isLoading, error: httpError } = useTickets();
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">

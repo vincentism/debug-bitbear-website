@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React from "react";
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import ChoiceGroup from "./@choice_group";
-import { ticketExpired, usePurchasedTicketTargets } from "../checkout/@service";
+import { ticketExpired, useTicketDetail } from "../checkout/@service";
 import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
@@ -46,7 +47,7 @@ export default function TicketDetailPage({
     isLoading,
     error: httpError,
     mutate,
-  } = usePurchasedTicketTargets(params.ticket);
+  } = useTicketDetail(params.ticket);
 
   if (isPlansLoading || isLoading) {
     return <Loading />;
