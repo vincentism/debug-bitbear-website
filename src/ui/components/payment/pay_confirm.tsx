@@ -297,7 +297,7 @@ export function PaymentModal({
                   </TabsContent>
                   <TabsContent value="ton">
                     <p className="text-sm text-gray-600 mb-2">
-                      {t("payment_conform.usdt_address_tip")}
+                      {t("payment_conform.ton_address_tip")}
                     </p>
                     <p
                       className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
