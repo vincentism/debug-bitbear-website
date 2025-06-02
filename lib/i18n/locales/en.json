@@ -223,7 +223,7 @@
       "result_placeholder": "Translation result"
     },
     "groups": {
-      "unbind_group": "Unbind Group",
+      "unbind_group": "Unbind",
       "bind_group": "Bind Group",
       "bound_groups": "Bound Groups",
       "my_groups": "Group Management",

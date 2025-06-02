@@ -223,7 +223,7 @@
       "result_placeholder": "翻译结果"
     },
     "groups": {
-      "unbind_group": "解绑群",
+      "unbind_group": "解绑",
       "bind_group": "绑定群",
       "bound_groups": "绑定的群聊",
       "my_groups": "群管理",
