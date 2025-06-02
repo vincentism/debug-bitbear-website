@@ -22,7 +22,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import ChoiceGroup from "./@choice_group";
-import { ticketExpired, useTicketDetail } from "../checkout/@service";
+import {
+  ticketExpired,
+  ticketOwnSettings,
+  useTicketDetail,
+} from "../checkout/@service";
 import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
@@ -30,6 +34,7 @@ import Loading from "./@loading";
 import PeriodSelector from "../checkout/@period";
 import { useTranslation } from "react-i18next";
 import SettingsModal from "./@settings";
+import { cn } from "@/lib/utils";
 
 export default function TicketDetailPage({
   params,
@@ -167,7 +172,7 @@ export default function TicketDetailPage({
               size="sm"
               onClick={handleDeleteTicket}
             >
-              <Trash className="mr-2 h-4 w-4" /> {t("confirm.delete")}
+              <Trash className="mr-1 h-4 w-4" /> {t("confirm.delete")}
             </Button>
           )}
           <PaymentModal
@@ -183,19 +188,26 @@ export default function TicketDetailPage({
             )}
           >
             <Button variant="default" className="" size="sm">
-              <RefreshCw className="mr-2 h-4 w-4" /> {t("payment.renew")}
+              <RefreshCw className="mr-1 h-4 w-4" /> {t("payment.renew")}
             </Button>
           </PaymentModal>
         </div>
 
-        <div className="flex gap-2">
-          <SettingsModal>
-            <Button variant="outline" className="" size="sm">
-              <Settings className="mr-2 h-4 w-4" />{" "}
-              {t("product.common.settings")}
-            </Button>
-          </SettingsModal>
-        </div>
+        {ticketOwnSettings(ticket) && (
+          <div className={"flex gap-2"}>
+            <SettingsModal>
+              <Button
+                variant="outline"
+                className=""
+                size="sm"
+                disabled={ticketExpired(ticket)}
+              >
+                <Settings className="mr-1 h-4 w-4" />
+                {t("product.common.settings")}
+              </Button>
+            </SettingsModal>
+          </div>
+        )}
       </div>
 
       <hr className="mt-4" />
@@ -211,7 +223,7 @@ export default function TicketDetailPage({
             size="sm"
             onClick={() => {}}
           >
-            <Plus className="h-4 w-4 mr-2" />
+            <Plus className="h-4 w-4 mr-1" />
             {t("transchat.groups.bind_group")}
           </Button>
         </ChoiceGroup>

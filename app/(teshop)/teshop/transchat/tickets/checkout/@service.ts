@@ -1,6 +1,5 @@
 
 // export all
-import { Plan } from "@/src/ui/components/payment";
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
@@ -43,6 +42,11 @@ export interface PurchasedTicketDetail extends PurchasedTicket {
     }
   }[]
 }
+
+export const ticketOwnSettings = (ticket: PurchasedTicket) => {
+  const ownSettings = ["openai-zetta"];
+  return ownSettings.includes(ticket.label);
+};
 
 export const ticketExpired = (ticket: PurchasedTicket) => {
   const expiredDate = new Date(ticket.expire);
