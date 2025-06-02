@@ -213,6 +213,11 @@
     "submit_order": "提交订单"
   },
   "transchat": {
+    "settings": {
+      "bot_token": "机器人Token",
+      "bot_token_placeholder": "请输入机器人Token",
+      "bot_token_validation": "机器人Token只能包含字母、数字和冒号"
+    },
     "menu": {
       "translate": "翻译",
       "groups": "群组",
