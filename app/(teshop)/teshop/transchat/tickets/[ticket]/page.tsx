@@ -16,6 +16,7 @@ import {
   ChevronRight,
   Plus,
   RefreshCw,
+  Settings,
   Trash,
   Unlink,
 } from "lucide-react";
@@ -28,6 +29,7 @@ import { toast } from "@/src/ui/components/ui/use-toast";
 import Loading from "./@loading";
 import PeriodSelector from "../checkout/@period";
 import { useTranslation } from "react-i18next";
+import SettingsModal from "./@settings";
 
 export default function TicketDetailPage({
   params,
@@ -156,33 +158,44 @@ export default function TicketDetailPage({
         </CardHeader>
       </Card>
 
-      <div className="mt-2 flex gap-2">
-        {ticketExpired(ticket) && (
-          <Button
-            variant="destructive"
-            className=""
-            size="sm"
-            onClick={handleDeleteTicket}
-          >
-            <Trash className="mr-2 h-4 w-4" /> {t("confirm.delete")}
-          </Button>
-        )}
-        <PaymentModal
-          ticket={ticket}
-          variant="renew"
-          plan={plansData.data.find((plan) => plan.label === ticket.label)}
-          product="TransChat"
-          onSuccess={() => {
-            router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
-          }}
-          periodSelector={(onPeriodChange) => (
-            <PeriodSelector onPeriodChange={onPeriodChange} />
+      <div className="mt-2 flex gap-2 justify-between">
+        <div className="flex gap-2">
+          {ticketExpired(ticket) && (
+            <Button
+              variant="destructive"
+              className=""
+              size="sm"
+              onClick={handleDeleteTicket}
+            >
+              <Trash className="mr-2 h-4 w-4" /> {t("confirm.delete")}
+            </Button>
           )}
-        >
-          <Button variant="default" className="" size="sm">
-            <RefreshCw className="mr-2 h-4 w-4" /> {t("payment.renew")}
-          </Button>
-        </PaymentModal>
+          <PaymentModal
+            ticket={ticket}
+            variant="renew"
+            plan={plansData.data.find((plan) => plan.label === ticket.label)}
+            product="TransChat"
+            onSuccess={() => {
+              router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
+            }}
+            periodSelector={(onPeriodChange) => (
+              <PeriodSelector onPeriodChange={onPeriodChange} />
+            )}
+          >
+            <Button variant="default" className="" size="sm">
+              <RefreshCw className="mr-2 h-4 w-4" /> {t("payment.renew")}
+            </Button>
+          </PaymentModal>
+        </div>
+
+        <div className="flex gap-2">
+          <SettingsModal>
+            <Button variant="outline" className="" size="sm">
+              <Settings className="mr-2 h-4 w-4" />{" "}
+              {t("product.common.settings")}
+            </Button>
+          </SettingsModal>
+        </div>
       </div>
 
       <hr className="mt-4" />

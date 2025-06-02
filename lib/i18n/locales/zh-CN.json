@@ -103,7 +103,8 @@
       "close": "关闭",
       "delete": "删除",
       "awaiting_binding": "待绑定...",
-      "remaining_quota": "翻译量剩余额度"
+      "remaining_quota": "翻译量剩余额度",
+      "settings": "设置"
     },
     "bot": {
       "translate": {
