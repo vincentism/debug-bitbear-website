@@ -34,7 +34,6 @@ import Loading from "./@loading";
 import PeriodSelector from "../checkout/@period";
 import { useTranslation } from "react-i18next";
 import SettingsModal from "./@settings";
-import { cn } from "@/lib/utils";
 
 export default function TicketDetailPage({
   params,
