@@ -223,11 +223,15 @@
       "result_placeholder": "翻译结果"
     },
     "groups": {
+      "unbind_group": "解绑群",
+      "bind_group": "绑定群",
+      "bound_groups": "绑定的群聊",
       "my_groups": "群管理",
       "relate_alert_1": "1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。",
       "relate_alert_2": "2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
     },
     "plans": {
+      "current_plan": "当前套餐",
       "plans": "套餐",
       "buy_title": "购买套餐",
       "purchase": "购买",
