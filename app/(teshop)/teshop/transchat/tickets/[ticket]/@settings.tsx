@@ -15,12 +15,18 @@ import { Settings, CheckCircle, XCircle } from "lucide-react";
 import { Label } from "@/src/ui/components/ui/label";
 import { Input } from "@/src/ui/components/ui/input";
 import { useToast } from "@/src/ui/components/ui/use-toast";
+import { useAxios } from "@/src/ui/utils/useAxios";
 
 interface SettingsModalProps {
   children?: React.ReactNode;
+  ticketId: number;
 }
 
-export default function SettingsModal({ children }: SettingsModalProps) {
+export default function SettingsModal({
+  children,
+  ticketId,
+}: SettingsModalProps) {
+  const axios = useAxios();
   const { t } = useTranslation();
   const { toast } = useToast();
   const [token, setToken] = useState("");
@@ -64,17 +70,29 @@ export default function SettingsModal({ children }: SettingsModalProps) {
     validateToken(value);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if ((isValid && token) || token === "") {
-      // 这里可以添加保存Token的逻辑
-      console.log("保存Token:", token);
       // 可以调用API保存Token
-
-      toast({
-        title: "Token已保存！",
-        variant: "success",
-        duration: 2000,
-      });
+      await axios()
+        .then((ax) =>
+          ax.patch(`/api/tickets/${ticketId}/update`, {
+            token: token,
+          })
+        )
+        .then(() => {
+          toast({
+            title: t("transchat.settings.bot_settings_saved"),
+            variant: "success",
+            duration: 2000,
+          });
+        })
+        .catch((error) => {
+          toast({
+            title: t("transchat.settings.bot_settings_update_failed"),
+            variant: "destructive",
+            duration: 2000,
+          });
+        });
     }
   };
 

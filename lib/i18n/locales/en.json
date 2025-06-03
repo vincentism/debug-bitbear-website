@@ -216,7 +216,9 @@
     "settings": {
       "bot_token": "Bot Token",
       "bot_token_placeholder": "Please enter the bot token",
-      "bot_token_validation": "The bot token can only contain letters, numbers, and colons"
+      "bot_token_validation": "The bot token can only contain letters, numbers, and colons",
+      "bot_settings_saved": "Settings saved! The bot will start!",
+      "bot_settings_update_failed": "Update settings failed!"
     },
     "menu": {
       "translate": "Translate",
