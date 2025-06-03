@@ -32,6 +32,7 @@ export default function SettingsModal({
   const [token, setToken] = useState("");
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
 
   // 机器人Token的正则表达式
   const botTokenRegex = /^[a-zA-Z0-9:]+$/;
@@ -75,7 +76,7 @@ export default function SettingsModal({
       // 可以调用API保存Token
       await axios()
         .then((ax) =>
-          ax.patch(`/api/tickets/${ticketId}/update`, {
+          ax.patch(`/api/trade/tickets/${ticketId}/update`, {
             token: token,
           })
         )
@@ -85,19 +86,13 @@ export default function SettingsModal({
             variant: "success",
             duration: 2000,
           });
-        })
-        .catch((error) => {
-          toast({
-            title: t("transchat.settings.bot_settings_update_failed"),
-            variant: "destructive",
-            duration: 2000,
-          });
+          setIsOpen(false); // 关闭Dialog窗口
         });
     }
   };
 
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         {children || (
           <Button variant="outline" size="sm">

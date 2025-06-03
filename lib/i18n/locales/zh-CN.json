@@ -214,7 +214,7 @@
   },
   "transchat": {
     "settings": {
-      "bot_token": "机器人Token",
+      "bot_token": "自定义机器人Token",
       "bot_token_placeholder": "请输入机器人Token",
       "bot_token_validation": "机器人Token只能包含字母、数字和冒号",
       "bot_settings_saved": "设置已保存！机器人将启动!",
