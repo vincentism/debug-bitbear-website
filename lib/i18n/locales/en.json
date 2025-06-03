@@ -270,7 +270,9 @@
         "translation_effect": "Translation effect",
         "unlimited_translation": "Unlimited translation",
         "no_ads": "No Ads",
-        "voice_translation": "Voice Translation"
+        "voice_translation": "Voice Translation",
+        "custom_bot": "Custom Bot",
+        "custom_bot_tip": "Create & customize your own bot from @BotFather"
       }
     }
   },

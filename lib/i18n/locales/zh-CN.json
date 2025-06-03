@@ -270,7 +270,9 @@
         "translation_effect": "翻译效果",
         "unlimited_translation": "无限翻译次数",
         "no_ads": "免广告",
-        "voice_translation": "语音翻译"
+        "voice_translation": "语音翻译",
+        "custom_bot": "自定义机器人",
+        "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人"
       }
     }
   },

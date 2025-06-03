@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/ui/components/ui/card";
-import { AlertCircle, Ban, Check, ChevronLeft, Star } from "lucide-react";
+import { AlertCircle, Ban, Check, ChevronLeft, Info, Star } from "lucide-react";
 import Loading from "./@loading";
 import { Badge } from "@/src/ui/components/ui/badge";
 
@@ -18,6 +18,11 @@ import { Button } from "@/src/ui/components/ui/button";
 import PeriodSelector from "./@period";
 import PaymentsAlert from "@/src/ui/components/payment/payments_alert";
 import { useTranslation } from "react-i18next";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/src/ui/components/ui/popover";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -134,6 +139,22 @@ export default function CheckoutPage() {
                   <Ban className="h-4 w-4 mr-2 text-red-500" />
                 )}
                 {t("transchat.plans.detail.voice_translation")}
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                {plan.features.custom_bot ? (
+                  <Check className="h-4 w-4 mr-2 text-green-500" />
+                ) : (
+                  <Ban className="h-4 w-4 mr-2 text-red-500" />
+                )}
+                {t("transchat.plans.detail.custom_bot")}
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.plans.detail.custom_bot_tip")}
+                  </PopoverContent>
+                </Popover>
               </li>
               {/*
               <li className="flex items-center text-gray-600 text-sm">
