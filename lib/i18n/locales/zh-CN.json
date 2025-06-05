@@ -103,7 +103,8 @@
       "close": "关闭",
       "delete": "删除",
       "awaiting_binding": "待绑定...",
-      "remaining_quota": "翻译量剩余额度"
+      "remaining_quota": "翻译量剩余额度",
+      "settings": "设置"
     },
     "bot": {
       "translate": {
@@ -202,7 +203,8 @@
     "total_alipay": "总计: ¥{{amount}}",
     "total_usdt": "总计: {{amount}} U",
     "total_usd": "总计: ${{amount}}",
-    "usdt_address_tip": "Tron(USDT)：(点击复制)",
+    "usdt_address_tip": "Tron(TRC20-USDT)：(点击复制)",
+    "ton_address_tip": "TON(USDT)Telegram地址：(点击复制)",
     "xlayer_address_tip": "以太坊/XLayer(USDT/USDC)：(点击复制)",
     "usdt_notice_1": "USDT支付请【精确到小数点】便于自动化完成购物流程。",
     "usdt_notice_2": "有效期30分钟，请在有效期内完成支付。",
@@ -211,6 +213,13 @@
     "submit_order": "提交订单"
   },
   "transchat": {
+    "settings": {
+      "bot_token": "自定义机器人Token",
+      "bot_token_placeholder": "请输入机器人Token",
+      "bot_token_validation": "机器人Token只能包含字母、数字和冒号",
+      "bot_settings_saved": "设置已保存！机器人将启动!",
+      "bot_settings_update_failed": "更新设置失败!"
+    },
     "menu": {
       "translate": "翻译",
       "groups": "群组",
@@ -222,11 +231,15 @@
       "result_placeholder": "翻译结果"
     },
     "groups": {
+      "unbind_group": "解绑",
+      "bind_group": "绑定群",
+      "bound_groups": "绑定的群聊",
       "my_groups": "群管理",
       "relate_alert_1": "1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。",
       "relate_alert_2": "2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
     },
     "plans": {
+      "current_plan": "当前套餐",
       "plans": "套餐",
       "buy_title": "购买套餐",
       "purchase": "购买",
@@ -257,7 +270,9 @@
         "translation_effect": "翻译效果",
         "unlimited_translation": "无限翻译次数",
         "no_ads": "免广告",
-        "voice_translation": "语音翻译"
+        "voice_translation": "语音翻译",
+        "custom_bot": "自定义机器人",
+        "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人"
       }
     }
   },

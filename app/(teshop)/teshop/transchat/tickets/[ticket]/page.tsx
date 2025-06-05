@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React from "react";
@@ -15,23 +16,31 @@ import {
   ChevronRight,
   Plus,
   RefreshCw,
+  Settings,
   Trash,
   Unlink,
 } from "lucide-react";
 import Link from "next/link";
 import ChoiceGroup from "./@choice_group";
-import { ticketExpired, usePurchasedTicketTargets } from "../checkout/@service";
+import {
+  ticketExpired,
+  ticketOwnSettings,
+  useTicketDetail,
+} from "../checkout/@service";
 import { PaymentModal, usePlans } from "@/src/ui/components/payment";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import Loading from "./@loading";
 import PeriodSelector from "../checkout/@period";
+import { useTranslation } from "react-i18next";
+import SettingsModal from "./@settings";
 
 export default function TicketDetailPage({
   params,
 }: {
   params: { ticket: number };
 }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const axios = useAxios();
 
@@ -44,9 +53,9 @@ export default function TicketDetailPage({
   const {
     ticket,
     isLoading,
-    error: httpError,
+    error: ticketHttpError,
     mutate,
-  } = usePurchasedTicketTargets(params.ticket);
+  } = useTicketDetail(params.ticket);
 
   if (isPlansLoading || isLoading) {
     return <Loading />;
@@ -129,7 +138,9 @@ export default function TicketDetailPage({
           <a onClick={() => router.back()} className="absolute left-4">
             <ChevronLeft className="h-6 w-6 inline" />
           </a>
-          <span className="inline-block ">当前套餐</span>
+          <span className="inline-block ">
+            {t("transchat.plans.current_plan")}
+          </span>
         </h1>
       </div>
       <Card className="mb-6 bg-gradient-to-br from-white to-gray-100 shadow-lg border border-gray-200">
@@ -139,52 +150,71 @@ export default function TicketDetailPage({
           </CardTitle>
           <CardDescription className="text-gray-600">
             <div>
-              到期时间: {ticket.expire}
+              {t("transchat.plans.expired_date", { date: ticket.expire })}
               <span className="ml-2 text-sm text-gray-700 font-medium">
-                已绑定群:{" "}
-                <span className="font-bold text-blue-600">
-                  {ticket.usage.used}
-                </span>
-                /<span className="text-gray-500">{ticket.usage.total}</span>
+                {t("transchat.plans.usage_info", {
+                  used: ticket.usage.used,
+                  total: ticket.usage.total,
+                })}
               </span>
             </div>
           </CardDescription>
         </CardHeader>
       </Card>
 
-      <div className="mt-2 flex gap-2">
-        {ticketExpired(ticket) && (
-          <Button
-            variant="destructive"
-            className=""
-            size="sm"
-            onClick={handleDeleteTicket}
-          >
-            <Trash className="mr-2 h-4 w-4" /> 删除
-          </Button>
-        )}
-        <PaymentModal
-          ticket={ticket}
-          variant="renew"
-          plan={plansData.data.find((plan) => plan.label === ticket.label)}
-          product="TransChat"
-          onSuccess={() => {
-            router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
-          }}
-          periodSelector={(onPeriodChange) => (
-            <PeriodSelector onPeriodChange={onPeriodChange} />
+      <div className="mt-2 flex gap-2 justify-between">
+        <div className="flex gap-2">
+          {ticketExpired(ticket) && (
+            <Button
+              variant="destructive"
+              className=""
+              size="sm"
+              onClick={handleDeleteTicket}
+            >
+              <Trash className="mr-1 h-4 w-4" /> {t("confirm.delete")}
+            </Button>
           )}
-        >
-          <Button variant="default" className="" size="sm">
-            <RefreshCw className="mr-2 h-4 w-4" /> 续费
-          </Button>
-        </PaymentModal>
+          <PaymentModal
+            ticket={ticket}
+            variant="renew"
+            plan={plansData.data.find((plan) => plan.label === ticket.label)}
+            product="TransChat"
+            onSuccess={() => {
+              router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
+            }}
+            periodSelector={(onPeriodChange) => (
+              <PeriodSelector onPeriodChange={onPeriodChange} />
+            )}
+          >
+            <Button variant="default" className="" size="sm">
+              <RefreshCw className="mr-1 h-4 w-4" /> {t("payment.renew")}
+            </Button>
+          </PaymentModal>
+        </div>
+
+        {ticketOwnSettings(ticket) && (
+          <div className={"flex gap-2"}>
+            <SettingsModal ticketId={ticket.id}>
+              <Button
+                variant="outline"
+                className=""
+                size="sm"
+                disabled={ticketExpired(ticket)}
+              >
+                <Settings className="mr-1 h-4 w-4" />
+                {t("product.common.settings")}
+              </Button>
+            </SettingsModal>
+          </div>
+        )}
       </div>
 
       <hr className="mt-4" />
 
       <div className="flex justify-between items-center mb-4 mt-2">
-        <h2 className="text-xl font-semibold">绑定的群聊</h2>
+        <h2 className="text-xl font-semibold">
+          {t("transchat.groups.bound_groups")}
+        </h2>
         <ChoiceGroup onChoice={handleChoice}>
           <Button
             disabled={ticketExpired(ticket)}
@@ -192,8 +222,8 @@ export default function TicketDetailPage({
             size="sm"
             onClick={() => {}}
           >
-            <Plus className="h-4 w-4 mr-2" />
-            绑定群
+            <Plus className="h-4 w-4 mr-1" />
+            {t("transchat.groups.bind_group")}
           </Button>
         </ChoiceGroup>
       </div>
@@ -224,7 +254,7 @@ export default function TicketDetailPage({
               onClick={() => handleUnbindTicket(plan.bind_target)}
             >
               <Unlink className="h-4 w-4 mr-2" />
-              退出
+              {t("transchat.groups.unbind_group")}
             </Button>
           </CardContent>
         </Card>

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { Suspense, useState } from "react";
@@ -149,7 +150,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
             <span className="inline-block truncate ">群设置</span>
           </h1>
         </div>
-        <div className="flex justify-between items-center mb-6">
+        <div>
           <div className="flex items-center">
             <img
               src={group.target.avatar}

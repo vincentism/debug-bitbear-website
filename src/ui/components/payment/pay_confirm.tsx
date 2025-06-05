@@ -35,6 +35,7 @@ import {
 } from "@/src/ui/components/ui/tabs";
 
 const usdtAddress = "TPNhjLrrqfYsQfF9ifW2DcP1dgNTajtNVy"; // trc20 usdt address
+const usdtTONAddress = "UQDpXSLpQ00bEU6xC3Qj1UEjIFJr7yGHGjN3DKtmG1REGaZd"; // TON usdt address(tg钱包地址)
 const xlayerAddress = "0xa541a6503741081c321eb702a1577afd8159ea77"; // xlayer usdt/usdc address
 
 interface PaymentModalProps {
@@ -280,6 +281,7 @@ export function PaymentModal({
                 <Tabs defaultValue="usdt" className="w-full">
                   <TabsList className="w-full">
                     <TabsTrigger value="usdt">Tron</TabsTrigger>
+                    <TabsTrigger value="ton">TON</TabsTrigger>
                     <TabsTrigger value="xlayer">Ethereum/XLayer</TabsTrigger>
                   </TabsList>
                   <TabsContent value="usdt">
@@ -291,6 +293,17 @@ export function PaymentModal({
                       onClick={() => handleCopyAddress(usdtAddress)}
                     >
                       {usdtAddress}
+                    </p>
+                  </TabsContent>
+                  <TabsContent value="ton">
+                    <p className="text-sm text-gray-600 mb-2">
+                      {t("payment_conform.ton_address_tip")}
+                    </p>
+                    <p
+                      className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
+                      onClick={() => handleCopyAddress(usdtTONAddress)}
+                    >
+                      {usdtTONAddress}
                     </p>
                   </TabsContent>
                   <TabsContent value="xlayer">
