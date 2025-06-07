@@ -165,7 +165,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
           </div>
         </div>
 
-        <div className="space-y-0">
+        <div className="space-y-0 mt-6">
           <div className="flex justify-between items-center px-4 py-2 bg-white rounded-t-lg shadow">
             <span className="text-sm font-medium text-gray-500">套餐</span>
             <span className="text-sm font-semibold">
