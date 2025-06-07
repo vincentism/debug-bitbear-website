@@ -277,7 +277,7 @@ export function PaymentModal({
           </div>
           {isSubmitting && paymentMethod === "usdt" && (
             <>
-              <div className="p-4 rounded-md border border-gray-200">
+              <div className="p-4 rounded-md border-4">
                 <Tabs defaultValue="usdt" className="w-full">
                   <TabsList className="w-full">
                     <TabsTrigger value="usdt">Tron</TabsTrigger>
