@@ -58,7 +58,7 @@ export default function ChoiceGroup({ onChoice, children }: ChoiceGroupProps) {
           <CardContent className="p-0">
             {unboundGroups?.length === 0 && (
               <div className="flex flex-col items-center justify-center h-full p-4 text-center">
-                <p className="text-red-500">请先在底部"群组"中添加群</p>
+                <p className="text-red-500">请先在底部「群组」中添加群</p>
               </div>
             )}
             {unboundGroups?.length > 0 && (
