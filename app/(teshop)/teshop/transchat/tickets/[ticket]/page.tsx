@@ -194,7 +194,7 @@ export default function TicketDetailPage({
 
         {ticketOwnSettings(ticket) && (
           <div className={"flex gap-2"}>
-            <SettingsModal ticketId={ticket.id}>
+            <SettingsModal ticket={ticket}>
               <Button
                 variant="outline"
                 className=""

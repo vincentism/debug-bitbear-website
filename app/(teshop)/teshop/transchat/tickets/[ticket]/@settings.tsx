@@ -16,20 +16,21 @@ import { Label } from "@/src/ui/components/ui/label";
 import { Input } from "@/src/ui/components/ui/input";
 import { useToast } from "@/src/ui/components/ui/use-toast";
 import { useAxios } from "@/src/ui/utils/useAxios";
+import { PurchasedTicketDetail } from "../checkout/@service";
 
 interface SettingsModalProps {
   children?: React.ReactNode;
-  ticketId: number;
+  ticket: PurchasedTicketDetail;
 }
 
 export default function SettingsModal({
   children,
-  ticketId,
+  ticket,
 }: SettingsModalProps) {
   const axios = useAxios();
   const { t } = useTranslation();
   const { toast } = useToast();
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(ticket.config?.settings?.token || "");
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -76,7 +77,7 @@ export default function SettingsModal({
       // 可以调用API保存Token
       await axios()
         .then((ax) =>
-          ax.patch(`/api/trade/tickets/${ticketId}/update`, {
+          ax.patch(`/api/trade/tickets/${ticket.id}/update`, {
             token: token,
           })
         )
@@ -139,15 +140,13 @@ export default function SettingsModal({
                 {errorMessage && (
                   <p className="text-sm text-red-500 mt-1">{errorMessage}</p>
                 )}
-                {/* 帮助信息 */}
-                {!token && (
-                  <p className="text-sm text-gray-500 mt-1">
-                    1. 请在 @BotFather 创建机器人并获取Token（设置 Group Privacy
-                    为Disable）
-                    <br />
-                    2. 清空后保存Token将下线该机器人
-                  </p>
-                )}
+
+                <p className="text-sm text-gray-500 mt-1">
+                  1. 请在 @BotFather 创建机器人并获取Token（设置 Group Privacy
+                  为Disable）
+                  <br />
+                  2. 清空后保存Token将下线该机器人
+                </p>
               </div>
             </div>
           </DialogDescription>
