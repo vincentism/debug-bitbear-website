@@ -77,7 +77,7 @@ export default function SettingsModal({
       // 可以调用API保存Token
       await axios()
         .then((ax) =>
-          ax.patch(`/api/trade/tickets/${ticket.id}/update`, {
+          ax.post(`/api/trade/tickets/${ticket.id}/update`, {
             token: token,
           })
         )
