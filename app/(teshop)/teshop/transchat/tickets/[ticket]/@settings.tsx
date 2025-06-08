@@ -142,12 +142,10 @@ export default function SettingsModal({
                 {/* 帮助信息 */}
                 {!token && (
                   <p className="text-sm text-gray-500 mt-1">
-                    1. 支持格式：Telegram Bot Token (123456:ABC-DEF...)
-                    <br />
-                    2. 请在 @BotFather 创建机器人并获取Token（设置 Group Privacy
+                    1. 请在 @BotFather 创建机器人并获取Token（设置 Group Privacy
                     为Disable）
                     <br />
-                    3. 清空后保存Token将下线该机器人
+                    2. 清空后保存Token将下线该机器人
                   </p>
                 )}
               </div>
