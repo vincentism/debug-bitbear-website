@@ -167,7 +167,8 @@
           "ms": "Malay",
           "ar": "Arabic",
           "hi": "Hindi",
-          "km": "Khmer"
+          "km": "Khmer",
+          "fa": "Persian"
         },
         "explanation": {
           "if": "if",
