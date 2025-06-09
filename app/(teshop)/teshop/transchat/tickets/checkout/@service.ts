@@ -17,6 +17,7 @@ export interface PurchasedTicket {
   usage: {
     total: number,
     used: number,
+    max_langs: number,
   },
   config: {
     plan: string,
