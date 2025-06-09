@@ -31,6 +31,7 @@ export interface Plan {
     quality: number;
     tts: boolean;
     custom_bot: boolean;
+    max_langs: number;
   };
 }
 

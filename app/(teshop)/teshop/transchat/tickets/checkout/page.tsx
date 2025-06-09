@@ -116,6 +116,19 @@ export default function CheckoutPage() {
               </li>
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
+                {t("transchat.plans.detail.max_langs")}: &nbsp;
+                {plan.features.max_langs}
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.plans.detail.max_langs_tip")}
+                  </PopoverContent>
+                </Popover>
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
                 {t("transchat.plans.detail.translation_effect")}: &nbsp;
                 {[...Array(plan.features.quality)].map((_, index) => (
                   <Star
