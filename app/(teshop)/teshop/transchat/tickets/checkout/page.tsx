@@ -23,6 +23,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/src/ui/components/ui/popover";
+import GoBack from "@/src/ui/components/navbar/GoBack";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -39,14 +40,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex items-center mb-6">
-        <h1 className="text-2xl font-bold w-full text-center">
-          <a onClick={() => router.back()} className="absolute left-4">
-            <ChevronLeft className="h-6 w-6 inline" />
-          </a>
-          <span className="inline">{t("transchat.plans.buy_title")}</span>
-        </h1>
-      </div>
+      <GoBack title={t("transchat.plans.buy_title")} />
 
       <PaymentsAlert />
 

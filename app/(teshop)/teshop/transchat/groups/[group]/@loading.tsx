@@ -12,6 +12,7 @@ export default function Loading() {
           <Skeleton className="h-8 w-32 inline-block" />
         </h1>
       </div>
+
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center">
           <Skeleton className="h-12 w-12 rounded-full" />

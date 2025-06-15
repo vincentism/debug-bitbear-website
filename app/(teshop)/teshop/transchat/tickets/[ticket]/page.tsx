@@ -34,6 +34,7 @@ import Loading from "./@loading";
 import PeriodSelector from "../checkout/@period";
 import { useTranslation } from "react-i18next";
 import SettingsModal from "./@settings";
+import GoBack from "@/src/ui/components/navbar/GoBack";
 
 export default function TicketDetailPage({
   params,
@@ -133,16 +134,8 @@ export default function TicketDetailPage({
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex items-center mb-6">
-        <h1 className="text-2xl font-bold w-full text-center">
-          <a onClick={() => router.back()} className="absolute left-4">
-            <ChevronLeft className="h-6 w-6 inline" />
-          </a>
-          <span className="inline-block ">
-            {t("transchat.plans.current_plan")}
-          </span>
-        </h1>
-      </div>
+      <GoBack title={t("transchat.plans.current_plan")} />
+
       <Card className="mb-6 bg-gradient-to-br from-white to-gray-100 shadow-lg border border-gray-200">
         <CardHeader className="bg-opacity-60 backdrop-filter backdrop-blur-sm">
           <CardTitle className="text-2xl font-bold text-gray-800">

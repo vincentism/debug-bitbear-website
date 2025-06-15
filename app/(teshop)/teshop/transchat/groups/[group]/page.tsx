@@ -13,6 +13,7 @@ import ChoiceTicket from "./@choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import ChoiceLang from "./@choice_lang";
 import { cn } from "@/lib/utils";
+import GoBack from "@/src/ui/components/navbar/GoBack";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: string } }) {
@@ -144,14 +145,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
   return (
     <div className="container mx-auto px-4 py-8">
       <Suspense fallback={<Loading />}>
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold w-full text-center">
-            <a onClick={() => router.back()} className="absolute left-4">
-              <ChevronLeft className="h-6 w-6 inline" />
-            </a>
-            <span className="inline-block truncate ">群设置</span>
-          </h1>
-        </div>
+        <GoBack title="群设置" />
         <div>
           <div className="flex items-center">
             <img
