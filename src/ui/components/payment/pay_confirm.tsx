@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -27,16 +28,76 @@ import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { Loader2 } from "lucide-react";
 import { Plan } from "./plan";
 import { useTranslation } from "react-i18next";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/src/ui/components/ui/tabs";
 
-const usdtAddress = "TPNhjLrrqfYsQfF9ifW2DcP1dgNTajtNVy"; // trc20 usdt address
-const usdtTONAddress = "UQDpXSLpQ00bEU6xC3Qj1UEjIFJr7yGHGjN3DKtmG1REGaZd"; // TON usdt address(tg钱包地址)
-const xlayerAddress = "0xa541a6503741081c321eb702a1577afd8159ea77"; // xlayer usdt/usdc address
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/src/ui/components/ui/select";
+
+type UsdtAddress = {
+  label: string;
+  address: string;
+  icon: string;
+};
+
+const usdtIcon = "/assets/cryptocurrency/tether.svg";
+
+const usdtNetworks: UsdtAddress[] = [
+  {
+    label: "Tron(TRC20)",
+    address: "TPNhjLrrqfYsQfF9ifW2DcP1dgNTajtNVy",
+    icon: "/assets/cryptocurrency/tron.svg",
+  },
+  {
+    label: "Ethereum",
+    address: "0xa541a6503741081c321eb702a1577afd8159ea77",
+    icon: "/assets/cryptocurrency/ethereum.svg",
+  },
+  {
+    label: "TON",
+    address: "UQAZaGkcyMVkcDhi1oWq0FdtXoNCcEke4VvpmSMib36C0acr",
+    icon: "/assets/cryptocurrency/ton.svg",
+  },
+  {
+    label: "X Layer",
+    address: "0xa541a6503741081c321eb702a1577afd8159ea77",
+    icon: "/assets/cryptocurrency/xlayer.svg",
+  },
+  {
+    label: "Arbitrum One",
+    address: "0xa541a6503741081c321eb702a1577afd8159ea77",
+    icon: "/assets/cryptocurrency/arbitrum-one.svg",
+  },
+  {
+    label: "Avalanche C-Chain",
+    address: "0xa541a6503741081c321eb702a1577afd8159ea77",
+    icon: "/assets/cryptocurrency/avalanche.svg",
+  },
+  {
+    label: "Optimism",
+    address: "0xa541a6503741081c321eb702a1577afd8159ea77",
+    icon: "/assets/cryptocurrency/optimism.svg",
+  },
+  {
+    label: "Polygon",
+    address: "0xa541a6503741081c321eb702a1577afd8159ea77",
+    icon: "/assets/cryptocurrency/polygon.svg",
+  },
+  {
+    label: "Solana",
+    address: "GbDCacPXudfooPqkC4k8C1rZuLdSED158F1ugAvUhJ62",
+    icon: "/assets/cryptocurrency/solana.svg",
+  },
+  {
+    label: "OKT Chain",
+    address: "0xa541a6503741081c321eb702a1577afd8159ea77",
+    icon: "/assets/cryptocurrency/xlayer.svg",
+  },
+];
 
 interface PaymentModalProps {
   product: string;
@@ -72,6 +133,7 @@ export function PaymentModal({
   const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [usdtNetwork, setUsdtNetwork] = useState<UsdtAddress>(usdtNetworks[0]);
 
   const open = useRef(false);
   const intervalId = useRef(null);
@@ -216,11 +278,15 @@ export function PaymentModal({
             {t("payment_conform.description")}
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-2 text-sm">
+        <div className="grid gap-4 text-sm">
           <Card className="w-full shadow-md">
             <CardHeader>
-              <CardTitle>{plan.name}</CardTitle>
-              <CardDescription>Plan</CardDescription>
+              <CardTitle>
+                {plan.name}
+                <span className="text-sm font-normal ml-2 text-gray-500">
+                  Plan
+                </span>
+              </CardTitle>
             </CardHeader>
           </Card>
 
@@ -245,6 +311,11 @@ export function PaymentModal({
                   <RadioGroupItem value="usdt" id="usdt" />
                   <Label htmlFor="usdt">
                     {t("payment_conform.usdt_label")}
+                    <img
+                      src={usdtIcon}
+                      alt="usdt"
+                      className="w-5 h-5 ml-1 inline mb-1"
+                    />
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
@@ -278,46 +349,48 @@ export function PaymentModal({
           {isSubmitting && paymentMethod === "usdt" && (
             <>
               <div className="p-4 rounded-md border-4">
-                <Tabs defaultValue="usdt" className="w-full">
-                  <TabsList className="w-full">
-                    <TabsTrigger value="usdt">Tron</TabsTrigger>
-                    <TabsTrigger value="ton">TON</TabsTrigger>
-                    <TabsTrigger value="xlayer">Ethereum/XLayer</TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="usdt">
-                    <p className="text-sm text-gray-600 mb-2">
-                      {t("payment_conform.usdt_address_tip")}
-                    </p>
-                    <p
-                      className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
-                      onClick={() => handleCopyAddress(usdtAddress)}
-                    >
-                      {usdtAddress}
-                    </p>
-                  </TabsContent>
-                  <TabsContent value="ton">
-                    <p className="text-sm text-gray-600 mb-2">
-                      {t("payment_conform.ton_address_tip")}
-                    </p>
-                    <p
-                      className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
-                      onClick={() => handleCopyAddress(usdtTONAddress)}
-                    >
-                      {usdtTONAddress}
-                    </p>
-                  </TabsContent>
-                  <TabsContent value="xlayer">
-                    <p className="text-sm text-gray-600 mb-2">
-                      {t("payment_conform.xlayer_address_tip")}
-                    </p>
-                    <p
-                      className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
-                      onClick={() => handleCopyAddress(xlayerAddress)}
-                    >
-                      {xlayerAddress}
-                    </p>
-                  </TabsContent>
-                </Tabs>
+                <div className="text-sm font-bold text-gray-600 mb-2">
+                  选择USDT网络地址:
+                </div>
+                <Select
+                  defaultValue={usdtNetwork.label}
+                  onValueChange={(value) =>
+                    setUsdtNetwork(usdtNetworks.find((n) => n.label === value))
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="选择网络" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {usdtNetworks.map((network) => (
+                        <SelectItem key={network.label} value={network.label}>
+                          <div className="flex items-center space-x-2">
+                            <img
+                              src={network.icon}
+                              alt={network.label}
+                              className="w-4 h-4"
+                            />
+                            <span className="text-sm ml-2 text-gray-600">
+                              {network.label}
+                            </span>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                <div className="mt-2">
+                  <p className="text-sm text-gray-600 mb-2 ">
+                    {t("payment_conform.network_address_tip")}
+                  </p>
+                  <p
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
+                    onClick={() => handleCopyAddress(usdtNetwork.address)}
+                  >
+                    {usdtNetwork.address}
+                  </p>
+                </div>
               </div>
               <div className="text-[12px] text-red-600 bg-red-100 p-2 rounded-md border border-red-300 shadow-sm">
                 {t("payment_conform.usdt_notice_1")}
