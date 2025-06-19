@@ -23,7 +23,13 @@ export interface PurchasedTicket {
     plan: string,
     platform: string,
     settings: {
-      token: string,
+      bot_token?: string,
+      translator?: {
+        provider: string,
+        config: {
+          secret_key: string,
+        }
+      }
     } | null
   }
 }
