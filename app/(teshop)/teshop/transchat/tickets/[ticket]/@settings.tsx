@@ -78,7 +78,7 @@ export default function SettingsModal({
       await axios()
         .then((ax) =>
           ax.post(`/api/trade/tickets/${ticket.id}/update`, {
-            token: token,
+            bot_token: token,
           })
         )
         .then(() => {
