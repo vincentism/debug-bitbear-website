@@ -30,7 +30,7 @@ export default function SettingsModal({
   const axios = useAxios();
   const { t } = useTranslation();
   const { toast } = useToast();
-  const [token, setToken] = useState(ticket.config?.settings?.token || "");
+  const [token, setToken] = useState(ticket.config?.settings?.bot_token || "");
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -78,7 +78,7 @@ export default function SettingsModal({
       await axios()
         .then((ax) =>
           ax.post(`/api/trade/tickets/${ticket.id}/update`, {
-            token: token,
+            bot_token: token,
           })
         )
         .then(() => {
