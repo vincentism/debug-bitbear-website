@@ -24,6 +24,15 @@
       "usdt_payment_success": "USDT支付请求已提交，由于区块链网络的原因，可能需要等待一段时间才能完成支付。"
     }
   },
+  "feedback": {
+    "success": "反馈已提交，感谢你的反馈！",
+    "title": "反馈",
+    "description": "告诉我们你的想法，需求，建议，或者任何问题。",
+    "submit": "提交",
+    "placeholder": "请输入你的内容",
+    "cancel": "取消",
+    "submitting": "提交中..."
+  },
   "unit": "¥",
   "session": {
     "login": "登录",
@@ -85,6 +94,7 @@
     "discord": "Discord"
   },
   "product": {
+    "more_products": "更多产品",
     "common": {
       "monthly": "月付",
       "annually": "年付",
@@ -98,7 +108,8 @@
       "close": "关闭",
       "delete": "删除",
       "awaiting_binding": "待绑定...",
-      "remaining_quota": "翻译量剩余额度"
+      "remaining_quota": "翻译量剩余额度",
+      "settings": "设置"
     },
     "bot": {
       "translate": {
@@ -161,7 +172,8 @@
           "ms": "马来语",
           "ar": "阿拉伯语",
           "hi": "印地语",
-          "km": "高棉语"
+          "km": "高棉语",
+          "fa": "波斯语"
         },
         "explanation": {
           "if": "如果是",
@@ -207,12 +219,12 @@
     "description": "请选择支付方式并完成付款",
     "select_payment_method": "选择支付方式：",
     "lemonsqueezy_label": "信用卡/Paypal/Apple Pay/支付宝/微信",
-    "usdt_label": "USDT (TRC20)",
+    "usdt_label": "数字货币(USDT)",
     "alipay_label": "支付宝 (PC端)",
     "total_alipay": "总计: ¥{{amount}}",
     "total_usdt": "总计: {{amount}} U",
     "total_usd": "总计: ${{amount}}",
-    "usdt_address_tip": "USDT(TRC20)钱包地址：(点击复制)",
+    "network_address_tip": "网络地址：(点击复制)",
     "usdt_notice_1": "USDT支付请【精确到小数点】便于自动化完成购物流程。",
     "usdt_notice_2": "有效期30分钟，请在有效期内完成支付。",
     "order_expire_time": "订单有效期：{{time}}",
@@ -220,6 +232,13 @@
     "submit_order": "提交订单"
   },
   "transchat": {
+    "settings": {
+      "bot_token": "自定义机器人Token",
+      "bot_token_placeholder": "请输入机器人Token",
+      "bot_token_validation": "机器人Token只能包含字母、数字和冒号",
+      "bot_settings_saved": "设置已保存！如设置TOKEN,机器人将启动!",
+      "bot_settings_update_failed": "更新设置失败!"
+    },
     "menu": {
       "translate": "翻译",
       "groups": "群组",
@@ -231,11 +250,15 @@
       "result_placeholder": "翻译结果"
     },
     "groups": {
+      "unbind_group": "解绑",
+      "bind_group": "绑定群",
+      "bound_groups": "绑定的群聊",
       "my_groups": "群管理",
       "relate_alert_1": "1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。",
       "relate_alert_2": "2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
     },
     "plans": {
+      "current_plan": "当前套餐",
       "plans": "套餐",
       "buy_title": "购买套餐",
       "purchase": "购买",
@@ -263,10 +286,14 @@
         "model_name_gpt41": "GPT4.1",
         "model_name_normal": "快速模型",
         "bound_groups_number": "可绑定群组数",
+        "max_langs": "支持语言对数",
+        "max_langs_tip": "翻译规则的数量，例「中/英」「英/中」为2对",
         "translation_effect": "翻译效果",
         "unlimited_translation": "无限翻译次数",
         "no_ads": "免广告",
-        "voice_translation": "语音翻译"
+        "voice_translation": "语音翻译",
+        "custom_bot": "自定义机器人",
+        "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人"
       }
     }
   },

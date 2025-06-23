@@ -42,6 +42,10 @@ export default function ChoiceGroup({ onChoice, children }: ChoiceGroupProps) {
     setIsOpen(open);
   };
 
+  const unboundGroups = groups?.targets.filter(
+    (target) => !target.related_ticket_id
+  );
+
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChoice}>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -52,10 +56,14 @@ export default function ChoiceGroup({ onChoice, children }: ChoiceGroupProps) {
         </DialogHeader>
         <Card className="w-full max-w-md mx-auto">
           <CardContent className="p-0">
-            <ScrollArea className="h-[300px]">
-              {groups?.targets
-                .filter((target) => !target.related_ticket_id)
-                .map((target, index) => (
+            {unboundGroups?.length === 0 && (
+              <div className="flex flex-col items-center justify-center h-full p-4 text-center">
+                <p className="text-red-500">请先在底部「群组」中添加群</p>
+              </div>
+            )}
+            {unboundGroups?.length > 0 && (
+              <ScrollArea className="h-[300px]">
+                {unboundGroups.map((target, index) => (
                   <div
                     key={target.id}
                     className={`flex items-center justify-between p-2 cursor-pointer hover:bg-gray-100 transition-colors border-b border-gray-200`}
@@ -90,7 +98,8 @@ export default function ChoiceGroup({ onChoice, children }: ChoiceGroupProps) {
                     </div>
                   </div>
                 ))}
-            </ScrollArea>
+              </ScrollArea>
+            )}
             <div className="p-4">
               <Button
                 className="w-full"

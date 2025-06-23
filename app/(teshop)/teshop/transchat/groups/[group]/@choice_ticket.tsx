@@ -12,10 +12,7 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import {
-  ticketExpired,
-  usePurchasedTickets,
-} from "../../tickets/checkout/@service";
+import { ticketExpired, useTickets } from "../../tickets/checkout/@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 
 interface ChoiceGroupProps {
@@ -24,7 +21,7 @@ interface ChoiceGroupProps {
 }
 
 export default function ChoiceTicket({ onChoice, children }: ChoiceGroupProps) {
-  const { tickets, isLoading, error: httpError } = usePurchasedTickets();
+  const { tickets, isLoading, error: httpError } = useTickets();
   const [selectedTicket, setSelectedTicket] = useState<number>(-1);
 
   if (isLoading) {

@@ -20,7 +20,7 @@ i18n
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
     // lng: "zh",
-    fallbackLng: "en",
+    fallbackLng: "zh",
     resources: {
       zh: { translation: require("./locales/zh-CN.json") },
       en: { translation: require("./locales/en.json") },

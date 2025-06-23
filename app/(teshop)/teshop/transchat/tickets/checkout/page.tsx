@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/ui/components/ui/card";
-import { AlertCircle, Ban, Check, ChevronLeft, Star } from "lucide-react";
+import { AlertCircle, Ban, Check, ChevronLeft, Info, Star } from "lucide-react";
 import Loading from "./@loading";
 import { Badge } from "@/src/ui/components/ui/badge";
 
@@ -18,6 +18,12 @@ import { Button } from "@/src/ui/components/ui/button";
 import PeriodSelector from "./@period";
 import PaymentsAlert from "@/src/ui/components/payment/payments_alert";
 import { useTranslation } from "react-i18next";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/src/ui/components/ui/popover";
+import GoBack from "@/src/ui/components/navbar/GoBack";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -34,14 +40,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex items-center mb-6">
-        <h1 className="text-2xl font-bold w-full text-center">
-          <a onClick={() => router.back()} className="absolute left-4">
-            <ChevronLeft className="h-6 w-6 inline" />
-          </a>
-          <span className="inline">{t("transchat.plans.buy_title")}</span>
-        </h1>
-      </div>
+      <GoBack title={t("transchat.plans.buy_title")} />
 
       <PaymentsAlert />
 
@@ -83,7 +82,7 @@ export default function CheckoutPage() {
                 {t("transchat.plans.year")}
                 <Badge className="!normal-case ml-1" variant="outline">
                   <span className="text-[10px] text-green-600 font-semibold">
-                    -20%OFF
+                    -17%OFF
                   </span>
                 </Badge>
               </span>
@@ -111,6 +110,19 @@ export default function CheckoutPage() {
               </li>
               <li className="flex items-center text-gray-600 text-sm">
                 <Check className="h-4 w-4 mr-2 text-green-500" />
+                {t("transchat.plans.detail.max_langs")}: &nbsp;
+                {plan.features.max_langs}
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.plans.detail.max_langs_tip")}
+                  </PopoverContent>
+                </Popover>
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                <Check className="h-4 w-4 mr-2 text-green-500" />
                 {t("transchat.plans.detail.translation_effect")}: &nbsp;
                 {[...Array(plan.features.quality)].map((_, index) => (
                   <Star
@@ -134,6 +146,22 @@ export default function CheckoutPage() {
                   <Ban className="h-4 w-4 mr-2 text-red-500" />
                 )}
                 {t("transchat.plans.detail.voice_translation")}
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
+                {plan.features.custom_bot ? (
+                  <Check className="h-4 w-4 mr-2 text-green-500" />
+                ) : (
+                  <Ban className="h-4 w-4 mr-2 text-red-500" />
+                )}
+                {t("transchat.plans.detail.custom_bot")}
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.plans.detail.custom_bot_tip")}
+                  </PopoverContent>
+                </Popover>
               </li>
               {/*
               <li className="flex items-center text-gray-600 text-sm">

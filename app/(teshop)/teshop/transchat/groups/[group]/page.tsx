@@ -1,9 +1,10 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { Suspense, useState } from "react";
 import Loading from "./@loading";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Unlink, Link as LinkIcon } from "lucide-react";
+import { ChevronLeft, Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
 import { UpdateTargetConfig, useTargetDetail } from "./@service";
@@ -12,6 +13,7 @@ import ChoiceTicket from "./@choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import ChoiceLang from "./@choice_lang";
 import { cn } from "@/src/lib/utils";
+import GoBack from "@/src/ui/components/navbar/GoBack";
 
 // group 是 group id
 export default function GroupPage({ params }: { params: { group: string } }) {
@@ -138,18 +140,13 @@ export default function GroupPage({ params }: { params: { group: string } }) {
     }
   };
 
+  const maxLangs = group.ticket?.usage.max_langs || 2;
+
   return (
     <div className="container mx-auto px-4 py-8">
       <Suspense fallback={<Loading />}>
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold w-full text-center">
-            <a onClick={() => router.back()} className="absolute left-4">
-              <ChevronLeft className="h-6 w-6 inline" />
-            </a>
-            <span className="inline-block truncate ">群设置</span>
-          </h1>
-        </div>
-        <div className="flex justify-between items-center mb-6">
+        <GoBack title="群设置" />
+        <div>
           <div className="flex items-center">
             <img
               src={group.target.avatar}
@@ -164,7 +161,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
           </div>
         </div>
 
-        <div className="space-y-0">
+        <div className="space-y-0 mt-6">
           <div className="flex justify-between items-center px-4 py-2 bg-white rounded-t-lg shadow">
             <span className="text-sm font-medium text-gray-500">套餐</span>
             <span className="text-sm font-semibold">
@@ -236,10 +233,40 @@ export default function GroupPage({ params }: { params: { group: string } }) {
           <div className="flex justify-between items-center p-1 bg-white rounded-b-lg shadow"></div>
         </div>
 
-        <h5 className="text-sm mt-6 ml-2">语言配置</h5>
+        <h5 className="text-sm mt-6 ml-2">
+          <div className="flex justify-between items-center mt-2">
+            <span>
+              语言配置({langTargets.length}/{maxLangs})
+            </span>
+            <Button
+              disabled={langTargets.length >= maxLangs}
+              variant="outline"
+              size="xs"
+              className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
+              onClick={() => {
+                if (langTargets.length >= maxLangs) {
+                  toast({
+                    title: "已达到最大语言对数限制",
+                    description: `当前套餐最多支持 ${maxLangs} 对语言`,
+                    variant: "destructive",
+                  });
+                  return;
+                }
+                langTargets.push({
+                  source: "zh",
+                  target: "en",
+                });
+                handleUpdateConfig(group.target.config.enabled, langTargets);
+              }}
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              添加规则
+            </Button>
+          </div>
+        </h5>
         <ul className="space-y-0 mt-2">
           {langTargets.map((lang, index) => (
-            <li key={lang.target}>
+            <li key={lang.target} className="relative group">
               <ChoiceLang
                 index={index}
                 targetId={group.target.id}
@@ -252,13 +279,28 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                   langTargets[index].source = source;
                   langTargets[index].target = target;
                   handleUpdateConfig(group.target.config.enabled, langTargets);
-                  // mutate();
                 }}
                 className={cn(
                   index === 0 ? "rounded-t-lg" : "",
                   index === langTargets.length - 1 ? "rounded-b-lg" : ""
                 )}
-              ></ChoiceLang>
+              />
+              {index >= 2 && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 transition-opacity"
+                  onClick={() => {
+                    langTargets.splice(index, 1);
+                    handleUpdateConfig(
+                      group.target.config.enabled,
+                      langTargets
+                    );
+                  }}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              )}
             </li>
           ))}
         </ul>
@@ -268,7 +310,9 @@ export default function GroupPage({ params }: { params: { group: string } }) {
             variant="destructive"
             className="w-full justify-center text-center"
             onClick={() => {
-              handleDeleteTarget(group.target.id);
+              if (confirm("确定要删除该群组吗？此操作不可撤销。")) {
+                handleDeleteTarget(group.target.id);
+              }
             }}
           >
             <span>删除群</span>

@@ -24,7 +24,16 @@
       "usdt_payment_success": "The USDT payment request has been submitted. Due to the nature of the blockchain network, it may take some time to complete the payment."
     }
   },
-  "unit": "¥",
+  "feedback": {
+    "success": "Feedback submitted, thank you for your feedback!",
+    "title": "Feedback",
+    "description": "Tell us your thoughts, needs, suggestions, or any questions.",
+    "submit": "Submit",
+    "placeholder": "Please enter your content",
+    "cancel": "Cancel",
+    "submitting": "Submitting..."
+  },
+  "unit": "$",
   "session": {
     "login": "Login",
     "logout": "Logout",
@@ -85,6 +94,7 @@
     "discord": "Discord"
   },
   "product": {
+    "more_products": "More products",
     "common": {
       "monthly": "Monthly",
       "annually": "Annually",
@@ -98,7 +108,8 @@
       "close": "Close",
       "delete": "Delete",
       "awaiting_binding": "Awaiting binding...",
-      "remaining_quota": "Remaining Quota"
+      "remaining_quota": "Remaining Quota",
+      "settings": "Settings"
     },
     "bot": {
       "translate": {
@@ -161,7 +172,8 @@
           "ms": "Malay",
           "ar": "Arabic",
           "hi": "Hindi",
-          "km": "Khmer"
+          "km": "Khmer",
+          "fa": "Persian"
         },
         "explanation": {
           "if": "if",
@@ -207,12 +219,12 @@
     "description": "Please select a payment method and complete the payment",
     "select_payment_method": "Select payment method:",
     "lemonsqueezy_label": "Credit Card/Paypal/Apple Pay/Alipay/WeChat",
-    "usdt_label": "USDT (TRC20)",
+    "usdt_label": "Crypto(USDT)",
     "alipay_label": "Alipay (PC)",
     "total_alipay": "Total: ¥{{amount}}",
     "total_usdt": "Total: {{amount}} U",
     "total_usd": "Total: ${{amount}}",
-    "usdt_address_tip": "USDT(TRC20) wallet address: (click to copy)",
+    "network_address_tip": "Network address: (click to copy)",
     "usdt_notice_1": "For USDT payment, please use the exact amount (to the decimal) for automated processing.",
     "usdt_notice_2": "Valid for 30 minutes, please complete the payment within the validity period.",
     "order_expire_time": "Order valid until: {{time}}",
@@ -220,6 +232,13 @@
     "submit_order": "Submit Order"
   },
   "transchat": {
+    "settings": {
+      "bot_token": "Custom Bot Token",
+      "bot_token_placeholder": "Please enter the bot token",
+      "bot_token_validation": "The bot token can only contain letters, numbers, and colons",
+      "bot_settings_saved": "Settings saved! If you set the TOKEN, the bot will start!",
+      "bot_settings_update_failed": "Update settings failed!"
+    },
     "menu": {
       "translate": "Translate",
       "groups": "Groups",
@@ -231,11 +250,15 @@
       "result_placeholder": "Translation result"
     },
     "groups": {
+      "unbind_group": "Unbind",
+      "bind_group": "Bind Group",
+      "bound_groups": "Bound Groups",
       "my_groups": "Group Management",
       "relate_alert_1": "1️⃣ When there is no response (usually on PC), try manually adding the bot to the group.",
       "relate_alert_2": "2️⃣ If your group does not appear below, try removing the bot from the group and adding it back in."
     },
     "plans": {
+      "current_plan": "Current Plan",
       "plans": "Plans",
       "buy_title": "Purchase a Plan",
       "purchase": "Purchase",
@@ -263,10 +286,14 @@
         "model_name_gpt41": "GPT4.1",
         "model_name_normal": "Quick Model",
         "bound_groups_number": "Bound groups(Number)",
+        "max_langs": "Max languages",
+        "max_langs_tip": "Translation rules, e.g. \"zh/en\" \"en/zh\" is 2 pairs",
         "translation_effect": "Translation effect",
         "unlimited_translation": "Unlimited translation",
         "no_ads": "No Ads",
-        "voice_translation": "Voice Translation"
+        "voice_translation": "Voice Translation",
+        "custom_bot": "Custom Bot",
+        "custom_bot_tip": "Create & customize your own bot from @BotFather"
       }
     }
   },

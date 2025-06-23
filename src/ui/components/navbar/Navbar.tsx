@@ -69,7 +69,7 @@ export default async function Navbar({ params: { lang } }) {
                 </Link>
               ))}
 
-              <LoginButton />
+              {/* <LoginButton /> */}
             </div>
           </div>
         </nav>

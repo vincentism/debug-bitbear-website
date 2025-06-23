@@ -36,7 +36,7 @@ export default function PeriodSelector({
             <div className="flex items-center space-x-2">
               <Badge className="!normal-case mb-4" variant="outline">
                 <span className="text-[10px] text-green-600 font-semibold">
-                  -20%OFF
+                  -17%OFF
                 </span>
               </Badge>
             </div>
