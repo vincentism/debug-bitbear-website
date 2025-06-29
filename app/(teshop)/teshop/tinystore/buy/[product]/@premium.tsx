@@ -163,19 +163,6 @@ export default function TelegramPremium() {
             <Button
               type="submit"
               className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
-              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                const user = window.Telegram.WebApp.initDataUnsafe.user;
-                if (
-                  user?.username === form.getValues("username") &&
-                  user?.is_premium
-                ) {
-                  toast({
-                    title: "提示",
-                    description: "您已开通 Premium，无法重复续订。",
-                  });
-                  e.preventDefault();
-                }
-              }}
             >
               提交
             </Button>
