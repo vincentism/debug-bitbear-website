@@ -385,7 +385,7 @@ export function PaymentModal({
                     {t("payment_conform.network_address_tip")}
                   </p>
                   <p
-                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md"
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md text-gray-600"
                     onClick={() => handleCopyAddress(usdtNetwork.address)}
                   >
                     {usdtNetwork.address}
