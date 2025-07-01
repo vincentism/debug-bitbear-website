@@ -134,9 +134,9 @@ export default function TelegramPremium() {
                     </FormControl>
                     <FormDescription className="text-gray-300">
                       请输入自己或他人 Telegram 用户名
-                      <span className="block text-red-500">
+                      {/* <span className="block text-red-500">
                         如果您或他人已开通 Premium，无法重复续订。
-                      </span>
+                      </span> */}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
