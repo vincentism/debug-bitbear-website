@@ -59,6 +59,8 @@
     "react-router-dom": "^6.11.2",
     "react-use": "^17.4.0",
     "recoil": "^0.7.7",
+    "remark": "^15.0.1",
+    "remark-html": "^16.0.1",
     "swr": "^2.1.5",
     "tailwind-merge": "^2.2.2",
     "tailwindcss-animate": "^1.0.7",
