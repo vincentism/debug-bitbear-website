@@ -239,7 +239,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
               语言配置({langTargets.length}/{maxLangs})
             </span>
             <Button
-              disabled={langTargets.length >= maxLangs}
+              // disabled={langTargets.length >= maxLangs}
               variant="outline"
               size="xs"
               className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
@@ -247,7 +247,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                 if (langTargets.length >= maxLangs) {
                   toast({
                     title: "已达到最大语言对数限制",
-                    description: `当前套餐最多支持 ${maxLangs} 对语言`,
+                    description: `当前套餐最多支持 ${maxLangs} 对语言，更多规则请升级套餐或联系我们升级套餐`,
                     variant: "destructive",
                   });
                   return;
