@@ -301,12 +301,12 @@ export function PaymentModal({
               }
             >
               <div className="flex flex-col space-y-4">
-                <div className="flex items-center space-x-2">
+                {/* <div className="flex items-center space-x-2">
                   <RadioGroupItem value="lemonsqueezy" id="lemonsqueezy" />
                   <Label htmlFor="lemonsqueezy">
                     {t("payment_conform.lemonsqueezy_label")}
                   </Label>
-                </div>
+                 </div> */}
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="usdt" id="usdt" />
                   <Label htmlFor="usdt">
