@@ -26,10 +26,10 @@ import { toast } from "@/src/ui/components/ui/use-toast";
 
 type Period = "biannually" | "annually" | "quarterly";
 
-type Props = {
-  params: {
-    product: string;
-  };
+const periodMap = {
+  annually: "一年",
+  biannually: "六个月",
+  quarterly: "三个月",
 };
 
 const formSchema = z.object({
@@ -63,21 +63,23 @@ export default function TelegramPremium() {
     console.log("httpError", httpError, isLoading);
     return <div>Loading...</div>;
   }
-  const plan = plans?.data.find((p) => p.label === "premium");
+
+  // 转成map
+  const premium = plans?.data.filter((plan) => plan.label === "premium")[0];
+
+  const plan: Record<string, any> = Object.fromEntries(
+    premium.sku.map((item) => [item.label, item])
+  );
+
   const displayPlans =
-    plan?.sku.map((sku) => ({
-      name:
-        sku.label === "annually"
-          ? "一年"
-          : sku.label === "biannually"
-          ? "六个月"
-          : "三个月",
-      key: sku.label,
-      ...sku,
+    premium.sku.map((p) => ({
+      name: periodMap[p.label],
+      key: p.label,
+      ...p,
     })) || [];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // console.log(values);
+    // console.info("values: ", values);
   }
 
   const referralId = GetReferralId();
