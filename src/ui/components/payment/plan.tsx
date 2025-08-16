@@ -6,26 +6,12 @@ export interface Plan {
   label: string;
   name: string;
   description: string;
-  monthly: {
+  sku: {
+    label: string;
     rmb: number;
     usd: number;
     variant_id: number;
-  };
-  annually: {
-    rmb: number;
-    usd: number;
-    variant_id: number;
-  };
-  quarterly?: {
-    rmb: number;
-    usd: number;
-    variant_id: number;
-  };
-  biannually?: {
-    rmb: number;
-    usd: number;
-    variant_id: number;
-  };
+  }[];
   features: {
     max_group: number;
     quality: number;

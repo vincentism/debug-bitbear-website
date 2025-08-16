@@ -63,12 +63,18 @@ export default function TelegramPremium() {
     console.log("httpError", httpError, isLoading);
     return <div>Loading...</div>;
   }
-  const plan = plans?.data.filter((plan) => plan.label === "premium")[0];
-  const displayPlans = [
-    { name: "一年", key: "annually", ...plan.annually },
-    { name: "六个月", key: "biannually", ...plan.biannually },
-    { name: "三个月", key: "quarterly", ...plan.quarterly },
-  ];
+  const plan = plans?.data.find((p) => p.label === "premium");
+  const displayPlans =
+    plan?.sku.map((sku) => ({
+      name:
+        sku.label === "annually"
+          ? "一年"
+          : sku.label === "biannually"
+          ? "六个月"
+          : "三个月",
+      key: sku.label,
+      ...sku,
+    })) || [];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     // console.log(values);
@@ -76,19 +82,19 @@ export default function TelegramPremium() {
 
   const referralId = GetReferralId();
 
-  const PeriodSelector = ({ onPeriodChange }) => {
-    const [period, setPeriod] = useState<Period>("annually");
+  const PeriodSelector = ({ onSkuChange }) => {
+    const [sku, setSku] = useState<Period>("annually");
 
     useEffect(() => {
-      onPeriodChange(period);
-    }, [period]);
+      onSkuChange(sku);
+    }, [sku]);
 
     return (
       <div className="space-y-4">
         <span>选择周期：</span>
         <RadioGroup
-          value={period}
-          onValueChange={(value) => setPeriod(value as Period)}
+          value={sku}
+          onValueChange={(value) => setSku(value as Period)}
         >
           <div className="space-y-2">
             {displayPlans.map((plan) => (
@@ -141,13 +147,13 @@ export default function TelegramPremium() {
           <PaymentModal
             plan={plan}
             variant="new"
-            defaultPeriod="annually"
+            defaultSku="annually"
             product="TinyTelegramStore"
             onSuccess={() => {
               router.push(`/teshop/tinystore/buy`);
             }}
-            periodSelector={(onPeriodChange) => (
-              <PeriodSelector onPeriodChange={onPeriodChange} />
+            skuSelector={(onSkuChange) => (
+              <PeriodSelector onSkuChange={onSkuChange} />
             )}
             extraFields={{
               username: form.getValues("username"),
