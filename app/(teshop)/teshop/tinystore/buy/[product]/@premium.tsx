@@ -65,9 +65,9 @@ export default function TelegramPremium() {
   }
   const plan = plans?.data.filter((plan) => plan.label === "premium")[0];
   const displayPlans = [
-    { name: "一年", ...plan.annually },
-    { name: "六个月", ...plan.biannually },
-    { name: "三个月", ...plan.quarterly },
+    { name: "一年", key: "annually", ...plan.annually },
+    { name: "六个月", key: "biannually", ...plan.biannually },
+    { name: "三个月", key: "quarterly", ...plan.quarterly },
   ];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -91,18 +91,12 @@ export default function TelegramPremium() {
           onValueChange={(value) => setPeriod(value as Period)}
         >
           <div className="space-y-2">
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="annually" id="annually" />
-              <Label htmlFor="annually">一年</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="biannually" id="biannually" />
-              <Label htmlFor="biannually">六个月</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="quarterly" id="quarterly" />
-              <Label htmlFor="quarterly">三个月</Label>
-            </div>
+            {displayPlans.map((plan) => (
+              <div key={plan.key} className="flex items-center space-x-2">
+                <RadioGroupItem value={plan.key} id={plan.key} />
+                <Label htmlFor={plan.key}>{plan.name}</Label>
+              </div>
+            ))}
           </div>
         </RadioGroup>
       </div>
