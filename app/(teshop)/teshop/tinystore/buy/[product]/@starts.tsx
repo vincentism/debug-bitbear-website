@@ -25,7 +25,7 @@ import { GetReferralId } from "@/src/ui/components/product/referral";
 import { toast } from "@/src/ui/components/ui/use-toast";
 
 type QuantityType = "qty500" | "qty5000" | "qty50000";
-const QuantityName = {
+const quantityName = {
   qty500: "500 Stars",
   qty5000: "5000 Stars",
   qty50000: "50000 Stars",
@@ -62,10 +62,10 @@ export default function TelegramStars() {
     console.log("httpError", httpError, isLoading);
     return <div>Loading...</div>;
   }
-  const plan = plans?.data.find((p) => p.label === "stars");
+  const stars = plans?.data.find((p) => p.label === "stars");
   const displayPlans =
-    plan?.sku.map((sku) => ({
-      name: QuantityName[sku.label as QuantityType],
+    stars?.sku.map((sku) => ({
+      name: quantityName[sku.label as QuantityType],
       key: sku.label,
       ...sku,
     })) || [];
@@ -123,7 +123,7 @@ export default function TelegramStars() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <PaymentModal
-            plan={plan}
+            plan={stars}
             defaultSku="qty5000"
             variant="new"
             product="TinyTelegramStore"

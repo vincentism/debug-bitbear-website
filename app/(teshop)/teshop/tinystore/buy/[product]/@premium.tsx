@@ -65,7 +65,7 @@ export default function TelegramPremium() {
   }
 
   // 转成map
-  const premium = plans?.data.filter((plan) => plan.label === "premium")[0];
+  const premium = plans?.data.find((plan) => plan.label === "premium");
 
   const plan: Record<string, any> = Object.fromEntries(
     premium.sku.map((item) => [item.label, item])
@@ -147,7 +147,7 @@ export default function TelegramPremium() {
             </div>
           </Card>
           <PaymentModal
-            plan={plan}
+            plan={premium}
             variant="new"
             defaultSku="annually"
             product="TinyTelegramStore"
