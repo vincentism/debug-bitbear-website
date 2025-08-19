@@ -24,7 +24,12 @@ import { useForm } from "react-hook-form";
 import { GetReferralId } from "@/src/ui/components/product/referral";
 import { toast } from "@/src/ui/components/ui/use-toast";
 
-type QuantityType = "qty50" | "qty500" | "qty5000";
+type QuantityType = "qty500" | "qty5000" | "qty50000";
+const QuantityName = {
+  qty500: "500 Stars",
+  qty5000: "5000 Stars",
+  qty50000: "50000 Stars",
+};
 
 const formSchema = z.object({
   username: z
@@ -60,12 +65,7 @@ export default function TelegramStars() {
   const plan = plans?.data.find((p) => p.label === "stars");
   const displayPlans =
     plan?.sku.map((sku) => ({
-      name:
-        sku.label === "qty5000"
-          ? "5000 Stars"
-          : sku.label === "qty500"
-          ? "500 Stars"
-          : "50 Stars",
+      name: QuantityName[sku.label as QuantityType],
       key: sku.label,
       ...sku,
     })) || [];
@@ -106,35 +106,22 @@ export default function TelegramStars() {
   return (
     <div className="p-4 max-w-md mx-auto ">
       <h2 className="text-2xl font-bold text-center mb-4">Telegram Stars</h2>
-      {/* 用户名输入框 */}
+      <div className="space-y-4">
+        <Card className="p-4 space-y-2 bg-gray-800 border-none text-sm mb-4">
+          {displayPlans.map((plan) => (
+            <div
+              key={plan.variant_id}
+              className="flex justify-between text-gray-300"
+            >
+              <span>{plan.name}</span>
+              <span>${plan.usd}</span>
+            </div>
+          ))}
+        </Card>
+      </div>
+
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <Card className="p-4 space-y-3 bg-gray-800 border-none">
-            <div className="space-y-2">
-              <FormField
-                control={form.control}
-                name="username"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-gray-300">用户名</FormLabel>
-                    <FormControl>
-                      <Input
-                        id="username"
-                        placeholder="Telegram 用户名"
-                        className="rounded-lg border-input/50 bg-background"
-                        type="text"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription className="text-gray-300">
-                      请输入自己或他人 Telegram 用户名
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-          </Card>
           <PaymentModal
             plan={plan}
             defaultSku="qty5000"
@@ -155,23 +142,9 @@ export default function TelegramStars() {
               type="submit"
               className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
             >
-              提交
+              购买星星🌟
             </Button>
           </PaymentModal>
-
-          <div className="space-y-4">
-            <Card className="p-4 space-y-2 bg-gray-800 border-none text-sm">
-              {displayPlans.map((plan) => (
-                <div
-                  key={plan.variant_id}
-                  className="flex justify-between text-gray-300"
-                >
-                  <span>{plan.name}</span>
-                  <span>${plan.usd}</span>
-                </div>
-              ))}
-            </Card>
-          </div>
         </form>
       </Form>
     </div>

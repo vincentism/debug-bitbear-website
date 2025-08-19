@@ -282,12 +282,7 @@ export function PaymentModal({
         <div className="grid gap-4 text-sm">
           <Card className="w-full shadow-md">
             <CardHeader>
-              <CardTitle>
-                {plan.name}
-                <span className="text-sm font-normal ml-2 text-gray-500">
-                  Plan
-                </span>
-              </CardTitle>
+              <CardTitle>{plan.name}</CardTitle>
             </CardHeader>
           </Card>
 
