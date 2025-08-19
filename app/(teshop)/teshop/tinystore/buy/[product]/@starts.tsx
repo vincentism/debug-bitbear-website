@@ -137,8 +137,8 @@ export default function TelegramStars() {
           </Card>
           <PaymentModal
             plan={plan}
-            variant="new"
             defaultSku="qty5000"
+            variant="new"
             product="TinyTelegramStore"
             onSuccess={() => {
               router.push(`/teshop/tinystore/buy`);

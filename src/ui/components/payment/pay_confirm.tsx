@@ -137,6 +137,7 @@ export function PaymentModal({
 
   const open = useRef(false);
   const intervalId = useRef(null);
+  const skuDetail = plan.sku.find((s) => s.label === sku);
 
   useEffect(() => {
     setIsSubmitting(false);
@@ -147,7 +148,7 @@ export function PaymentModal({
     if (paymentMethod !== "usdt") {
       return;
     }
-    const actualAmount = plan[sku].usd;
+    const actualAmount = skuDetail.usd;
     axios().then((ax) =>
       ax
         .post<Result<{ amount: string; expired_at: number }>>(
@@ -331,7 +332,7 @@ export function PaymentModal({
             {paymentMethod === "alipay" ? (
               <span className="text-sm font-bold">
                 {t("payment_conform.total_alipay", {
-                  amount: plan[sku].rmb,
+                  amount: skuDetail.rmb,
                 })}
               </span>
             ) : paymentMethod === "usdt" ? (
@@ -342,7 +343,7 @@ export function PaymentModal({
               </div>
             ) : (
               <span className="text-sm font-bold">
-                {t("payment_conform.total_usd", { amount: plan[sku].usd })}
+                {t("payment_conform.total_usd", { amount: skuDetail.usd })}
               </span>
             )}
           </div>
