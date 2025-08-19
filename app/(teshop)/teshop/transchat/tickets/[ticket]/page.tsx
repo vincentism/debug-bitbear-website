@@ -27,7 +27,11 @@ import {
   ticketOwnSettings,
   useTicketDetail,
 } from "../checkout/@service";
-import { PaymentModal, usePlans } from "@/src/ui/components/payment";
+import {
+  convertPlan,
+  PaymentModal,
+  usePlans,
+} from "@/src/ui/components/payment";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import Loading from "./@loading";
@@ -170,12 +174,14 @@ export default function TicketDetailPage({
           <PaymentModal
             ticket={ticket}
             variant="renew"
-            plan={plansData.data.find((plan) => plan.label === ticket.label)}
+            plan={convertPlan(
+              plansData.data.find((plan) => plan.label === ticket.label)
+            )}
             product="TransChat"
             onSuccess={() => {
               router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
             }}
-            periodSelector={(onPeriodChange) => (
+            skuSelector={(onPeriodChange) => (
               <PeriodSelector onPeriodChange={onPeriodChange} />
             )}
           >

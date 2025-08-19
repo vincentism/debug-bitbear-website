@@ -13,7 +13,12 @@ import { AlertCircle, Ban, Check, ChevronLeft, Info, Star } from "lucide-react";
 import Loading from "./@loading";
 import { Badge } from "@/src/ui/components/ui/badge";
 
-import { PaymentModal, usePlans } from "@/src/ui/components/payment";
+import {
+  convertPlan,
+  PaymentModal,
+  Plan,
+  usePlans,
+} from "@/src/ui/components/payment";
 import { Button } from "@/src/ui/components/ui/button";
 import PeriodSelector from "./@period";
 import PaymentsAlert from "@/src/ui/components/payment/payments_alert";
@@ -176,13 +181,13 @@ export default function CheckoutPage() {
           </CardContent>
           <CardFooter>
             <PaymentModal
-              plan={plan}
+              plan={convertPlan(plan)}
               variant="new"
               product="TransChat"
               onSuccess={() => {
                 router.push(`/teshop/transchat/tickets`);
               }}
-              periodSelector={(onPeriodChange) => (
+              skuSelector={(onPeriodChange) => (
                 <PeriodSelector onPeriodChange={onPeriodChange} />
               )}
             >

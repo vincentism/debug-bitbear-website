@@ -2,16 +2,47 @@
 import { useAxios, Result } from "@/src/ui/utils/useAxios";
 import useSWR from "swr";
 
-export interface Plan {
-  label: string;
-  name: string;
-  description: string;
+// 目前仅适用于 TransChat的购买流程，后续应该改造成下面的通用格式输出
+interface basesku {
+  rmb: number;
+  usd: number;
+  variant_id: number;
+}
+interface _legend_sku {
+  monthly: basesku;
+  annually: basesku;
+  quarterly?: basesku;
+  biannually?: basesku;
+}
+
+export const convertPlan = (plan: Plan) => {
+  const monthly = {
+    label: "monthly",
+    ...plan.monthly,
+  };
+  const annually = {
+    label: "annually",
+    ...plan.annually,
+  };
+  return {
+    ...plan,
+    sku: [monthly, annually],
+  };
+};
+
+interface sku {
   sku: {
     label: string;
     rmb: number;
     usd: number;
     variant_id: number;
   }[];
+}
+
+export interface Plan extends sku, _legend_sku {
+  label: string;
+  name: string;
+  description: string;
   features: {
     max_group: number;
     quality: number;
