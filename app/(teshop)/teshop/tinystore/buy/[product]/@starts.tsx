@@ -77,7 +77,7 @@ export default function TelegramStars() {
   const referralId = GetReferralId();
 
   const QuantitySelector = ({ onSkuChange }) => {
-    const [sku, setSku] = useState<QuantityType>("qty5000");
+    const [sku, setSku] = useState<QuantityType>("qty500");
 
     useEffect(() => {
       onSkuChange(sku);
@@ -124,7 +124,7 @@ export default function TelegramStars() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <PaymentModal
             plan={stars}
-            defaultSku="qty5000"
+            defaultSku="qty500"
             variant="new"
             product="TinyTelegramStore"
             onSuccess={() => {
