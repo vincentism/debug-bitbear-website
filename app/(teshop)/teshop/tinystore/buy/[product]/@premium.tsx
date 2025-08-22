@@ -26,10 +26,10 @@ import { toast } from "@/src/ui/components/ui/use-toast";
 
 type Period = "biannually" | "annually" | "quarterly";
 
-type Props = {
-  params: {
-    product: string;
-  };
+const periodMap = {
+  annually: "一年",
+  biannually: "六个月",
+  quarterly: "三个月",
 };
 
 const formSchema = z.object({
@@ -63,32 +63,40 @@ export default function TelegramPremium() {
     console.log("httpError", httpError, isLoading);
     return <div>Loading...</div>;
   }
-  const plan = plans?.data.filter((plan) => plan.label === "premium")[0];
-  const displayPlans = [
-    { name: "一年", key: "annually", ...plan.annually },
-    { name: "六个月", key: "biannually", ...plan.biannually },
-    { name: "三个月", key: "quarterly", ...plan.quarterly },
-  ];
+
+  // 转成map
+  const premium = plans?.data.find((plan) => plan.label === "premium");
+
+  const plan: Record<string, any> = Object.fromEntries(
+    premium.sku.map((item) => [item.label, item])
+  );
+
+  const displayPlans =
+    premium.sku.map((p) => ({
+      name: periodMap[p.label],
+      key: p.label,
+      ...p,
+    })) || [];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // console.log(values);
+    // console.info("values: ", values);
   }
 
   const referralId = GetReferralId();
 
-  const PeriodSelector = ({ onPeriodChange }) => {
-    const [period, setPeriod] = useState<Period>("annually");
+  const PeriodSelector = ({ onSkuChange }) => {
+    const [sku, setSku] = useState<Period>("annually");
 
     useEffect(() => {
-      onPeriodChange(period);
-    }, [period]);
+      onSkuChange(sku);
+    }, [sku]);
 
     return (
       <div className="space-y-4">
         <span>选择周期：</span>
         <RadioGroup
-          value={period}
-          onValueChange={(value) => setPeriod(value as Period)}
+          value={sku}
+          onValueChange={(value) => setSku(value as Period)}
         >
           <div className="space-y-2">
             {displayPlans.map((plan) => (
@@ -139,15 +147,15 @@ export default function TelegramPremium() {
             </div>
           </Card>
           <PaymentModal
-            plan={plan}
+            plan={premium}
             variant="new"
-            defaultPeriod="annually"
+            defaultSku="annually"
             product="TinyTelegramStore"
             onSuccess={() => {
               router.push(`/teshop/tinystore/buy`);
             }}
-            periodSelector={(onPeriodChange) => (
-              <PeriodSelector onPeriodChange={onPeriodChange} />
+            skuSelector={(onSkuChange) => (
+              <PeriodSelector onSkuChange={onSkuChange} />
             )}
             extraFields={{
               username: form.getValues("username"),

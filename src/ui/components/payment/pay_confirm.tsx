@@ -104,10 +104,10 @@ interface PaymentModalProps {
   variant: "new" | "renew";
   ticket?: PurchasedTicketDetail; // for renew
   plan: Plan;
-  defaultPeriod?: string;
+  defaultSku?: string;
   children: React.ReactNode;
   onSuccess: () => void; // 支付完成后
-  periodSelector: (onPeriodChange: (period: string) => void) => React.ReactNode;
+  skuSelector: (onSkuChange: (sku: string) => void) => React.ReactNode;
   extraFields?: Record<string, any>; // 额外要提交到后端的数据
 }
 
@@ -116,19 +116,19 @@ export function PaymentModal({
   ticket,
   variant,
   plan,
-  defaultPeriod,
+  defaultSku,
   children,
   onSuccess,
-  periodSelector,
+  skuSelector,
   extraFields,
 }: PaymentModalProps) {
   const { t } = useTranslation();
   const axios = useAxios();
   const { toast } = useToast();
-  const [period, setPeriod] = useState<string>(defaultPeriod || "monthly");
+  const [sku, setSku] = useState<string>(defaultSku || "monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
-  >("lemonsqueezy");
+  >("usdt");
   const [uniquifier, setUniquifier] = useState<string>("");
   const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
@@ -137,6 +137,7 @@ export function PaymentModal({
 
   const open = useRef(false);
   const intervalId = useRef(null);
+  const skuDetail = plan.sku.find((s) => s.label === sku);
 
   useEffect(() => {
     setIsSubmitting(false);
@@ -147,7 +148,7 @@ export function PaymentModal({
     if (paymentMethod !== "usdt") {
       return;
     }
-    const actualAmount = plan[period].usd;
+    const actualAmount = skuDetail.usd;
     axios().then((ax) =>
       ax
         .post<Result<{ amount: string; expired_at: number }>>(
@@ -162,12 +163,12 @@ export function PaymentModal({
           setExpiredAt(res.data.data.expired_at);
         })
     );
-  }, [paymentMethod, period]);
+  }, [paymentMethod, sku]);
 
   const submitOrder = (
     plan: Plan,
     paymentMethod: "usdt" | "lemonsqueezy" | "alipay",
-    period: string // monthly or annually or some other
+    sku: string // monthly or annually or some other
   ) => {
     const url =
       variant === "new"
@@ -176,7 +177,7 @@ export function PaymentModal({
     const params = {
       product: product,
       plan: plan.label,
-      period: period,
+      period: sku,
       payment_method: paymentMethod,
       uniquifier: paymentMethod === "usdt" ? uniquifier : undefined,
       extra_fields: extraFields,
@@ -233,9 +234,9 @@ export function PaymentModal({
   };
 
   async function handleSubmitOrder() {
-    console.log("submit order.. ", plan, paymentMethod, period);
+    console.log("submit order.. ", plan, paymentMethod, sku);
     try {
-      const { data } = await submitOrder(plan, paymentMethod, period);
+      const { data } = await submitOrder(plan, paymentMethod, sku);
       if (paymentMethod === "usdt") {
         //
       }
@@ -281,16 +282,11 @@ export function PaymentModal({
         <div className="grid gap-4 text-sm">
           <Card className="w-full shadow-md">
             <CardHeader>
-              <CardTitle>
-                {plan.name}
-                <span className="text-sm font-normal ml-2 text-gray-500">
-                  Plan
-                </span>
-              </CardTitle>
+              <CardTitle>{plan.name}</CardTitle>
             </CardHeader>
           </Card>
 
-          {periodSelector((p) => setPeriod(p))}
+          {skuSelector((sku) => setSku(sku))}
 
           <div className="flex flex-col space-y-2">
             <span>{t("payment_conform.select_payment_method")}</span>
@@ -331,7 +327,7 @@ export function PaymentModal({
             {paymentMethod === "alipay" ? (
               <span className="text-sm font-bold">
                 {t("payment_conform.total_alipay", {
-                  amount: plan[period].rmb,
+                  amount: skuDetail.rmb,
                 })}
               </span>
             ) : paymentMethod === "usdt" ? (
@@ -342,7 +338,7 @@ export function PaymentModal({
               </div>
             ) : (
               <span className="text-sm font-bold">
-                {t("payment_conform.total_usd", { amount: plan[period].usd })}
+                {t("payment_conform.total_usd", { amount: skuDetail.usd })}
               </span>
             )}
           </div>
