@@ -42,6 +42,9 @@ export default function CheckoutPage() {
   if (isLoading || !plans) {
     return <Loading />;
   }
+  const filteredPlans = plans.data.filter((plan) => {
+    return plan.label !== "normal";
+  });
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -49,7 +52,7 @@ export default function CheckoutPage() {
 
       <PaymentsAlert />
 
-      {plans.data.map((plan) => (
+      {filteredPlans.map((plan) => (
         <Card key={plan.label} className="mt-4 relative">
           {plan.label === "openai" && (
             <Badge className="absolute top-2 right-2 bg-green-500 text-white">
