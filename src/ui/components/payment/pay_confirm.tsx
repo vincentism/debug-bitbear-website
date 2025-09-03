@@ -128,7 +128,7 @@ export function PaymentModal({
   const [sku, setSku] = useState<string>(defaultSku || "monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
-  >("usdt");
+  >("alipay");
   const [uniquifier, setUniquifier] = useState<string>("");
   const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
