@@ -79,7 +79,7 @@
     "delete": "Delete",
     "unbind": "Unbind",
     "no_group": "You have not linked any group chat yet. Click the \"Add groups\" button in the upper right corner to add a new group chat.",
-    "add_group": "Add groups",
+    "add_group": "Add bot to group chat",
     "refresh_group": "Refresh groups"
   },
   "platform": {

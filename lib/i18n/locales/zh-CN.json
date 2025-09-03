@@ -79,7 +79,7 @@
     "delete": "删除",
     "unbind": "解除绑定",
     "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
-    "add_group": "添加群",
+    "add_group": "添加机器人到群组",
     "refresh_group": "刷新群组"
   },
   "platform": {
