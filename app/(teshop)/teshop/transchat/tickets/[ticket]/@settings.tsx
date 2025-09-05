@@ -99,7 +99,7 @@ export default function SettingsModal({
     if (telegramBotTokenRegex.test(value)) {
       setIsValid(true);
       setErrorMessage("");
-    } else if (value.includes(":")) {
+    } else {
       // 如果包含冒号但格式不正确
       setIsValid(false);
       setErrorMessage("Token格式不正确，应为：BOT_ID:BOT_TOKEN");
@@ -113,32 +113,13 @@ export default function SettingsModal({
   };
 
   const handleSave = async () => {
-    if ((isValid && token) || token === "") {
-      // 可以调用API保存Token
-      await axios()
-        .then((ax) =>
-          ax.post(`/api/trade/tickets/${ticket.id}/update`, {
-            bot_token: token,
-          })
-        )
-        .then(() => {
-          toast({
-            title: t("transchat.settings.bot_settings_saved"),
-            variant: "success",
-            duration: 2000,
-          });
-          setIsOpen(false); // 关闭Dialog窗口
-        });
-    }
-  };
-
-  const handleSaveTranslator = async () => {
     try {
       // 若未选择 provider，则视为关闭自定义翻译器
       const payload: any =
         translatorProvider === ""
           ? { translator: null }
           : {
+              bot_token: token,
               translator: {
                 provider: translatorProvider,
                 config: (() => {
@@ -163,7 +144,7 @@ export default function SettingsModal({
         )
         .then(() => {
           toast({
-            title: "翻译器设置已保存",
+            title: t("transchat.settings.bot_settings_saved"),
             variant: "success",
             duration: 2000,
           });
@@ -354,7 +335,7 @@ export default function SettingsModal({
                     </div>
                   </CardContent>
                   <CardFooter className="justify-end">
-                    <Button onClick={handleSaveTranslator} size="sm">
+                    <Button onClick={handleSave} size="sm">
                       保存
                     </Button>
                   </CardFooter>
