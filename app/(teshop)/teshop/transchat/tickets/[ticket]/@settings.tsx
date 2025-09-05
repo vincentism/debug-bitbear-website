@@ -17,6 +17,28 @@ import { Input } from "@/src/ui/components/ui/input";
 import { useToast } from "@/src/ui/components/ui/use-toast";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { PurchasedTicketDetail } from "../checkout/@service";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/src/ui/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/src/ui/components/ui/select";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/src/ui/components/ui/card";
+import { Textarea } from "@/src/ui/components/ui/textarea";
 
 interface SettingsModalProps {
   children?: React.ReactNode;
@@ -35,8 +57,26 @@ export default function SettingsModal({
   const [errorMessage, setErrorMessage] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
-  // 机器人Token的正则表达式
-  const botTokenRegex = /^[a-zA-Z0-9:]+$/;
+  // Translator 配置
+  const initialTranslator: any =
+    (ticket as any)?.config?.settings?.translator || null;
+  const [translatorProvider, setTranslatorProvider] = useState<string>(
+    initialTranslator?.provider || "-"
+  );
+  const [translatorKey, setTranslatorKey] = useState<string>(
+    initialTranslator?.config?.key ||
+      initialTranslator?.config?.secret_key ||
+      ""
+  );
+  const [translatorPrompt, setTranslatorPrompt] = useState<string>(
+    initialTranslator?.config?.prompt || ""
+  );
+  const [translatorModel, setTranslatorModel] = useState<string>(
+    initialTranslator?.config?.model || ""
+  );
+  const [translatorBaseURL, setTranslatorBaseURL] = useState<string>(
+    initialTranslator?.config?.base_url || ""
+  );
 
   // Telegram Bot Token的更精确正则表达式（格式：数字:字母数字字符）
   const telegramBotTokenRegex = /^\d+:[a-zA-Z0-9_-]{35}$/;
@@ -49,7 +89,7 @@ export default function SettingsModal({
     }
 
     // 基本格式验证
-    if (!botTokenRegex.test(value)) {
+    if (!telegramBotTokenRegex.test(value)) {
       setIsValid(false);
       setErrorMessage(t("transchat.settings.bot_token_validation"));
       return;
@@ -92,6 +132,48 @@ export default function SettingsModal({
     }
   };
 
+  const handleSaveTranslator = async () => {
+    try {
+      // 若未选择 provider，则视为关闭自定义翻译器
+      const payload: any =
+        translatorProvider === ""
+          ? { translator: null }
+          : {
+              translator: {
+                provider: translatorProvider,
+                config: (() => {
+                  const cfg: any = { key: translatorKey };
+                  if (translatorPrompt) cfg.prompt = translatorPrompt;
+                  if (translatorModel) cfg.model = translatorModel;
+                  if (translatorBaseURL) cfg.base_url = translatorBaseURL;
+                  return cfg;
+                })(),
+              },
+            };
+
+      // 简单校验
+      if (payload.translator && !payload.translator.config.key) {
+        toast({ title: "请填写翻译器密钥", variant: "destructive" });
+        return;
+      }
+
+      await axios()
+        .then((ax) =>
+          ax.post(`/api/trade/tickets/${ticket.id}/update`, payload)
+        )
+        .then(() => {
+          toast({
+            title: "翻译器设置已保存",
+            variant: "success",
+            duration: 2000,
+          });
+          setIsOpen(false);
+        });
+    } catch (e) {
+      // ignore
+    }
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
@@ -101,65 +183,186 @@ export default function SettingsModal({
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="sm:max-w-[720px] max-h-[85%] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("product.common.settings")}</DialogTitle>
           <DialogDescription>
-            <div className="space-y-4">
-              <div className="space-y-2 text-left">
-                <Label htmlFor="token" className="text-left">
-                  {t("transchat.settings.bot_token")}
-                </Label>
-                <div className="relative">
-                  <Input
-                    id="token"
-                    value={token}
-                    onChange={handleTokenChange}
-                    placeholder={t("transchat.settings.bot_token_placeholder")}
-                    maxLength={255}
-                    className={`text-left pr-10 ${
-                      isValid === false
-                        ? "border-red-500 focus:border-red-500"
-                        : isValid === true
-                        ? "border-green-500 focus:border-green-500"
-                        : ""
-                    }`}
-                  />
-                  {/* 验证状态图标 */}
-                  {isValid !== null && (
-                    <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                      {isValid ? (
-                        <CheckCircle className="h-4 w-4 text-green-500" />
-                      ) : (
-                        <XCircle className="h-4 w-4 text-red-500" />
+            <Tabs defaultValue="bot" className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="bot">自定义机器人</TabsTrigger>
+                <TabsTrigger value="translator">自定义翻译器</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="bot">
+                <Card className="mt-2">
+                  <CardHeader>
+                    <CardTitle></CardTitle>
+                    <CardDescription>
+                      绑定你的机器人 Token 以启用自定义机器人功能。
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2 text-left">
+                      <Label htmlFor="token" className="text-left">
+                        {t("transchat.settings.bot_token")}
+                      </Label>
+                      <div className="relative">
+                        <Input
+                          id="token"
+                          value={token}
+                          onChange={handleTokenChange}
+                          placeholder={t(
+                            "transchat.settings.bot_token_placeholder"
+                          )}
+                          maxLength={255}
+                          className={`text-left pr-10 ${
+                            isValid === false
+                              ? "border-red-500 focus:border-red-500"
+                              : isValid === true
+                              ? "border-green-500 focus:border-green-500"
+                              : ""
+                          }`}
+                        />
+                        {isValid !== null && (
+                          <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+                            {isValid ? (
+                              <CheckCircle className="h-4 w-4 text-green-500" />
+                            ) : (
+                              <XCircle className="h-4 w-4 text-red-500" />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                      {errorMessage && (
+                        <p className="text-sm text-red-500 mt-1">
+                          {errorMessage}
+                        </p>
+                      )}
+                      <p className="text-xs text-muted-foreground mt-1 leading-6">
+                        1. 在 Telegram 中通过 @BotFather 创建机器人，设置 Allow
+                        Groups 为 Enabled，Group Privacy 为 Disabled。
+                        <br />
+                        2. 删除 Token 将下线该机器人。
+                      </p>
+                    </div>
+                  </CardContent>
+                  <CardFooter className="justify-end">
+                    <Button
+                      onClick={handleSave}
+                      className="disabled:opacity-50"
+                      size="sm"
+                    >
+                      保存
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="translator">
+                <Card className="mt-2">
+                  <CardHeader>
+                    <CardTitle></CardTitle>
+                    <CardDescription>
+                      配置自定义翻译服务。留空为关闭，使用系统默认翻译。
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4 text-left">
+                      <div className="space-y-2">
+                        <Label className="text-left">提供商</Label>
+                        <Select
+                          value={translatorProvider}
+                          onValueChange={setTranslatorProvider}
+                        >
+                          <SelectTrigger className="w-full">
+                            <SelectValue placeholder="选择翻译器（留空为关闭）" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="-">
+                              默认（关闭自定义翻译器）
+                            </SelectItem>
+                            <SelectItem value="custom_openai">
+                              OpenAI 协议
+                            </SelectItem>
+                            <SelectItem value="custom_google">
+                              Google 翻译
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <p className="text-xs text-muted-foreground">
+                          OpenAI 协议需填写 Base URL 与模型；Google 只需密钥。
+                        </p>
+                      </div>
+
+                      {translatorProvider && translatorProvider !== "-" && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-1 md:col-span-2">
+                            <Label htmlFor="translator-key">密钥</Label>
+                            <Input
+                              id="translator-key"
+                              value={translatorKey}
+                              onChange={(e) => setTranslatorKey(e.target.value)}
+                              placeholder="OpenAI协议密钥 / Google Cloud API Key"
+                            />
+                          </div>
+                          {translatorProvider === "custom_openai" && (
+                            <>
+                              <div className="space-y-1">
+                                <Label htmlFor="translator-model">
+                                  模型代码
+                                </Label>
+                                <Input
+                                  id="translator-model"
+                                  value={translatorModel}
+                                  onChange={(e) =>
+                                    setTranslatorModel(e.target.value)
+                                  }
+                                  placeholder="可选，如 gpt-4o-mini / gemini-1.5"
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="translator-baseurl">
+                                  Base URL
+                                </Label>
+                                <Input
+                                  id="translator-baseurl"
+                                  value={translatorBaseURL}
+                                  onChange={(e) =>
+                                    setTranslatorBaseURL(e.target.value)
+                                  }
+                                  placeholder="可选，如 https://api.x.ai/v1"
+                                />
+                              </div>
+                              <div className="space-y-1 md:col-span-2">
+                                <Label htmlFor="translator-prompt">
+                                  提示词
+                                </Label>
+                                <Textarea
+                                  id="translator-prompt"
+                                  value={translatorPrompt}
+                                  onChange={(e) =>
+                                    setTranslatorPrompt(e.target.value)
+                                  }
+                                  placeholder="可选，系统提示词"
+                                  rows={3}
+                                />
+                              </div>
+                            </>
+                          )}
+                        </div>
                       )}
                     </div>
-                  )}
-                </div>
-                {/* 错误信息显示 */}
-                {errorMessage && (
-                  <p className="text-sm text-red-500 mt-1">{errorMessage}</p>
-                )}
-
-                <p className="text-sm text-gray-500 mt-1">
-                  1. 请在 @BotFather 创建机器人并获取Token（设置 Group Privacy
-                  为Disable）
-                  <br />
-                  2. 清空后保存Token将下线该机器人
-                </p>
-              </div>
-            </div>
+                  </CardContent>
+                  <CardFooter className="justify-end">
+                    <Button onClick={handleSaveTranslator} size="sm">
+                      保存
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </TabsContent>
+            </Tabs>
           </DialogDescription>
         </DialogHeader>
-        <div className="py-4 flex justify-end space-x-2">
-          <Button
-            onClick={handleSave}
-            // disabled={!isValid || !token}
-            className="disabled:opacity-50"
-          >
-            保存设置
-          </Button>
-        </div>
       </DialogContent>
     </Dialog>
   );
