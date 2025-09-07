@@ -72,10 +72,10 @@ export default function SettingsModal({
     initialTranslator?.config?.prompt || ""
   );
   const [translatorModel, setTranslatorModel] = useState<string>(
-    initialTranslator?.config?.model || ""
+    initialTranslator?.config?.model || "gpt-5-mini"
   );
   const [translatorBaseURL, setTranslatorBaseURL] = useState<string>(
-    initialTranslator?.config?.base_url || ""
+    initialTranslator?.config?.base_url || "https://api.openai.com/v1"
   );
 
   // Telegram Bot Token的更精确正则表达式（格式：数字:字母数字字符）
@@ -116,19 +116,18 @@ export default function SettingsModal({
     try {
       // 若未选择 provider，则视为关闭自定义翻译器
       const payload: any =
-        translatorProvider === ""
-          ? { translator: null }
+        translatorProvider === "-"
+          ? { translator: null, bot_token: token }
           : {
               bot_token: token,
               translator: {
                 provider: translatorProvider,
-                config: (() => {
-                  const cfg: any = { key: translatorKey };
-                  if (translatorPrompt) cfg.prompt = translatorPrompt;
-                  if (translatorModel) cfg.model = translatorModel;
-                  if (translatorBaseURL) cfg.base_url = translatorBaseURL;
-                  return cfg;
-                })(),
+                config: {
+                  key: translatorKey,
+                  prompt: translatorPrompt,
+                  model: translatorModel,
+                  base_url: translatorBaseURL,
+                },
               },
             };
 
@@ -283,7 +282,11 @@ export default function SettingsModal({
                               id="translator-key"
                               value={translatorKey}
                               onChange={(e) => setTranslatorKey(e.target.value)}
-                              placeholder="OpenAI协议密钥 / Google Cloud API Key"
+                              placeholder={
+                                translatorProvider === "custom_openai"
+                                  ? "OpenAI协议密钥"
+                                  : "Google Cloud API Key"
+                              }
                             />
                           </div>
                           {translatorProvider === "custom_openai" && (
@@ -311,7 +314,7 @@ export default function SettingsModal({
                                   onChange={(e) =>
                                     setTranslatorBaseURL(e.target.value)
                                   }
-                                  placeholder="可选，如 https://api.x.ai/v1"
+                                  placeholder="可选，如 https://api.openai.com/v1"
                                 />
                               </div>
                               <div className="space-y-1 md:col-span-2">
@@ -327,6 +330,15 @@ export default function SettingsModal({
                                   placeholder="可选，系统提示词"
                                   rows={3}
                                 />
+                                <p className="text-xs text-muted-foreground border-sky-100 bg-slate-50 p-2 rounded-md">
+                                  $query.text 需要翻译的文本，即聊天内容
+                                  <br />
+                                  $query.fromLang
+                                  原文语言，即聊天内容的语言，比如“简体中文”
+                                  <br />
+                                  $query.toLang
+                                  目标语言，即需要翻译成的语言，比如“English”
+                                </p>
                               </div>
                             </>
                           )}
