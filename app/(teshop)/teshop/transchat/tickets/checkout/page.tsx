@@ -156,6 +156,22 @@ export default function CheckoutPage() {
                 {t("transchat.plans.detail.voice_translation")}
               </li>
               <li className="flex items-center text-gray-600 text-sm">
+                {plan.features.custom_translator ? (
+                  <Check className="h-4 w-4 mr-2 text-green-500" />
+                ) : (
+                  <Ban className="h-4 w-4 mr-2 text-red-500" />
+                )}
+                {t("transchat.plans.detail.custom_translator")}
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.plans.detail.custom_translator_tip")}
+                  </PopoverContent>
+                </Popover>
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
                 {plan.features.custom_bot ? (
                   <Check className="h-4 w-4 mr-2 text-green-500" />
                 ) : (
@@ -171,12 +187,8 @@ export default function CheckoutPage() {
                   </PopoverContent>
                 </Popover>
               </li>
-              {/*
-              <li className="flex items-center text-gray-600 text-sm">
-                <Check className="h-4 w-4 mr-2 text-green-500" />
-                上下文记忆
-              </li>
-              <li className="flex items-center text-gray-600 text-sm">
+
+              {/* <li className="flex items-center text-gray-600 text-sm">
                 <Ban className="h-4 w-4 mr-2 text-red-500" />
                 配置群聊上下文(提高翻译精准度)
               </li> */}

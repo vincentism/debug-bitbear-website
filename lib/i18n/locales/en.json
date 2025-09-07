@@ -274,7 +274,9 @@
         "no_ads": "No Ads",
         "voice_translation": "Voice Translation",
         "custom_bot": "Custom Bot",
-        "custom_bot_tip": "Create & customize your own bot from @BotFather"
+        "custom_bot_tip": "Create & customize your own bot from @BotFather",
+        "custom_translator": "Custom Translator",
+        "custom_translator_tip": "Use your own translator(like Google/OpenAI protocol's translator)"
       }
     }
   },
