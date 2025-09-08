@@ -195,7 +195,7 @@ export default function TicketDetailPage({
           <div className={"flex gap-2"}>
             <SettingsModal ticket={ticket}>
               <Button
-                variant="outline"
+                variant="default"
                 className=""
                 size="sm"
                 disabled={ticketExpired(ticket)}
