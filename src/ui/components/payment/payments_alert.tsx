@@ -19,15 +19,15 @@ export default function PaymentsAlert() {
             <Badge variant="secondary">
               {t("transchat.plans.payment_methods.usdt")}
             </Badge>
-            <Badge variant="secondary">
+            {/* <Badge variant="secondary">
               {t("transchat.plans.payment_methods.credit_card")}
-            </Badge>
+            </Badge> */}
             <Badge variant="secondary">
               {t("transchat.plans.payment_methods.alipay")}
             </Badge>
-            <Badge variant="secondary">
+            {/* <Badge variant="secondary">
               {t("transchat.plans.payment_methods.wechat")}
-            </Badge>
+            </Badge> */}
           </div>
         </AlertDescription>
       </Alert>

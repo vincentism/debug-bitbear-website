@@ -66,6 +66,8 @@ export default function TicketDetailPage({
     return <Loading />;
   }
 
+  const plan = plansData.data.find((plan) => plan.label === ticket.label);
+
   const handleUnbindTicket = async (bind_target: string) => {
     try {
       await axios().then((ax) =>
@@ -174,9 +176,7 @@ export default function TicketDetailPage({
           <PaymentModal
             ticket={ticket}
             variant="renew"
-            plan={convertPlan(
-              plansData.data.find((plan) => plan.label === ticket.label)
-            )}
+            plan={convertPlan(plan)}
             product="TransChat"
             onSuccess={() => {
               router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
@@ -191,11 +191,11 @@ export default function TicketDetailPage({
           </PaymentModal>
         </div>
 
-        {ticketOwnSettings(ticket) && (
+        {ticketOwnSettings(plan) && (
           <div className={"flex gap-2"}>
-            <SettingsModal ticket={ticket}>
+            <SettingsModal ticket={ticket} plan={plan}>
               <Button
-                variant="outline"
+                variant="default"
                 className=""
                 size="sm"
                 disabled={ticketExpired(ticket)}
