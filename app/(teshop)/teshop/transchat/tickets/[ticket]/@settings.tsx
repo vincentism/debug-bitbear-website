@@ -39,15 +39,18 @@ import {
   CardTitle,
 } from "@/src/ui/components/ui/card";
 import { Textarea } from "@/src/ui/components/ui/textarea";
+import { Plan } from "@/src/ui/components/payment";
 
 interface SettingsModalProps {
   children?: React.ReactNode;
   ticket: PurchasedTicketDetail;
+  plan: Plan;
 }
 
 export default function SettingsModal({
   children,
   ticket,
+  plan,
 }: SettingsModalProps) {
   const axios = useAxios();
   const { t } = useTranslation();
@@ -169,8 +172,12 @@ export default function SettingsModal({
           <DialogDescription>
             <Tabs defaultValue="bot" className="w-full">
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="bot">自定义机器人</TabsTrigger>
-                <TabsTrigger value="translator">自定义翻译器</TabsTrigger>
+                {plan.features.custom_bot && (
+                  <TabsTrigger value="bot">自定义机器人</TabsTrigger>
+                )}
+                {plan.features.custom_translator && (
+                  <TabsTrigger value="translator">自定义翻译器</TabsTrigger>
+                )}
               </TabsList>
 
               <TabsContent value="bot">
