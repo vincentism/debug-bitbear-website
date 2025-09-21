@@ -5,6 +5,7 @@ import Script from "next/script";
 import "../globals.css";
 import "./teshop.css";
 import { GoogleAnalytics } from "@/src/ui/components/insights";
+import { useTranslation } from "react-i18next";
 
 import "@/lib/i18n/i18n"; // i18n的翻译初始化
 
@@ -13,6 +14,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const { i18n } = useTranslation();
+  i18n.changeLanguage(
+    navigator.language.includes("zh") ? "zh" : "en",
+    (err) => {
+      if (err) console.error("i18n changeLanguage error:", err);
+    }
+  );
+  console.info("Current language:", i18n.language);
+
   return (
     <html lang="en">
       <meta
