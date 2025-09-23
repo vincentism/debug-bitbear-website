@@ -54,7 +54,7 @@ export default function Migrate(props: MigrateProps) {
             <DialogDescription>
               请在下面的输入框中输入迁移码,点击确认后等待数秒即可完成。
               <br />
-              迁移码请从 https://bitbear.net 后台获取。
+              迁移码请从 https://www.bitbear.net 后台获取。
             </DialogDescription>
           </DialogHeader>
           <Input

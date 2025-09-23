@@ -3,13 +3,13 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://bitbear.net',
+      url: 'https://www.bitbear.net',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
-      url: 'https://bitbear.net/product/transchat',
+      url: 'https://www.bitbear.net/product/transchat',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,

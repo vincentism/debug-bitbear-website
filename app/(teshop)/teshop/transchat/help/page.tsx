@@ -16,7 +16,7 @@ export default function Page() {
     <div className="container mx-auto px-4 py-8 space-y-2">
       <Alert className="mb-6">
         <AlertCircle className="h-4 w-4" />
-        <AlertTitle>从 bitbear.net 迁移到此</AlertTitle>
+        <AlertTitle>从 www.bitbear.net 迁移到此</AlertTitle>
         <AlertDescription>
           <hr className="my-3" />
           <Migrate>

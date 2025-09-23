@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     siteName: Title,
     alternateLocale: "en_US",
     images: "https://assets.bitbear.net/bitbear-ogimage.jpg",
-    url: "https://bitbear.net",
+    url: "https://www.bitbear.net",
     countryName: Title,
   },
   twitter: {
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   generator: "Next.js",
   authors: {
     name: Title,
-    url: "https://bitbear.net",
+    url: "https://www.bitbear.net",
   },
   applicationName: Title,
 };
