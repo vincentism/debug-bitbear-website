@@ -13,7 +13,12 @@ import { AlertCircle, Ban, Check, ChevronLeft, Info, Star } from "lucide-react";
 import Loading from "./@loading";
 import { Badge } from "@/src/ui/components/ui/badge";
 
-import { PaymentModal, usePlans } from "@/src/ui/components/payment";
+import {
+  convertPlan,
+  PaymentModal,
+  Plan,
+  usePlans,
+} from "@/src/ui/components/payment";
 import { Button } from "@/src/ui/components/ui/button";
 import PeriodSelector from "./@period";
 import PaymentsAlert from "@/src/ui/components/payment/payments_alert";
@@ -37,6 +42,9 @@ export default function CheckoutPage() {
   if (isLoading || !plans) {
     return <Loading />;
   }
+  const filteredPlans = plans.data.filter((plan) => {
+    return plan.label !== "normal";
+  });
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -44,7 +52,7 @@ export default function CheckoutPage() {
 
       <PaymentsAlert />
 
-      {plans.data.map((plan) => (
+      {filteredPlans.map((plan) => (
         <Card key={plan.label} className="mt-4 relative">
           {plan.label === "openai" && (
             <Badge className="absolute top-2 right-2 bg-green-500 text-white">
@@ -148,6 +156,22 @@ export default function CheckoutPage() {
                 {t("transchat.plans.detail.voice_translation")}
               </li>
               <li className="flex items-center text-gray-600 text-sm">
+                {plan.features.custom_translator ? (
+                  <Check className="h-4 w-4 mr-2 text-green-500" />
+                ) : (
+                  <Ban className="h-4 w-4 mr-2 text-red-500" />
+                )}
+                {t("transchat.plans.detail.custom_translator")}
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.plans.detail.custom_translator_tip")}
+                  </PopoverContent>
+                </Popover>
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
                 {plan.features.custom_bot ? (
                   <Check className="h-4 w-4 mr-2 text-green-500" />
                 ) : (
@@ -163,12 +187,8 @@ export default function CheckoutPage() {
                   </PopoverContent>
                 </Popover>
               </li>
-              {/*
-              <li className="flex items-center text-gray-600 text-sm">
-                <Check className="h-4 w-4 mr-2 text-green-500" />
-                上下文记忆
-              </li>
-              <li className="flex items-center text-gray-600 text-sm">
+
+              {/* <li className="flex items-center text-gray-600 text-sm">
                 <Ban className="h-4 w-4 mr-2 text-red-500" />
                 配置群聊上下文(提高翻译精准度)
               </li> */}
@@ -176,13 +196,13 @@ export default function CheckoutPage() {
           </CardContent>
           <CardFooter>
             <PaymentModal
-              plan={plan}
+              plan={convertPlan(plan)}
               variant="new"
               product="TransChat"
               onSuccess={() => {
                 router.push(`/teshop/transchat/tickets`);
               }}
-              periodSelector={(onPeriodChange) => (
+              skuSelector={(onPeriodChange) => (
                 <PeriodSelector onPeriodChange={onPeriodChange} />
               )}
             >

@@ -27,7 +27,11 @@ import {
   ticketOwnSettings,
   useTicketDetail,
 } from "../checkout/@service";
-import { PaymentModal, usePlans } from "@/src/ui/components/payment";
+import {
+  convertPlan,
+  PaymentModal,
+  usePlans,
+} from "@/src/ui/components/payment";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import Loading from "./@loading";
@@ -61,6 +65,8 @@ export default function TicketDetailPage({
   if (isPlansLoading || isLoading) {
     return <Loading />;
   }
+
+  const plan = plansData.data.find((plan) => plan.label === ticket.label);
 
   const handleUnbindTicket = async (bind_target: string) => {
     try {
@@ -170,12 +176,12 @@ export default function TicketDetailPage({
           <PaymentModal
             ticket={ticket}
             variant="renew"
-            plan={plansData.data.find((plan) => plan.label === ticket.label)}
+            plan={convertPlan(plan)}
             product="TransChat"
             onSuccess={() => {
               router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
             }}
-            periodSelector={(onPeriodChange) => (
+            skuSelector={(onPeriodChange) => (
               <PeriodSelector onPeriodChange={onPeriodChange} />
             )}
           >
@@ -185,11 +191,11 @@ export default function TicketDetailPage({
           </PaymentModal>
         </div>
 
-        {ticketOwnSettings(ticket) && (
+        {ticketOwnSettings(plan) && (
           <div className={"flex gap-2"}>
-            <SettingsModal ticket={ticket}>
+            <SettingsModal ticket={ticket} plan={plan}>
               <Button
-                variant="outline"
+                variant="default"
                 className=""
                 size="sm"
                 disabled={ticketExpired(ticket)}

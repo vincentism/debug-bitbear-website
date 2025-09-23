@@ -79,7 +79,7 @@
     "delete": "删除",
     "unbind": "解除绑定",
     "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
-    "add_group": "添加群",
+    "add_group": "添加机器人到群组",
     "refresh_group": "刷新群组"
   },
   "platform": {
@@ -169,7 +169,8 @@
           "hi": "印地语",
           "km": "高棉语",
           "fa": "波斯语",
-          "my": "缅甸语"
+          "my": "缅甸语",
+          "uz": "乌兹别克语"
         },
         "explanation": {
           "if": "如果是",
@@ -274,7 +275,9 @@
         "no_ads": "免广告",
         "voice_translation": "语音翻译",
         "custom_bot": "自定义机器人",
-        "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人"
+        "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人",
+        "custom_translator": "自定义翻译器",
+        "custom_translator_tip": "可使用自己的翻译器(如Google/OpenAI协议的翻译服务)"
       }
     }
   },

@@ -14,6 +14,7 @@ import { useState } from "react";
 import { useBoundGroups } from "@/src/ui/components/product/helper";
 import { TargetConfig } from "./[group]/@service";
 import { useTranslation } from "react-i18next";
+import { Badge } from "@/src/ui/components/ui/badge";
 
 export default function GroupsPage() {
   const { t } = useTranslation();
@@ -71,7 +72,7 @@ export default function GroupsPage() {
           <Plus className="mr-2 h-4 w-4" /> {t("confirm.add_group")}
         </Button>
       </div>
-      {alertWhenRelate && (
+      {/* {alertWhenRelate && (
         <Alert className="mb-6 bg-blue-100 border-blue-400 text-blue-900">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>{t("confirm.tip")}</AlertTitle>
@@ -87,7 +88,7 @@ export default function GroupsPage() {
             <X className="h-4 w-4" />
           </a>
         </Alert>
-      )}
+      )} */}
       {!isLoading && groups.targets.length === 0 && (
         <Alert className="mb-6">
           <AlertCircle className="h-4 w-4" />
@@ -114,7 +115,12 @@ export default function GroupsPage() {
                 {group.name}
               </span>
               <span className="lex-grow ml-4 text-sm text-gray-600">
-                {group.related_ticket_id ? "Paid" : "Free"}
+                <Badge
+                  className="ml-2"
+                  variant={group.related_ticket_id ? "gold" : "destructive"}
+                >
+                  {group.related_ticket_id ? "Paid" : "Free"}
+                </Badge>
               </span>
               <ChevronRight className="h-6 w-6 inline" />
             </Link>
