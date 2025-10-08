@@ -50,6 +50,7 @@ export interface Plan extends sku, _legend_sku {
     custom_bot: boolean;
     max_langs: number;
     custom_translator: boolean;
+    translate_perception: boolean;
   };
 }
 

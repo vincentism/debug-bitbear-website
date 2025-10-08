@@ -172,6 +172,22 @@ export default function CheckoutPage() {
                 </Popover>
               </li>
               <li className="flex items-center text-gray-600 text-sm">
+                {plan.features.translate_perception ? (
+                  <Check className="h-4 w-4 mr-2 text-green-500" />
+                ) : (
+                  <Ban className="h-4 w-4 mr-2 text-red-500" />
+                )}
+                {t("transchat.plans.detail.translate_perception")}
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.plans.detail.translate_perception_tip")}
+                  </PopoverContent>
+                </Popover>
+              </li>
+              <li className="flex items-center text-gray-600 text-sm">
                 {plan.features.custom_bot ? (
                   <Check className="h-4 w-4 mr-2 text-green-500" />
                 ) : (

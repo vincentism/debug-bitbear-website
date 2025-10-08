@@ -277,7 +277,9 @@
         "custom_bot": "自定义机器人",
         "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人",
         "custom_translator": "自定义翻译器",
-        "custom_translator_tip": "可使用自己的翻译器(如Google/OpenAI协议的翻译服务)"
+        "custom_translator_tip": "可使用自己的翻译器(如Google/OpenAI协议的翻译服务)",
+        "translate_perception": "上下文感知",
+        "translate_perception_tip": "通过理解上下文，提升翻译的准确性"
       }
     }
   },
