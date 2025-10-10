@@ -128,51 +128,45 @@ export default function SettingsModal({
     validateToken(value);
   };
 
-  const handleSave = async () => {
-    try {
-      // 若未选择 provider，则视为关闭自定义翻译器
-      const payload: any =
-        translatorProvider === "-"
-          ? {
-              translator: null,
-              bot_token: token,
-              context_perception: isContextPerception,
-            }
-          : {
-              bot_token: token,
-              context_perception: isContextPerception,
-              translator: {
-                provider: translatorProvider,
-                config: {
-                  key: translatorKey,
-                  prompt: translatorPrompt,
-                  model: translatorModel,
-                  base_url: translatorBaseURL,
-                },
+  const handleSave = async (perception: boolean) => {
+    // 若未选择 provider，则视为关闭自定义翻译器
+    const payload: any =
+      translatorProvider === "-"
+        ? {
+            translator: null,
+            bot_token: token,
+            context_perception: perception,
+          }
+        : {
+            bot_token: token,
+            context_perception: perception,
+            translator: {
+              provider: translatorProvider,
+              config: {
+                key: translatorKey,
+                prompt: translatorPrompt,
+                model: translatorModel,
+                base_url: translatorBaseURL,
               },
-            };
+            },
+          };
 
-      // 简单校验
-      if (payload.translator && !payload.translator.config.key) {
-        toast({ title: "请填写翻译器密钥", variant: "destructive" });
-        return;
-      }
-
-      await axios()
-        .then((ax) =>
-          ax.post(`/api/trade/tickets/${ticket.id}/update`, payload)
-        )
-        .then(() => {
-          toast({
-            title: t("transchat.settings.bot_settings_saved"),
-            variant: "success",
-            duration: 2000,
-          });
-          setIsOpen(false);
-        });
-    } catch (e) {
-      // ignore
+    // 简单校验
+    if (payload.translator && !payload.translator.config.key) {
+      toast({ title: "请填写翻译器密钥", variant: "destructive" });
+      return;
     }
+
+    await axios()
+      .then((ax) => ax.post(`/api/trade/tickets/${ticket.id}/update`, payload))
+      .then(() => {
+        toast({
+          title: t("transchat.settings.bot_settings_saved"),
+          variant: "success",
+          duration: 2000,
+        });
+        // setIsOpen(false);
+      });
   };
 
   return (
@@ -208,9 +202,11 @@ export default function SettingsModal({
                       <ItemActions>
                         <Switch
                           checked={isContextPerception}
-                          onCheckedChange={(checked) => () => {
+                          onCheckedChange={(checked) => {
                             setIsContextPerception(checked);
-                            handleSave();
+                            handleSave(checked).catch(() => {
+                              setIsContextPerception(false);
+                            });
                           }}
                         />
                       </ItemActions>
@@ -277,7 +273,7 @@ export default function SettingsModal({
                   </CardContent>
                   <CardFooter className="justify-end">
                     <Button
-                      onClick={handleSave}
+                      onClick={() => handleSave(isContextPerception)}
                       className="disabled:opacity-50"
                       size="sm"
                     >
@@ -403,7 +399,10 @@ export default function SettingsModal({
                     </div>
                   </CardContent>
                   <CardFooter className="justify-end">
-                    <Button onClick={handleSave} size="sm">
+                    <Button
+                      onClick={() => handleSave(isContextPerception)}
+                      size="sm"
+                    >
                       保存
                     </Button>
                   </CardFooter>
