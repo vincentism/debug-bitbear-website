@@ -7,7 +7,8 @@ import "./teshop.css";
 import { GoogleAnalytics } from "@/src/ui/components/insights";
 import { useTranslation } from "react-i18next";
 
-import "@/lib/i18n/i18n"; // i18n的翻译初始化
+// import "@/lib/i18n/i18n"; // i18n的翻译初始化
+import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { useEffect } from "react";
 
 export default function RootLayout({
@@ -18,14 +19,16 @@ export default function RootLayout({
   const { i18n } = useTranslation();
 
   useEffect(() => {
-    i18n.changeLanguage(
-      window.navigator.language.includes("zh") ? "zh" : "en",
-      (err) => {
+    const preferredLang = window.navigator.language.includes("zh")
+      ? "zh"
+      : "en";
+    if (i18n.language !== preferredLang) {
+      i18n.changeLanguage(preferredLang, (err) => {
         if (err) console.error("i18n changeLanguage error:", err);
-      }
-    );
+      });
+    }
     console.info("Current language:", i18n.language);
-  }, []);
+  }, [i18n]);
 
   return (
     <html lang="en">
@@ -35,20 +38,23 @@ export default function RootLayout({
       ></meta>
       <head></head>
       <body>
-        <Script
-          src="https://telegram.org/js/telegram-web-app.js"
-          strategy="beforeInteractive"
-        />
-        <Script id="window-on-load">
-          {` window.addEventListener("load", function () {
-              console.log("all ready load.");
-              window.Telegram.WebApp.ready();
-              window.Telegram.WebApp.disableVerticalSwipes();
-              window.Telegram.WebApp.expand();
-              console.log("Telegram Web App ready.");
-            });`}
-        </Script>
-        <main>{children}</main>
+        <I18nProvider lang={i18n.language}>
+          <Script
+            src="https://telegram.org/js/telegram-web-app.js"
+            strategy="beforeInteractive"
+          />
+          <Script id="window-on-load">
+            {` window.addEventListener("load", function () {
+                console.log("all ready load.");
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.disableVerticalSwipes();
+                window.Telegram.WebApp.expand();
+                console.log("Telegram Web App ready.");
+              });`}
+          </Script>
+          <main>{children}</main>
+        </I18nProvider>
+
         <Toaster />
         <GoogleAnalytics id="G-5LLE14W192" />
       </body>

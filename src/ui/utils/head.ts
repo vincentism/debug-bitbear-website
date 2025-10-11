@@ -1,3 +1,5 @@
+"use client";
+
 import { Title } from "@/src/types/constant";
 import { useEffect } from "react";
 
@@ -9,5 +11,5 @@ export function useTitle(title: string) {
       t = websiteTitle;
     }
     window.document.title = t;
-  }, []);
+  });
 }

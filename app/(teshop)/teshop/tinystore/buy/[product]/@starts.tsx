@@ -55,7 +55,7 @@ export default function TelegramStars() {
   useEffect(() => {
     const username = window.Telegram.WebApp.initDataUnsafe.user.username;
     form.setValue("username", username);
-  }, []);
+  });
 
   const { plans, isLoading, error: httpError } = usePlans("TinyTelegramStore");
   if (isLoading || !!httpError) {
