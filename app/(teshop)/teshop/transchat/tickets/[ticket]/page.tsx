@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React from "react";
+import React, { use } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/src/ui/components/ui/button";
 import {
@@ -43,11 +43,12 @@ import GoBack from "@/src/ui/components/navbar/GoBack";
 export default function TicketDetailPage({
   params,
 }: {
-  params: { ticket: number };
+  params: Promise<{ ticket: number }>;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
   const axios = useAxios();
+  const { ticket: ticketId } = use(params);
 
   const {
     plans: plansData,
@@ -60,7 +61,7 @@ export default function TicketDetailPage({
     isLoading,
     error: ticketHttpError,
     mutate,
-  } = useTicketDetail(params.ticket);
+  } = useTicketDetail(ticketId);
 
   if (isPlansLoading || isLoading) {
     return <Loading />;

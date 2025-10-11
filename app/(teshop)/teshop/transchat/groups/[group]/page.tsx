@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { Suspense, useState } from "react";
+import { use, Suspense, useState } from "react";
 import Loading from "./@loading";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
@@ -16,10 +16,14 @@ import { cn } from "@/lib/utils";
 import GoBack from "@/src/ui/components/navbar/GoBack";
 
 // group 是 group id
-export default function GroupPage({ params }: { params: { group: string } }) {
+export default function GroupPage({
+  params,
+}: {
+  params: Promise<{ group: string }>;
+}) {
   const router = useRouter();
   const axios = useAxios();
-  const groupId = params.group;
+  const { group: groupId } = use(params);
   const [isUnbinding, setIsUnbinding] = useState(false);
   const { group, isLoading, error, mutate } = useTargetDetail(groupId);
 
