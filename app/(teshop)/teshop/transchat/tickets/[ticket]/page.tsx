@@ -222,7 +222,7 @@ export default function TicketDetailPage({
             size="sm"
             onClick={() => {}}
           >
-            <Plus className="h-4 w-4 mr-1" />
+            <Plus className="h-4 w-4" />
             {t("transchat.groups.bind_group")}
           </Button>
         </ChoiceGroup>

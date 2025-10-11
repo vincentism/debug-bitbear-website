@@ -69,7 +69,7 @@ export default function GroupsPage() {
             }, 10000);
           }}
         >
-          <Plus className="mr-2 h-4 w-4" /> {t("confirm.add_group")}
+          <Plus className="h-4 w-4" /> {t("confirm.add_group")}
         </Button>
       </div>
       {/* {alertWhenRelate && (

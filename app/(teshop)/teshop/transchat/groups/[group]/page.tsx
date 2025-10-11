@@ -245,7 +245,7 @@ export default function GroupPage({
             <Button
               // disabled={langTargets.length >= maxLangs}
               variant="outline"
-              size="xs"
+              size="sm"
               className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
               onClick={() => {
                 if (langTargets.length >= maxLangs) {
@@ -263,7 +263,7 @@ export default function GroupPage({
                 handleUpdateConfig(group.target.config.enabled, langTargets);
               }}
             >
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4" />
               添加规则
             </Button>
           </div>
