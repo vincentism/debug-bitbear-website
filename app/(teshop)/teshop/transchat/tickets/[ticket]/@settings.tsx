@@ -30,16 +30,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/ui/components/ui/select";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/src/ui/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/src/ui/components/ui/card";
 import { Textarea } from "@/src/ui/components/ui/textarea";
 import { Plan } from "@/src/ui/components/payment";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/src/ui/components/ui/alert";
+
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemHeader,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/ui/components/ui/item";
+import { Switch } from "@/src/ui/components/ui/switch";
 
 interface SettingsModalProps {
   children?: React.ReactNode;
@@ -59,6 +69,9 @@ export default function SettingsModal({
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isContextPerception, setIsContextPerception] = useState(
+    ticket.config?.settings?.context_perception || false
+  ); // 上下文感知
 
   // Translator 配置
   const initialTranslator: any =
@@ -115,46 +128,45 @@ export default function SettingsModal({
     validateToken(value);
   };
 
-  const handleSave = async () => {
-    try {
-      // 若未选择 provider，则视为关闭自定义翻译器
-      const payload: any =
-        translatorProvider === "-"
-          ? { translator: null, bot_token: token }
-          : {
-              bot_token: token,
-              translator: {
-                provider: translatorProvider,
-                config: {
-                  key: translatorKey,
-                  prompt: translatorPrompt,
-                  model: translatorModel,
-                  base_url: translatorBaseURL,
-                },
+  const handleSave = async (perception: boolean) => {
+    // 若未选择 provider，则视为关闭自定义翻译器
+    const payload: any =
+      translatorProvider === "-"
+        ? {
+            translator: null,
+            bot_token: token,
+            context_perception: perception,
+          }
+        : {
+            bot_token: token,
+            context_perception: perception,
+            translator: {
+              provider: translatorProvider,
+              config: {
+                key: translatorKey,
+                prompt: translatorPrompt,
+                model: translatorModel,
+                base_url: translatorBaseURL,
               },
-            };
+            },
+          };
 
-      // 简单校验
-      if (payload.translator && !payload.translator.config.key) {
-        toast({ title: "请填写翻译器密钥", variant: "destructive" });
-        return;
-      }
-
-      await axios()
-        .then((ax) =>
-          ax.post(`/api/trade/tickets/${ticket.id}/update`, payload)
-        )
-        .then(() => {
-          toast({
-            title: t("transchat.settings.bot_settings_saved"),
-            variant: "success",
-            duration: 2000,
-          });
-          setIsOpen(false);
-        });
-    } catch (e) {
-      // ignore
+    // 简单校验
+    if (payload.translator && !payload.translator.config.key) {
+      toast({ title: "请填写翻译器密钥", variant: "destructive" });
+      return;
     }
+
+    await axios()
+      .then((ax) => ax.post(`/api/trade/tickets/${ticket.id}/update`, payload))
+      .then(() => {
+        toast({
+          title: t("transchat.settings.bot_settings_saved"),
+          variant: "success",
+          duration: 2000,
+        });
+        // setIsOpen(false);
+      });
   };
 
   return (
@@ -170,25 +182,47 @@ export default function SettingsModal({
         <DialogHeader>
           <DialogTitle>{t("product.common.settings")}</DialogTitle>
           <DialogDescription>
-            <Tabs defaultValue="bot" className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                {plan.features.custom_bot && (
-                  <TabsTrigger value="bot">自定义机器人</TabsTrigger>
-                )}
-                {plan.features.custom_translator && (
-                  <TabsTrigger value="translator">自定义翻译器</TabsTrigger>
-                )}
+            <Tabs defaultValue="general" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="general">通用配置</TabsTrigger>
+                <TabsTrigger value="bot">机器人</TabsTrigger>
+                <TabsTrigger value="translator">翻译器</TabsTrigger>
               </TabsList>
+
+              <TabsContent value="general">
+                <Card className="mt-2">
+                  <CardContent className="mt-4 text-left">
+                    <Item variant="muted">
+                      <ItemContent>
+                        <ItemTitle>上下文感知</ItemTitle>
+                        <ItemDescription>
+                          根据对话上下文调整翻译结果，提升准确性和自然度。
+                        </ItemDescription>
+                      </ItemContent>
+                      <ItemActions>
+                        <Switch
+                          checked={isContextPerception}
+                          onCheckedChange={(checked) => {
+                            setIsContextPerception(checked);
+                            handleSave(checked).catch(() => {
+                              setIsContextPerception(false);
+                            });
+                          }}
+                        />
+                      </ItemActions>
+                    </Item>
+                  </CardContent>
+                </Card>
+              </TabsContent>
 
               <TabsContent value="bot">
                 <Card className="mt-2">
-                  <CardHeader>
-                    <CardTitle></CardTitle>
-                    <CardDescription>
-                      绑定你的机器人 Token 以启用自定义机器人功能。
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
+                  <CardContent className="mt-4">
+                    {!plan.features.custom_bot && (
+                      <Alert variant="destructive" className="text-left mb-2">
+                        <AlertTitle>当前套餐不支持自定义机器人</AlertTitle>
+                      </Alert>
+                    )}
                     <div className="space-y-2 text-left">
                       <Label htmlFor="token" className="text-left">
                         {t("transchat.settings.bot_token")}
@@ -226,16 +260,20 @@ export default function SettingsModal({
                         </p>
                       )}
                       <p className="text-xs text-muted-foreground mt-1 leading-6">
-                        1. 在 Telegram 中通过 @BotFather 创建机器人，设置 Allow
-                        Groups 为 Enabled，Group Privacy 为 Disabled。
-                        <br />
-                        2. 删除 Token 将下线该机器人。
+                        <ul className="list-disc pl-5">
+                          <li>绑定你的机器人 Token 以启用自定义机器人功能。</li>
+                          <li>
+                            在 Telegram 中通过 @BotFather 创建机器人，设置 Allow
+                            Groups 为 Enabled，Group Privacy 为 Disabled。
+                          </li>
+                          <li>删除 Token 将下线该机器人。</li>
+                        </ul>
                       </p>
                     </div>
                   </CardContent>
                   <CardFooter className="justify-end">
                     <Button
-                      onClick={handleSave}
+                      onClick={() => handleSave(isContextPerception)}
                       className="disabled:opacity-50"
                       size="sm"
                     >
@@ -247,13 +285,12 @@ export default function SettingsModal({
 
               <TabsContent value="translator">
                 <Card className="mt-2">
-                  <CardHeader>
-                    <CardTitle></CardTitle>
-                    <CardDescription>
-                      配置自定义翻译服务。留空为关闭，使用系统默认翻译。
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
+                  <CardContent className="mt-4">
+                    {!plan.features.custom_translator && (
+                      <Alert variant="destructive" className="text-left mb-2">
+                        <AlertTitle>当前套餐不支持自定义翻译器</AlertTitle>
+                      </Alert>
+                    )}
                     <div className="space-y-4 text-left">
                       <div className="space-y-2">
                         <Label className="text-left">提供商</Label>
@@ -276,8 +313,16 @@ export default function SettingsModal({
                             </SelectItem>
                           </SelectContent>
                         </Select>
-                        <p className="text-xs text-muted-foreground">
-                          OpenAI 协议需填写 Base URL 与模型；Google 只需密钥。
+                        <p className="text-xs text-muted-foreground mt-1 leading-6">
+                          <ul className="list-disc pl-5">
+                            <li>
+                              配置自定义翻译服务。留空为关闭，使用系统默认翻译。
+                            </li>
+                            <li>
+                              OpenAI 协议需填写 Base URL 与模型；Google
+                              只需密钥。
+                            </li>
+                          </ul>
                         </p>
                       </div>
 
@@ -354,7 +399,10 @@ export default function SettingsModal({
                     </div>
                   </CardContent>
                   <CardFooter className="justify-end">
-                    <Button onClick={handleSave} size="sm">
+                    <Button
+                      onClick={() => handleSave(isContextPerception)}
+                      size="sm"
+                    >
                       保存
                     </Button>
                   </CardFooter>

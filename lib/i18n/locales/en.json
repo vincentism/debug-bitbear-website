@@ -277,7 +277,9 @@
         "custom_bot": "Custom Bot",
         "custom_bot_tip": "Create & customize your own bot from @BotFather",
         "custom_translator": "Custom Translator",
-        "custom_translator_tip": "Use your own translator(like Google/OpenAI protocol's translator)"
+        "custom_translator_tip": "Use your own translator(like Google/OpenAI protocol's translator)",
+        "translate_perception": "Context Awareness",
+        "translate_perception_tip": "By understanding the context, improve the accuracy of translation"
       }
     }
   },
