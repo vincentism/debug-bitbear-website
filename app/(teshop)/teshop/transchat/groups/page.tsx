@@ -54,9 +54,13 @@ export default function GroupsPage() {
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <span>{t("transchat.groups.my_groups")}</span>
-          <Badge variant="secondary" className="text-sm font-medium">
-            {t("transchat.groups.group_count", { count: groups.targets.length })}
-          </Badge>
+          {groups.targets.length > 0 && (
+            <Badge variant="secondary" className="text-sm font-medium">
+              {t("transchat.groups.group_count", {
+                count: groups.targets.length,
+              })}
+            </Badge>
+          )}
         </h1>
         <Button
           variant="default"
@@ -75,14 +79,12 @@ export default function GroupsPage() {
           <Plus className="h-4 w-4" /> {t("confirm.add_group")}
         </Button>
       </div>
-      {/* {alertWhenRelate && (
+      {alertWhenRelate && (
         <Alert className="mb-6 bg-blue-100 border-blue-400 text-blue-900">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>{t("confirm.tip")}</AlertTitle>
           <AlertDescription>
-            {t("transchat.groups.relate_alert_1")}
-            <br />
-            {t("transchat.groups.relate_alert_2")}
+            {t("transchat.groups.relate_alert")}
           </AlertDescription>
           <a
             className="absolute top-2 right-2"
@@ -91,7 +93,7 @@ export default function GroupsPage() {
             <X className="h-4 w-4" />
           </a>
         </Alert>
-      )} */}
+      )}
       {!isLoading && groups.targets.length === 0 && (
         <Alert className="mb-6">
           <AlertCircle className="h-4 w-4" />
