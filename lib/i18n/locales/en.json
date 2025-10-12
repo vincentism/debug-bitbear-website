@@ -236,6 +236,7 @@
       "bind_group": "Bind Group",
       "bound_groups": "Bound Groups",
       "my_groups": "Group Management",
+      "group_count": "{{count}} groups",
       "relate_alert_1": "1️⃣ When there is no response (usually on PC), try manually adding the bot to the group.",
       "relate_alert_2": "2️⃣ If your group does not appear below, try removing the bot from the group and adding it back in."
     },

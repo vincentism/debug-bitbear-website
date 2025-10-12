@@ -52,8 +52,11 @@ export default function GroupsPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">
-          {t("transchat.groups.my_groups")}
+        <h1 className="text-2xl font-bold flex items-center gap-2">
+          <span>{t("transchat.groups.my_groups")}</span>
+          <Badge variant="secondary" className="text-sm font-medium">
+            {t("transchat.groups.group_count", { count: groups.targets.length })}
+          </Badge>
         </h1>
         <Button
           variant="default"
