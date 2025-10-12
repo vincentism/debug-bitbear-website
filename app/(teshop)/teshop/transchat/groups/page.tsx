@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/src/ui/components/ui/button";
+import { Input } from "@/src/ui/components/ui/input";
 import { AlertCircle, ChevronRight, Plus, RefreshCw, X } from "lucide-react";
 import {
   Alert,
@@ -10,7 +11,7 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
 import { getBotName } from "./@service";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useBoundGroups } from "@/src/ui/components/product/helper";
 import { TargetConfig } from "./[group]/@service";
 import { useTranslation } from "react-i18next";
@@ -19,12 +20,26 @@ import { Badge } from "@/src/ui/components/ui/badge";
 export default function GroupsPage() {
   const { t } = useTranslation();
   const [alertWhenRelate, setAlertWhenRelate] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const {
     groups,
     isLoading,
     error: httpError,
     mutate,
   } = useBoundGroups<TargetConfig>("TransChat");
+  const filteredGroups = useMemo(() => {
+    if (!groups) {
+      return [];
+    }
+    if (!searchTerm.trim()) {
+      return groups.targets;
+    }
+    const lowerCasedTerm = searchTerm.trim().toLowerCase();
+    return groups.targets.filter((group) => {
+      const normalizedName = group.name?.toLowerCase() ?? "";
+      return normalizedName.includes(lowerCasedTerm);
+    });
+  }, [groups, searchTerm]);
   if (isLoading || !groups) {
     // 骨架
     return (
@@ -51,49 +66,70 @@ export default function GroupsPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <span>{t("transchat.groups.my_groups")}</span>
-          {groups.targets.length > 0 && (
-            <Badge variant="secondary" className="text-sm font-medium">
-              {t("transchat.groups.group_count", {
-                count: groups.targets.length,
-              })}
-            </Badge>
-          )}
-        </h1>
-        <Button
-          variant="default"
-          size="sm"
-          onClick={() => {
-            const botName = getBotName();
-            window.Telegram.WebApp.openTelegramLink(
-              `https://t.me/${botName}?startgroup`
-            );
-            setAlertWhenRelate(true);
-            setTimeout(() => {
-              setAlertWhenRelate(false);
-            }, 10000);
-          }}
-        >
-          <Plus className="h-4 w-4" /> {t("confirm.add_group")}
-        </Button>
-      </div>
-      {alertWhenRelate && (
-        <Alert className="mb-6 bg-blue-100 border-blue-400 text-blue-900">
-          <AlertCircle className="h-4 w-4" />
-          <AlertTitle>{t("confirm.tip")}</AlertTitle>
-          <AlertDescription>
-            {t("transchat.groups.relate_alert")}
-          </AlertDescription>
-          <a
-            className="absolute top-2 right-2"
-            onClick={() => setAlertWhenRelate(false)}
+      <div className="flex flex-col gap-4 mb-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex justify-between items-center">
+          <h1 className="text-2xl font-bold">
+            <span>{t("transchat.groups.my_groups")}</span>
+            {groups.targets.length > 0 && (
+              <Badge variant="secondary" className="text-sm font-medium">
+                {t("transchat.groups.group_count", {
+                  count: groups.targets.length,
+                })}
+              </Badge>
+            )}
+          </h1>
+          <Button
+            variant="default"
+            size="sm"
+            onClick={() => {
+              const botName = getBotName();
+              window.Telegram.WebApp.openTelegramLink(
+                `https://t.me/${botName}?startgroup`
+              );
+              setAlertWhenRelate(true);
+              setTimeout(() => {
+                setAlertWhenRelate(false);
+              }, 10000);
+            }}
           >
-            <X className="h-4 w-4" />
-          </a>
-        </Alert>
-      )}
+            <Plus className="h-4 w-4" /> {t("confirm.add_group")}
+          </Button>
+        </div>
+        {alertWhenRelate && (
+          <Alert className="bg-blue-100 border-blue-400 text-blue-900">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>{t("confirm.tip")}</AlertTitle>
+            <AlertDescription>
+              {t("transchat.groups.relate_alert")}
+            </AlertDescription>
+            <a
+              className="absolute top-2 right-2"
+              onClick={() => setAlertWhenRelate(false)}
+            >
+              <X className="h-4 w-4" />
+            </a>
+          </Alert>
+        )}
+        <div className="relative w-full md:max-w-sm">
+          <Input
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder={t("transchat.groups.search_placeholder")}
+            className="pr-10"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              aria-label={t("confirm.clear") || "Clear"}
+              className="absolute inset-y-0 right-2 flex items-center text-muted-foreground hover:text-foreground"
+              onClick={() => setSearchTerm("")}
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      </div>
+
       {!isLoading && groups.targets.length === 0 && (
         <Alert className="mb-6">
           <AlertCircle className="h-4 w-4" />
@@ -102,7 +138,7 @@ export default function GroupsPage() {
         </Alert>
       )}
       <ul className="space-y-4">
-        {groups.targets.map((group) => (
+        {filteredGroups.map((group) => (
           <li key={group.id}>
             <Link
               prefetch={true}
@@ -132,6 +168,13 @@ export default function GroupsPage() {
           </li>
         ))}
       </ul>
+      {!isLoading &&
+        groups.targets.length > 0 &&
+        filteredGroups.length === 0 && (
+          <p className="mt-4 text-center text-sm text-muted-foreground">
+            {t("transchat.groups.no_search_results")}
+          </p>
+        )}
       <div className="mt-4 flex justify-center">
         <Button variant="outline" size="sm" onClick={() => mutate()}>
           <RefreshCw className="mr-2 h-4 w-4" />

@@ -237,6 +237,8 @@
       "bound_groups": "Bound Groups",
       "my_groups": "Group Management",
       "group_count": "{{count}} groups",
+      "search_placeholder": "Search groups",
+      "no_search_results": "No groups match your search",
       "relate_alert": "If your group does not appear below, try removing the bot from the group and adding it back in."
     },
     "plans": {

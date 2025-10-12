@@ -237,6 +237,8 @@
       "bound_groups": "绑定的群聊",
       "my_groups": "群管理",
       "group_count": "共 {{count}} 个群聊",
+      "search_placeholder": "搜索群聊",
+      "no_search_results": "未找到匹配的群聊",
       "relate_alert": "如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
     },
     "plans": {
