@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { use, Suspense, useState } from "react";
+import { use, Suspense, useEffect, useState } from "react";
 import Loading from "./@loading";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
+import { Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
 import { UpdateTargetConfig, useTargetDetail } from "./@service";
@@ -26,6 +26,17 @@ export default function GroupPage({
   const { group: groupId } = use(params);
   const [isUnbinding, setIsUnbinding] = useState(false);
   const { group, isLoading, error, mutate } = useTargetDetail(groupId);
+  const [langTargets, setLangTargets] = useState<
+    { source: string; target: string }[]
+  >([]);
+
+  useEffect(() => {
+    if (group?.target?.config?.targets) {
+      setLangTargets(
+        group.target.config.targets.map((target) => ({ ...target }))
+      );
+    }
+  }, [group?.target?.id, group?.target?.config?.targets]);
 
   // 如果 loding 则显示 loading
   if (isLoading) {
@@ -36,8 +47,6 @@ export default function GroupPage({
     router.back();
     return;
   }
-
-  let langTargets = group.target.config.targets;
 
   const handleUnbindTicket = async () => {
     if (!group.target.related_ticket_id) return;
@@ -100,7 +109,7 @@ export default function GroupPage({
           bind_target: group.target.bind_target,
           config: {
             enabled: enabled,
-            targets: langTargets,
+            targets: targets,
           },
         } as UpdateTargetConfig)
       );
@@ -256,11 +265,18 @@ export default function GroupPage({
                   });
                   return;
                 }
-                langTargets.push({
-                  source: "zh",
-                  target: "en",
-                });
-                handleUpdateConfig(group.target.config.enabled, langTargets);
+                const updatedTargets = [
+                  ...langTargets,
+                  {
+                    source: "zh",
+                    target: "en",
+                  },
+                ];
+                setLangTargets(updatedTargets);
+                handleUpdateConfig(
+                  group.target.config.enabled,
+                  updatedTargets
+                );
               }}
             >
               <Plus className="h-4 w-4" />
@@ -270,7 +286,7 @@ export default function GroupPage({
         </h5>
         <ul className="space-y-0 mt-2">
           {langTargets.map((lang, index) => (
-            <li key={lang.target} className="relative group">
+            <li key={"lang" + index} className="relative group">
               <ChoiceLang
                 index={index}
                 targetId={group.target.id}
@@ -279,10 +295,20 @@ export default function GroupPage({
                 supportedLanguages={Object.entries(
                   group.target.metadata.supported_languages
                 ).map(([code, name]) => ({ code, name }))}
-                onLanguagesChange={(source, target, index) => {
-                  langTargets[index].source = source;
-                  langTargets[index].target = target;
-                  handleUpdateConfig(group.target.config.enabled, langTargets);
+                onLanguagesChange={(source, target, changeIndex) => {
+                  const updatedTargets = langTargets.map((item, idx) =>
+                    idx === changeIndex
+                      ? {
+                          source,
+                          target,
+                        }
+                      : item
+                  );
+                  setLangTargets(updatedTargets);
+                  handleUpdateConfig(
+                    group.target.config.enabled,
+                    updatedTargets
+                  );
                 }}
                 className={cn(
                   index === 0 ? "rounded-t-lg" : "",
@@ -295,10 +321,13 @@ export default function GroupPage({
                   size="icon"
                   className="absolute right-2 top-1/2 -translate-y-1/2 transition-opacity"
                   onClick={() => {
-                    langTargets.splice(index, 1);
+                    const updatedTargets = langTargets.filter(
+                      (_, idx) => idx !== index
+                    );
+                    setLangTargets(updatedTargets);
                     handleUpdateConfig(
                       group.target.config.enabled,
-                      langTargets
+                      updatedTargets
                     );
                   }}
                 >
