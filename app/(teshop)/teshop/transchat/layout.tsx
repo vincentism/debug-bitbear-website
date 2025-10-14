@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Users, Package, HelpCircle, Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+
+const LAST_TAB_STORAGE_KEY = "transchat:lastTab";
 
 export default function RootLayout({
   children,
@@ -13,36 +15,78 @@ export default function RootLayout({
 }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const hash = typeof window !== "undefined" ? window.location.hash : "";
-
-  useEffect(() => {
-    router.replace(`/teshop/transchat/groups${hash}`);
-  }, [router, hash]);
-
   const pathname = usePathname();
 
-  const navItems = [
-    {
-      href: "/teshop/transchat/translate",
-      label: t("transchat.menu.translate"),
-      icon: Languages,
-    },
-    {
-      href: "/teshop/transchat/groups",
-      label: t("transchat.menu.groups"),
-      icon: Users,
-    },
-    {
-      href: "/teshop/transchat/tickets",
-      label: t("transchat.menu.plans"),
-      icon: Package,
-    },
-    {
-      href: "/teshop/transchat/help",
-      label: t("transchat.menu.help"),
-      icon: HelpCircle,
-    },
-  ];
+  const navItems = useMemo(
+    () => [
+      {
+        href: "/teshop/transchat/translate",
+        label: t("transchat.menu.translate"),
+        icon: Languages,
+      },
+      {
+        href: "/teshop/transchat/groups",
+        label: t("transchat.menu.groups"),
+        icon: Users,
+      },
+      {
+        href: "/teshop/transchat/tickets",
+        label: t("transchat.menu.plans"),
+        icon: Package,
+      },
+      {
+        href: "/teshop/transchat/help",
+        label: t("transchat.menu.help"),
+        icon: HelpCircle,
+      },
+    ],
+    [t],
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const isRootPath =
+      pathname === "/teshop/transchat" || pathname === "/teshop/transchat/";
+    if (!isRootPath) {
+      return;
+    }
+
+    const storedPath =
+      window.localStorage.getItem(LAST_TAB_STORAGE_KEY) ?? "";
+    const currentHash = window.location.hash ?? "";
+    const fallbackPath = `/teshop/transchat/groups${currentHash}`;
+    const targetPath = storedPath || fallbackPath;
+
+    const currentFullPath = `${window.location.pathname}${window.location.hash ?? ""}`;
+    if (targetPath && targetPath !== currentFullPath) {
+      router.replace(targetPath);
+    }
+  }, [pathname, router]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const navPaths = navItems.map((item) => item.href);
+
+    const persistCurrentTab = () => {
+      const fullPath = `${window.location.pathname}${window.location.hash ?? ""}`;
+      if (navPaths.some((navPath) => fullPath.startsWith(navPath))) {
+        window.localStorage.setItem(LAST_TAB_STORAGE_KEY, fullPath);
+      }
+    };
+
+    persistCurrentTab();
+    window.addEventListener("hashchange", persistCurrentTab);
+
+    return () => {
+      window.removeEventListener("hashchange", persistCurrentTab);
+    };
+  }, [navItems, pathname]);
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
