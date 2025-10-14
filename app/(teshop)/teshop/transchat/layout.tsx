@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Users, Package, HelpCircle, Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 
 export default function RootLayout({
   children,
@@ -11,6 +12,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const { t } = useTranslation();
+  const router = useRouter();
+  const hash = typeof window !== "undefined" ? window.location.hash : "";
+
+  useEffect(() => {
+    router.replace(`/teshop/transchat/groups${hash}`);
+  }, [router, hash]);
+
   const pathname = usePathname();
 
   const navItems = [
