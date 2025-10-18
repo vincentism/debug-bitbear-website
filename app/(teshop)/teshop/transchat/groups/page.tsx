@@ -137,19 +137,19 @@ export default function GroupsPage() {
           <AlertDescription>{t("confirm.no_group")}</AlertDescription>
         </Alert>
       )}
-      <ul className="space-y-4">
+      <ul className="space-y-3">
         {filteredGroups.map((group) => (
           <li key={group.id}>
             <Link
               prefetch={true}
               href={`/teshop/transchat/groups/${group.id}`}
-              className="flex items-center p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200"
+              className="flex items-center p-3 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200"
             >
               <img
                 src={group.avatar}
                 alt={`${group.name} avatar`}
-                width={35}
-                height={35}
+                width={30}
+                height={30}
                 className="rounded-full"
               />
               <span className="flex-grow ml-4 text-lg truncate w-32">

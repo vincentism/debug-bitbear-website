@@ -20,6 +20,7 @@
     "@supabase/auth-ui-react": "^0.4.7",
     "@supabase/auth-ui-shared": "^0.1.8",
     "@supabase/supabase-js": "^2.43.2",
+    "@tanstack/react-table": "^8.21.3",
     "ahooks": "^3.9.5",
     "axios": "^1.4.0",
     "class-variance-authority": "^0.7.0",
