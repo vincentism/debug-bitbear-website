@@ -66,27 +66,13 @@ export default function RootLayout({
     }
   }, [pathname, router]);
 
-  useEffect(() => {
+  const handleTabClick = (href: string) => {
     if (typeof window === "undefined") {
       return;
     }
 
-    const navPaths = navItems.map((item) => item.href);
-
-    const persistCurrentTab = () => {
-      const fullPath = `${window.location.pathname}${window.location.hash ?? ""}`;
-      if (navPaths.some((navPath) => fullPath.startsWith(navPath))) {
-        window.localStorage.setItem(LAST_TAB_STORAGE_KEY, fullPath);
-      }
-    };
-
-    persistCurrentTab();
-    window.addEventListener("hashchange", persistCurrentTab);
-
-    return () => {
-      window.removeEventListener("hashchange", persistCurrentTab);
-    };
-  }, [navItems, pathname]);
+    window.localStorage.setItem(LAST_TAB_STORAGE_KEY, href);
+  };
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
@@ -100,6 +86,7 @@ export default function RootLayout({
                 prefetch={true}
                 key={item.href}
                 href={item.href}
+                onClick={() => handleTabClick(item.href)}
                 className={`flex flex-col items-center p-2 px-6 rounded-lg transition-colors duration-200 ${
                   pathname.includes(item.href)
                     ? "bg-gray-800 text-blue-400"
