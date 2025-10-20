@@ -1,11 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Page() {
   const router = useRouter();
-  // router.replace("/teshop/yourcopilot/intelligent");
-  router.replace("/teshop/yourcopilot/knowledge");
+  useEffect(() => {
+    router.replace("/teshop/yourcopilot/knowledge");
+  }, [router]);
+
   return <div></div>;
 }

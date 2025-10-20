@@ -31,7 +31,6 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@/src/ui/components/ui/alert";
-import { atom, selector, useRecoilState, useRecoilValue } from "recoil";
 import { useTranslation } from "react-i18next";
 
 export const useKnowledgeList = () => {
@@ -49,41 +48,22 @@ export const useKnowledgeList = () => {
   return { knowledges, isLoading, mutate };
 };
 
-const updateKnowledgeState = atom({
-  key: "update_knowledge_state",
-  default: 0,
-});
-
-function useUpdateKnowledgeState() {
-  const [knowledgeState, setUpdateKnowledgeState] =
-    useRecoilState(updateKnowledgeState);
-  return {
-    knowledgeState,
-    setUpdateKnowledgeState,
-  };
-}
-export function useRefreshKnowledgeList() {
-  const { setUpdateKnowledgeState } = useUpdateKnowledgeState();
-  return () => {
-    setUpdateKnowledgeState(Date.now());
-  };
-}
-
 interface KnowledgeProps {
   onEdit?: (knowledge: KnowledgeItem) => void;
+  refreshToken?: number;
 }
 
 export function Knowledge(props: KnowledgeProps) {
   const axios = useAxios();
-  const { knowledgeState } = useUpdateKnowledgeState();
   const { t } = useTranslation();
   const { knowledges, isLoading, mutate } = useKnowledgeList();
+  const { refreshToken } = props;
 
   useEffect(() => {
-    if (knowledgeState > 0) {
+    if (refreshToken && refreshToken > 0) {
       mutate();
     }
-  }, [knowledgeState, mutate]);
+  }, [refreshToken, mutate]);
 
   if (isLoading)
     return (
