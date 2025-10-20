@@ -1,20 +1,25 @@
+"use client";
+
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import ThemeIcon from "./togger";
 import LoginButton from "@/src/ui/LoginButton";
 import { LangProps } from "@/src/types/props";
-import { getDictionary } from "@/src/lib/i18n/dictionary";
+import "@/lib/i18n/i18n";
+import { getDictionary } from "@/lib/i18n/dictionary";
 
 interface Props extends LangProps {}
 
-export default async function Navbar({ params: { lang } }) {
-  const dictionary = await getDictionary(lang);
+export default function Navbar({ params }: Props) {
+  const { lang } = use(params);
+  console.info("Navbar current lang:", lang);
+  const dictionary = getDictionary(lang);
 
   const navBarLinks = [
-    {
-      name: dictionary?.navbar.home,
-      url: "/",
-    },
+    // {
+    //   name: dictionary?.navbar.home,
+    //   url: "/",
+    // },
     {
       name: "TransChat Bot",
       url: "/product/transchat",
@@ -28,7 +33,7 @@ export default async function Navbar({ params: { lang } }) {
   const BrandLogo = () => {
     return (
       <>
-        <img src="/favicon.png" className="h-auto md:w-16 w-12"></img>
+        <img alt="" src="/favicon.png" className="h-auto md:w-16 w-12"></img>
       </>
     );
   };

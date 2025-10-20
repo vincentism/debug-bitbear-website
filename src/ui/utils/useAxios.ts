@@ -1,3 +1,5 @@
+"use client";
+
 import axios, { AxiosInstance, formToJSON } from "axios";
 import { useTranslation } from "react-i18next";
 

@@ -15,7 +15,7 @@ import { Switch } from "@/src/ui/components/ui/switch";
 import { useState } from "react";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import { useAxios } from "@/src/ui/utils/useAxios";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@/lib/utils";
 
 export function Settings({ group }: { group: BoundGroup<GroupConfig> }) {
   const axios = useAxios();

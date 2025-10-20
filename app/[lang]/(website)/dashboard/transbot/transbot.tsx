@@ -1,8 +1,10 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 
 import { useActiveTab } from "@/src/state/userTabs";
 import { useTitle } from "@/src/ui/utils/head";
-import i18n from "@/src/lib/i18n/i18n";
+import i18n from "@/lib/i18n/i18n";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { Card, CardDescription, CardHeader } from "@/src/ui/components/ui/card";
 import { getSession } from "@/src/ui/utils/supabase";

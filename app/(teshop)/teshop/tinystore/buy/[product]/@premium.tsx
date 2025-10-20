@@ -26,10 +26,10 @@ import { toast } from "@/src/ui/components/ui/use-toast";
 
 type Period = "biannually" | "annually" | "quarterly";
 
-type Props = {
-  params: {
-    product: string;
-  };
+const periodMap = {
+  annually: "一年",
+  biannually: "六个月",
+  quarterly: "三个月",
 };
 
 const formSchema = z.object({
@@ -63,46 +63,48 @@ export default function TelegramPremium() {
     console.log("httpError", httpError, isLoading);
     return <div>Loading...</div>;
   }
-  const plan = plans?.data.filter((plan) => plan.label === "premium")[0];
-  const displayPlans = [
-    { name: "一年", ...plan.annually },
-    { name: "六个月", ...plan.biannually },
-    { name: "三个月", ...plan.quarterly },
-  ];
+
+  // 转成map
+  const premium = plans?.data.find((plan) => plan.label === "premium");
+
+  const plan: Record<string, any> = Object.fromEntries(
+    premium.sku.map((item) => [item.label, item])
+  );
+
+  const displayPlans =
+    premium.sku.map((p) => ({
+      name: periodMap[p.label],
+      key: p.label,
+      ...p,
+    })) || [];
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // console.log(values);
+    // console.info("values: ", values);
   }
 
   const referralId = GetReferralId();
 
-  const PeriodSelector = ({ onPeriodChange }) => {
-    const [period, setPeriod] = useState<Period>("annually");
+  const PeriodSelector = ({ onSkuChange }) => {
+    const [sku, setSku] = useState<Period>("annually");
 
     useEffect(() => {
-      onPeriodChange(period);
-    }, [period]);
+      onSkuChange(sku);
+    }, [sku]);
 
     return (
       <div className="space-y-4">
         <span>选择周期：</span>
         <RadioGroup
-          value={period}
-          onValueChange={(value) => setPeriod(value as Period)}
+          value={sku}
+          onValueChange={(value) => setSku(value as Period)}
         >
           <div className="space-y-2">
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="annually" id="annually" />
-              <Label htmlFor="annually">一年</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="biannually" id="biannually" />
-              <Label htmlFor="biannually">六个月</Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="quarterly" id="quarterly" />
-              <Label htmlFor="quarterly">三个月</Label>
-            </div>
+            {displayPlans.map((plan) => (
+              <div key={plan.key} className="flex items-center space-x-2">
+                <RadioGroupItem value={plan.key} id={plan.key} />
+                <Label htmlFor={plan.key}>{plan.name}</Label>
+              </div>
+            ))}
           </div>
         </RadioGroup>
       </div>
@@ -134,9 +136,9 @@ export default function TelegramPremium() {
                     </FormControl>
                     <FormDescription className="text-gray-300">
                       请输入自己或他人 Telegram 用户名
-                      <span className="block text-red-500">
+                      {/* <span className="block text-red-500">
                         如果您或他人已开通 Premium，无法重复续订。
-                      </span>
+                      </span> */}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -145,15 +147,15 @@ export default function TelegramPremium() {
             </div>
           </Card>
           <PaymentModal
-            plan={plan}
+            plan={premium}
             variant="new"
-            defaultPeriod="annually"
+            defaultSku="annually"
             product="TinyTelegramStore"
             onSuccess={() => {
               router.push(`/teshop/tinystore/buy`);
             }}
-            periodSelector={(onPeriodChange) => (
-              <PeriodSelector onPeriodChange={onPeriodChange} />
+            skuSelector={(onSkuChange) => (
+              <PeriodSelector onSkuChange={onSkuChange} />
             )}
             extraFields={{
               username: form.getValues("username"),
@@ -163,19 +165,6 @@ export default function TelegramPremium() {
             <Button
               type="submit"
               className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
-              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                const user = window.Telegram.WebApp.initDataUnsafe.user;
-                if (
-                  user?.username === form.getValues("username") &&
-                  user?.is_premium
-                ) {
-                  toast({
-                    title: "提示",
-                    description: "您已开通 Premium，无法重复续订。",
-                  });
-                  e.preventDefault();
-                }
-              }}
             >
               提交
             </Button>

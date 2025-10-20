@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server'
 import Negotiator from 'negotiator'
 import { match as matchLocale } from '@formatjs/intl-localematcher'
 
-import { i18n } from './src/lib/i18n/dictionary'
+import { i18n } from './lib/i18n/dictionary'
 
 function getLocale(request: NextRequest): string | undefined {
   // Negotiator expects plain object so we need to transform headers

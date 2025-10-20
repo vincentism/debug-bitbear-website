@@ -2,20 +2,20 @@
 
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { use } from "react";
 import TelegramPremium from "./@premium";
 import TelegramStars from "./@starts";
 import GoBack from "@/src/ui/components/navbar/GoBack";
 
 type Props = {
-  params: {
+  params: Promise<{
     product: "telegram-premium" | "telegram-stars";
-  };
+  }>;
 };
 
 export default function Page({ params }: Props) {
   const router = useRouter();
-  const product = params.product;
+  const { product } = use(params);
 
   const Product = () => {
     switch (product) {

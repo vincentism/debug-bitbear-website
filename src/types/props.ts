@@ -1,7 +1,7 @@
 interface LangProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
 export type {

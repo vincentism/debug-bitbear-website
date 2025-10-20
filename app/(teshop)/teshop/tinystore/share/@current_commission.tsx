@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/src/lib/utils";
+import { cn } from "@/lib/utils";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import { ChevronRight, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";

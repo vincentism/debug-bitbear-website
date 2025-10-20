@@ -80,7 +80,7 @@
     "edit": "Edit",
     "unbind": "Unbind",
     "no_group": "You have not linked any group chat yet. Click the \"Add groups\" button in the upper right corner to add a new group chat.",
-    "add_group": "Add groups",
+    "add_group": "Add bot to group chat",
     "refresh_group": "Refresh groups",
     "submit": "Submit",
     "add": "Add",
@@ -173,7 +173,9 @@
           "ar": "Arabic",
           "hi": "Hindi",
           "km": "Khmer",
-          "fa": "Persian"
+          "fa": "Persian",
+          "my": "Burmese",
+          "uz": "Uzbek"
         },
         "explanation": {
           "if": "if",
@@ -254,8 +256,10 @@
       "bind_group": "Bind Group",
       "bound_groups": "Bound Groups",
       "my_groups": "Group Management",
-      "relate_alert_1": "1️⃣ When there is no response (usually on PC), try manually adding the bot to the group.",
-      "relate_alert_2": "2️⃣ If your group does not appear below, try removing the bot from the group and adding it back in."
+      "group_count": "{{count}} groups",
+      "search_placeholder": "Search groups",
+      "no_search_results": "No groups match your search",
+      "relate_alert": "If your group does not appear below, try removing the bot from the group and adding it back in."
     },
     "plans": {
       "current_plan": "Current Plan",
@@ -293,7 +297,11 @@
         "no_ads": "No Ads",
         "voice_translation": "Voice Translation",
         "custom_bot": "Custom Bot",
-        "custom_bot_tip": "Create & customize your own bot from @BotFather"
+        "custom_bot_tip": "Create & customize your own bot from @BotFather",
+        "custom_translator": "Custom Translator",
+        "custom_translator_tip": "Use your own translator(like Google/OpenAI protocol's translator)",
+        "translate_perception": "Context Awareness",
+        "translate_perception_tip": "By understanding the context, improve the accuracy of translation"
       }
     }
   },

@@ -1,11 +1,7 @@
 "use client";
 
-import React from "react";
-import { useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 
 export default function Page() {
-  const router = useRouter();
-  const hash = typeof window !== "undefined" ? window.location.hash : "";
-  router.replace(`/teshop/transchat/groups${hash}`);
   return <div></div>;
 }

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React from "react";
+import React, { use } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/src/ui/components/ui/button";
 import {
@@ -27,7 +27,11 @@ import {
   ticketOwnSettings,
   useTicketDetail,
 } from "../checkout/@service";
-import { PaymentModal, usePlans } from "@/src/ui/components/payment";
+import {
+  convertPlan,
+  PaymentModal,
+  usePlans,
+} from "@/src/ui/components/payment";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import Loading from "./@loading";
@@ -39,11 +43,12 @@ import GoBack from "@/src/ui/components/navbar/GoBack";
 export default function TicketDetailPage({
   params,
 }: {
-  params: { ticket: number };
+  params: Promise<{ ticket: number }>;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
   const axios = useAxios();
+  const { ticket: ticketId } = use(params);
 
   const {
     plans: plansData,
@@ -56,11 +61,13 @@ export default function TicketDetailPage({
     isLoading,
     error: ticketHttpError,
     mutate,
-  } = useTicketDetail(params.ticket);
+  } = useTicketDetail(ticketId);
 
   if (isPlansLoading || isLoading) {
     return <Loading />;
   }
+
+  const plan = plansData.data.find((plan) => plan.label === ticket.label);
 
   const handleUnbindTicket = async (bind_target: string) => {
     try {
@@ -170,12 +177,12 @@ export default function TicketDetailPage({
           <PaymentModal
             ticket={ticket}
             variant="renew"
-            plan={plansData.data.find((plan) => plan.label === ticket.label)}
+            plan={convertPlan(plan)}
             product="TransChat"
             onSuccess={() => {
               router.push(`/teshop/transchat/tickets`); // 重定向到 套餐页面
             }}
-            periodSelector={(onPeriodChange) => (
+            skuSelector={(onPeriodChange) => (
               <PeriodSelector onPeriodChange={onPeriodChange} />
             )}
           >
@@ -185,11 +192,11 @@ export default function TicketDetailPage({
           </PaymentModal>
         </div>
 
-        {ticketOwnSettings(ticket) && (
+        {ticketOwnSettings(plan) && (
           <div className={"flex gap-2"}>
-            <SettingsModal ticket={ticket}>
+            <SettingsModal ticket={ticket} plan={plan}>
               <Button
-                variant="outline"
+                variant="default"
                 className=""
                 size="sm"
                 disabled={ticketExpired(ticket)}
@@ -215,7 +222,7 @@ export default function TicketDetailPage({
             size="sm"
             onClick={() => {}}
           >
-            <Plus className="h-4 w-4 mr-1" />
+            <Plus className="h-4 w-4" />
             {t("transchat.groups.bind_group")}
           </Button>
         </ChoiceGroup>

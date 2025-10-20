@@ -10,7 +10,7 @@ import {
 } from "@/src/ui/components/ui/alert";
 import { useRouter } from "next/navigation";
 import { ticketExpired, useTickets } from "./checkout/@service";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
 // 购买的套餐列表
@@ -38,7 +38,7 @@ export default function TicketsPage() {
             router.push("/teshop/transchat/tickets/checkout");
           }}
         >
-          <Plus className="mr-2 h-4 w-4" /> {t("transchat.plans.buy_title")}
+          <Plus className="h-4 w-4" /> {t("transchat.plans.buy_title")}
         </Button>
       </div>
 

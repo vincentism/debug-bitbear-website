@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { Suspense, useState } from "react";
+import { use, Suspense, useEffect, useState } from "react";
 import Loading from "./@loading";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
+import { Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
 import { UpdateTargetConfig, useTargetDetail } from "./@service";
@@ -12,16 +12,31 @@ import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./@choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
 import ChoiceLang from "./@choice_lang";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@/lib/utils";
 import GoBack from "@/src/ui/components/navbar/GoBack";
 
 // group 是 group id
-export default function GroupPage({ params }: { params: { group: string } }) {
+export default function GroupPage({
+  params,
+}: {
+  params: Promise<{ group: string }>;
+}) {
   const router = useRouter();
   const axios = useAxios();
-  const groupId = params.group;
+  const { group: groupId } = use(params);
   const [isUnbinding, setIsUnbinding] = useState(false);
   const { group, isLoading, error, mutate } = useTargetDetail(groupId);
+  const [langTargets, setLangTargets] = useState<
+    { source: string; target: string }[]
+  >([]);
+
+  useEffect(() => {
+    if (group?.target?.config?.targets) {
+      setLangTargets(
+        group.target.config.targets.map((target) => ({ ...target }))
+      );
+    }
+  }, [group?.target?.id, group?.target?.config?.targets]);
 
   // 如果 loding 则显示 loading
   if (isLoading) {
@@ -32,8 +47,6 @@ export default function GroupPage({ params }: { params: { group: string } }) {
     router.back();
     return;
   }
-
-  let langTargets = group.target.config.targets;
 
   const handleUnbindTicket = async () => {
     if (!group.target.related_ticket_id) return;
@@ -96,7 +109,7 @@ export default function GroupPage({ params }: { params: { group: string } }) {
           bind_target: group.target.bind_target,
           config: {
             enabled: enabled,
-            targets: langTargets,
+            targets: targets,
           },
         } as UpdateTargetConfig)
       );
@@ -239,34 +252,41 @@ export default function GroupPage({ params }: { params: { group: string } }) {
               语言配置({langTargets.length}/{maxLangs})
             </span>
             <Button
-              disabled={langTargets.length >= maxLangs}
+              // disabled={langTargets.length >= maxLangs}
               variant="outline"
-              size="xs"
+              size="sm"
               className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
               onClick={() => {
                 if (langTargets.length >= maxLangs) {
                   toast({
                     title: "已达到最大语言对数限制",
-                    description: `当前套餐最多支持 ${maxLangs} 对语言`,
+                    description: `当前套餐最多支持 ${maxLangs} 对语言，更多规则请升级套餐或联系我们升级套餐`,
                     variant: "destructive",
                   });
                   return;
                 }
-                langTargets.push({
-                  source: "zh",
-                  target: "en",
-                });
-                handleUpdateConfig(group.target.config.enabled, langTargets);
+                const updatedTargets = [
+                  ...langTargets,
+                  {
+                    source: "zh",
+                    target: "en",
+                  },
+                ];
+                setLangTargets(updatedTargets);
+                handleUpdateConfig(
+                  group.target.config.enabled,
+                  updatedTargets
+                );
               }}
             >
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4" />
               添加规则
             </Button>
           </div>
         </h5>
         <ul className="space-y-0 mt-2">
           {langTargets.map((lang, index) => (
-            <li key={lang.target} className="relative group">
+            <li key={"lang" + index} className="relative group">
               <ChoiceLang
                 index={index}
                 targetId={group.target.id}
@@ -275,10 +295,20 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                 supportedLanguages={Object.entries(
                   group.target.metadata.supported_languages
                 ).map(([code, name]) => ({ code, name }))}
-                onLanguagesChange={(source, target, index) => {
-                  langTargets[index].source = source;
-                  langTargets[index].target = target;
-                  handleUpdateConfig(group.target.config.enabled, langTargets);
+                onLanguagesChange={(source, target, changeIndex) => {
+                  const updatedTargets = langTargets.map((item, idx) =>
+                    idx === changeIndex
+                      ? {
+                          source,
+                          target,
+                        }
+                      : item
+                  );
+                  setLangTargets(updatedTargets);
+                  handleUpdateConfig(
+                    group.target.config.enabled,
+                    updatedTargets
+                  );
                 }}
                 className={cn(
                   index === 0 ? "rounded-t-lg" : "",
@@ -291,10 +321,13 @@ export default function GroupPage({ params }: { params: { group: string } }) {
                   size="icon"
                   className="absolute right-2 top-1/2 -translate-y-1/2 transition-opacity"
                   onClick={() => {
-                    langTargets.splice(index, 1);
+                    const updatedTargets = langTargets.filter(
+                      (_, idx) => idx !== index
+                    );
+                    setLangTargets(updatedTargets);
                     handleUpdateConfig(
                       group.target.config.enabled,
-                      langTargets
+                      updatedTargets
                     );
                   }}
                 >

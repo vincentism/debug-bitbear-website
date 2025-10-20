@@ -1,15 +1,16 @@
 import "../../globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { AiOutlineMail, AiFillTwitterCircle } from "react-icons/ai";
 
-import { Locale, i18n } from "@/src/lib/i18n/dictionary";
+import { Locale, i18n } from "@/lib/i18n/dictionary";
+import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { WebsiteInsights } from "@/src/ui/components/insights";
 import Navbar from "@/src/ui/components/navbar/Navbar";
 import { Title } from "@/src/types/constant";
-import { cn } from "@/src/lib/utils";
-import React from "react";
+import { cn } from "@/lib/utils";
+import React, { use } from "react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     siteName: Title,
     alternateLocale: "en_US",
     images: "https://assets.bitbear.net/bitbear-ogimage.jpg",
-    url: "https://bitbear.net",
+    url: "https://www.bitbear.net",
     countryName: Title,
   },
   twitter: {
@@ -70,16 +71,17 @@ export const metadata: Metadata = {
   // robots: {
   //   googleBot: {},
   // },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-  },
   generator: "Next.js",
   authors: {
     name: Title,
-    url: "https://bitbear.net",
+    url: "https://www.bitbear.net",
   },
   applicationName: Title,
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default async function RootLayout({
@@ -87,83 +89,87 @@ export default async function RootLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { lang: Locale };
+  params: Promise<{ lang: Locale }>;
 }) {
   const year = new Date();
+  const p = await params;
 
   const CardIcon = ({ src, className }: { src: string; className?: any }) => {
-    return <img src={src} className={cn("h-12", className)}></img>;
+    return <img alt="" src={src} className={cn("h-12", className)}></img>;
   };
 
   return (
-    <html lang={params.lang} data-theme="light">
+    <html lang={p.lang} data-theme="light">
       <head></head>
       <body className={inter.className}>
-        <>
-          <Navbar params={params} />
-          <div className={"max-w-4xl px-2 lg:container mx-auto"}>
-            <main className="flex flex-col justify-between">{children}</main>
-          </div>
-          <footer>
-            <div
-              className={
-                "max-w-4xl px-4 lg:container mx-auto mt-9 text-center text-xs"
-              }
-            >
-              <div className={"mt-2"}></div>
-              <div className={"mt-2"}>
-                <AiOutlineMail className={"inline"} />
-                &nbsp;
-                <Link href={"mailto:admin@bitbear.net"}>admin@bitbear.net</Link>
-                &nbsp;&nbsp;&nbsp;
-                <Link href={"https://t.me/bitbear_channel"} target={"_blank"}>
-                  <img
-                    src={"/logos/telegram.svg"}
-                    width={"18"}
-                    alt={"telegram"}
-                    className={"inline-block mr-1"}
-                  />
-                  Telegram channel
-                </Link>
-                &nbsp;&nbsp;&nbsp;
-                <Link href={"https://x.com/moli520"} target={"_blank"}>
-                  <AiFillTwitterCircle
-                    className={"inline-block mr-1"}
-                    size={20}
-                    color={"#1DA1F2"}
-                  />
-                  <span className={"font-bold"}>Twitter(𝕏)</span>
-                </Link>
-              </div>
-
-              <div className="mt-2">
-                <span color="muted">
-                  Copyright © {year.getFullYear()} BitBear Studio
-                </span>
-              </div>
-
-              <div className="mt-2 flex gap-1 content-start">
-                <div className="grow"></div>
-                <div className="grow-0">
-                  <CardIcon src="/assets/alipay.png" />
-                </div>
-                <div className="grow-0">
-                  <CardIcon src="/assets/mastercard.png" />
-                </div>
-                <div className="grow-0">
-                  <CardIcon src="/assets/visacard.png" />
-                </div>
-                <div className="grow-0">
-                  <CardIcon src="/assets/usdt.png" className={"h-8 mt-2"} />
-                </div>
-                <div className="grow"></div>
-              </div>
+        <I18nProvider lang={p.lang}>
+          <>
+            <Navbar params={Promise.resolve(p)} />
+            <div className={"max-w-4xl px-2 lg:container mx-auto"}>
+              <main className="flex flex-col justify-between">{children}</main>
             </div>
-            <div></div>
-          </footer>
-        </>
+            <footer>
+              <div
+                className={
+                  "max-w-4xl px-4 lg:container mx-auto mt-9 text-center text-xs"
+                }
+              >
+                <div className={"mt-2"}></div>
+                <div className={"mt-2"}>
+                  <AiOutlineMail className={"inline"} />
+                  &nbsp;
+                  <Link href={"mailto:admin@bitbear.net"}>
+                    admin@bitbear.net
+                  </Link>
+                  &nbsp;&nbsp;&nbsp;
+                  <Link href={"https://t.me/bitbear_channel"} target={"_blank"}>
+                    <img
+                      src={"/logos/telegram.svg"}
+                      width={"18"}
+                      alt={"telegram"}
+                      className={"inline-block mr-1"}
+                    />
+                    Telegram channel
+                  </Link>
+                  &nbsp;&nbsp;&nbsp;
+                  <Link href={"https://x.com/moli520"} target={"_blank"}>
+                    <AiFillTwitterCircle
+                      className={"inline-block mr-1"}
+                      size={20}
+                      color={"#1DA1F2"}
+                    />
+                    <span className={"font-bold"}>Twitter(𝕏)</span>
+                  </Link>
+                </div>
 
-        <WebsiteInsights />
+                <div className="mt-2">
+                  <span color="muted">
+                    Copyright © {year.getFullYear()} BitBear Studio
+                  </span>
+                </div>
+
+                <div className="mt-2 flex gap-1 content-start">
+                  <div className="grow"></div>
+                  <div className="grow-0">
+                    <CardIcon src="/assets/alipay.png" />
+                  </div>
+                  <div className="grow-0">
+                    <CardIcon src="/assets/mastercard.png" />
+                  </div>
+                  <div className="grow-0">
+                    <CardIcon src="/assets/visacard.png" />
+                  </div>
+                  <div className="grow-0">
+                    <CardIcon src="/assets/usdt.png" className={"h-8 mt-2"} />
+                  </div>
+                  <div className="grow"></div>
+                </div>
+              </div>
+              <div></div>
+            </footer>
+            <WebsiteInsights />
+          </>
+        </I18nProvider>
       </body>
     </html>
   );

@@ -80,7 +80,7 @@
     "edit": "编辑",
     "unbind": "解除绑定",
     "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
-    "add_group": "添加群",
+    "add_group": "添加机器人到群组",
     "refresh_group": "刷新群组",
     "submit": "提交",
     "add": "添加",
@@ -173,7 +173,9 @@
           "ar": "阿拉伯语",
           "hi": "印地语",
           "km": "高棉语",
-          "fa": "波斯语"
+          "fa": "波斯语",
+          "my": "缅甸语",
+          "uz": "乌兹别克语"
         },
         "explanation": {
           "if": "如果是",
@@ -254,8 +256,10 @@
       "bind_group": "绑定群",
       "bound_groups": "绑定的群聊",
       "my_groups": "群管理",
-      "relate_alert_1": "1️⃣ 当点击无反应时（通常是PC端），可尝试手动将机器人添加进群。",
-      "relate_alert_2": "2️⃣ 如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
+      "group_count": "共 {{count}} 个群聊",
+      "search_placeholder": "搜索群聊",
+      "no_search_results": "未找到匹配的群聊",
+      "relate_alert": "如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
     },
     "plans": {
       "current_plan": "当前套餐",
@@ -293,7 +297,11 @@
         "no_ads": "免广告",
         "voice_translation": "语音翻译",
         "custom_bot": "自定义机器人",
-        "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人"
+        "custom_bot_tip": "可从 @BotFather 创建&自定义自己的机器人",
+        "custom_translator": "自定义翻译器",
+        "custom_translator_tip": "可使用自己的翻译器(如Google/OpenAI协议的翻译服务)",
+        "translate_perception": "上下文感知",
+        "translate_perception_tip": "通过理解上下文，提升翻译的准确性"
       }
     }
   },

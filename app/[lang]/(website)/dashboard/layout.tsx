@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { RecoilRoot } from "recoil";
 import { getSession } from "@/src/ui/utils/supabase";
 import { Toaster } from "@/src/ui/components/ui/toaster";
 import { useEffect } from "react";
+import { TabsProvider } from "@/src/state/userTabs";
+import "@/lib/i18n/i18n";
 
 export default function DashboardLayout({
   children,
@@ -22,9 +23,11 @@ export default function DashboardLayout({
   }, []);
 
   return (
-    <div>
-      <RecoilRoot>{children}</RecoilRoot>
-      <Toaster />
-    </div>
+    <TabsProvider>
+      <div>
+        {children}
+        <Toaster />
+      </div>
+    </TabsProvider>
   );
 }
