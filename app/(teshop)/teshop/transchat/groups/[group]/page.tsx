@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
-import { UpdateTargetConfig, useTargetDetail } from "./@service";
+import { TargetConfig, UpdateTargetConfig, useTargetDetail } from "./@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./@choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
@@ -43,17 +43,24 @@ export default function GroupPage({
   const { group: groupId } = use(params);
   const [isUnbinding, setIsUnbinding] = useState(false);
   const { group, isLoading, error, mutate } = useTargetDetail(groupId);
+  const [isEnabled, setIsEnabled] = useState(false);
+  const [translateMode, setTranslateMode] = useState<"auto" | "manual">("auto");
   const [langTargets, setLangTargets] = useState<
     { source: string; target: string }[]
   >([]);
 
   useEffect(() => {
-    if (group?.target?.config?.targets) {
+    if (!group?.target?.config) return;
+
+    setIsEnabled(group.target.config.enabled);
+    setTranslateMode(group.target.config.translate_mode ?? "auto");
+
+    if (group.target.config.targets) {
       setLangTargets(
         group.target.config.targets.map((target) => ({ ...target }))
       );
     }
-  }, [group?.target?.id, group?.target?.config?.targets]);
+  }, [group?.target?.id, group?.target?.config]);
 
   // 如果 loding 则显示 loading
   if (isLoading) {
@@ -114,20 +121,29 @@ export default function GroupPage({
     }
   };
 
-  const handleUpdateConfig = async (
-    enabled: boolean,
-    targets: { source: string; target: string }[]
-  ) => {
+  const handleUpdateConfig = async (configPatch: Partial<TargetConfig>) => {
+    const nextConfig: TargetConfig = {
+      enabled:
+        typeof configPatch.enabled === "boolean"
+          ? configPatch.enabled
+          : isEnabled,
+      targets: configPatch.targets ?? langTargets,
+      translate_mode: configPatch.translate_mode ?? translateMode ?? "auto",
+    };
+
+    setIsEnabled(nextConfig.enabled);
+    if (configPatch.targets) {
+      setLangTargets(nextConfig.targets);
+    }
+    setTranslateMode(nextConfig.translate_mode ?? "auto");
+
     try {
       await axios().then((ax) =>
         ax.patch(`/api/target/TransChat/update`, {
           id: group.target.id,
           product: group.target.product,
           bind_target: group.target.bind_target,
-          config: {
-            enabled: enabled,
-            targets: targets,
-          },
+          config: nextConfig,
         } as UpdateTargetConfig)
       );
       toast({
@@ -253,9 +269,9 @@ export default function GroupPage({
             </ItemContent>
             <ItemActions>
               <Switch
-                checked={group.target.config.enabled}
+                checked={isEnabled}
                 onCheckedChange={(enable) => {
-                  handleUpdateConfig(enable, langTargets);
+                  handleUpdateConfig({ enabled: enable });
                 }}
                 className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
               />
@@ -271,10 +287,13 @@ export default function GroupPage({
                 type="single"
                 variant="outline"
                 size="sm"
+                value={translateMode}
                 onValueChange={(val: string) => {
-                  console.info("--- ", val);
+                  if (!val) return;
+                  const mode = val as "auto" | "manual";
+                  if (mode === translateMode) return;
+                  handleUpdateConfig({ translate_mode: mode });
                 }}
-                defaultValue={group.target.config.translate_mode ?? "auto"}
               >
                 <ToggleGroupItem value="auto">自动</ToggleGroupItem>
                 <ToggleGroupItem value="manual">手动</ToggleGroupItem>
@@ -309,8 +328,7 @@ export default function GroupPage({
                     target: "en",
                   },
                 ];
-                setLangTargets(updatedTargets);
-                handleUpdateConfig(group.target.config.enabled, updatedTargets);
+                handleUpdateConfig({ targets: updatedTargets });
               }}
             >
               <Plus className="h-4 w-4" />
@@ -338,11 +356,7 @@ export default function GroupPage({
                         }
                       : item
                   );
-                  setLangTargets(updatedTargets);
-                  handleUpdateConfig(
-                    group.target.config.enabled,
-                    updatedTargets
-                  );
+                  handleUpdateConfig({ targets: updatedTargets });
                 }}
                 className={cn(
                   index === 0 ? "rounded-t-lg" : "",
@@ -358,11 +372,7 @@ export default function GroupPage({
                     const updatedTargets = langTargets.filter(
                       (_, idx) => idx !== index
                     );
-                    setLangTargets(updatedTargets);
-                    handleUpdateConfig(
-                      group.target.config.enabled,
-                      updatedTargets
-                    );
+                    handleUpdateConfig({ targets: updatedTargets });
                   }}
                 >
                   <X className="h-4 w-4" />
