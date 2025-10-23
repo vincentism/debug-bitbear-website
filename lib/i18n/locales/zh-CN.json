@@ -267,7 +267,7 @@
       },
       "detail": {
         "model": "AI模型",
-        "model_name_gpt41": "GPT4.1",
+        "model_name_gpt41": "GPT5",
         "model_name_normal": "快速模型",
         "bound_groups_number": "可绑定群组数",
         "max_langs": "支持语言对数",

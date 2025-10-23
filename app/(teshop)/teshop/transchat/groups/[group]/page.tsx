@@ -15,6 +15,23 @@ import ChoiceLang from "./@choice_lang";
 import { cn } from "@/lib/utils";
 import GoBack from "@/src/ui/components/navbar/GoBack";
 
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "@/src/ui/components/ui/item";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/src/ui/components/ui/toggle-group";
+
 // group 是 group id
 export default function GroupPage({
   params,
@@ -200,7 +217,7 @@ export default function GroupPage({
                   onClick={handleUnbindTicket}
                   disabled={isUnbinding}
                 >
-                  <Unlink className="h-4 w-4 mr-2" />
+                  <Unlink className="h-4 w-4" />
                   退出
                 </Button>
               </span>
@@ -230,9 +247,15 @@ export default function GroupPage({
               </span>
             </div>
           )}
-          <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
-            <span className="text-sm font-medium text-gray-500">开启翻译</span>
-            <span className="text-sm font-semibold">
+          <div className="flex justify-between items-center p-1 bg-white rounded-b-lg shadow"></div>
+        </div>
+
+        <ItemGroup className="mt-6 border-1 bg-white rounded-lg shadow">
+          <Item variant="default">
+            <ItemContent>
+              <ItemTitle>开启翻译</ItemTitle>
+            </ItemContent>
+            <ItemActions>
               <Switch
                 checked={group.target.config.enabled}
                 onCheckedChange={(enable) => {
@@ -240,11 +263,29 @@ export default function GroupPage({
                 }}
                 className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
               />
-            </span>
-          </div>
-
-          <div className="flex justify-between items-center p-1 bg-white rounded-b-lg shadow"></div>
-        </div>
+            </ItemActions>
+          </Item>
+          <ItemSeparator />
+          <Item variant="default">
+            <ItemContent>
+              <ItemTitle>翻译模式</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                size="sm"
+                onValueChange={(val: string) => {
+                  console.info("--- ", val);
+                }}
+                defaultValue={group.target.config.translate_mode ?? "auto"}
+              >
+                <ToggleGroupItem value="auto">自动</ToggleGroupItem>
+                <ToggleGroupItem value="manual">手动</ToggleGroupItem>
+              </ToggleGroup>
+            </ItemActions>
+          </Item>
+        </ItemGroup>
 
         <h5 className="text-sm mt-6 ml-2">
           <div className="flex justify-between items-center mt-2">
@@ -273,10 +314,7 @@ export default function GroupPage({
                   },
                 ];
                 setLangTargets(updatedTargets);
-                handleUpdateConfig(
-                  group.target.config.enabled,
-                  updatedTargets
-                );
+                handleUpdateConfig(group.target.config.enabled, updatedTargets);
               }}
             >
               <Plus className="h-4 w-4" />

@@ -12,6 +12,7 @@ export const getBotName = () => {
 
 
 export interface TargetConfig {
+  translate_mode?: "auto" | "manual";
   enabled: boolean;
   targets:
   {
