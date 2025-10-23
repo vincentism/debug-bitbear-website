@@ -193,22 +193,20 @@ export default function GroupPage({
 
         <div className="space-y-0 mt-6">
           <div className="flex justify-between items-center px-4 py-2 bg-white rounded-t-lg shadow">
-            <span className="text-sm font-medium text-gray-500">套餐</span>
+            <span className="text-sm font-medium">套餐</span>
             <span className="text-sm font-semibold">
               {group.ticket ? group.ticket.name : "Free"}
             </span>
           </div>
           <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
-            <span className="text-sm font-medium text-gray-500">到期时间</span>
+            <span className="text-sm font-medium">到期时间</span>
             <span className="text-sm font-semibold">
               {group.ticket ? group.ticket.expire : "-"}
             </span>
           </div>
           {group.target.related_ticket_id && (
             <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
-              <span className="text-sm font-medium text-gray-500">
-                退出套餐
-              </span>
+              <span className="text-sm font-medium">退出套餐</span>
               <span className="text-sm font-semibold">
                 <Button
                   variant="outline"
@@ -225,13 +223,11 @@ export default function GroupPage({
           )}
           {!group.target.related_ticket_id && (
             <div className="flex justify-between items-center px-4 py-2 bg-white shadow">
-              <span className="text-sm font-medium text-gray-500">
-                加入套餐
-              </span>
+              <span className="text-sm font-medium">关联套餐</span>
               <span className="text-sm font-semibold">
                 <ChoiceTicket
                   onChoice={(ticketId) => {
-                    console.log("加入套餐", ticketId);
+                    console.log("关联套餐", ticketId);
                     handleBindTicket(ticketId);
                   }}
                 >
@@ -240,8 +236,8 @@ export default function GroupPage({
                     size="sm"
                     className="shadow-md transform transition-transform hover:scale-105 hover:shadow-lg"
                   >
-                    <LinkIcon className="h-4 w-4 mr-2" />
-                    加入
+                    <LinkIcon className="h-4 w-4" />
+                    关联套餐
                   </Button>
                 </ChoiceTicket>
               </span>
