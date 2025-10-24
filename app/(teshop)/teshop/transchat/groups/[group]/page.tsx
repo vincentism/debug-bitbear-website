@@ -4,7 +4,7 @@
 import { use, Suspense, useEffect, useState } from "react";
 import Loading from "./@loading";
 import { useRouter } from "next/navigation";
-import { Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
+import { Unlink, Link as LinkIcon, Plus, X, Info } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
 import {
@@ -36,6 +36,13 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@/src/ui/components/ui/toggle-group";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/src/ui/components/ui/popover";
+import { useTranslation } from "react-i18next";
+import { Kbd } from "@/src/ui/components/ui/kbd";
 
 // group 是 group id
 export default function GroupPage({
@@ -43,6 +50,7 @@ export default function GroupPage({
 }: {
   params: Promise<{ group: string }>;
 }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const axios = useAxios();
   const { group: groupId } = use(params);
@@ -288,7 +296,21 @@ export default function GroupPage({
           <ItemSeparator />
           <Item variant="default">
             <ItemContent>
-              <ItemTitle>翻译模式</ItemTitle>
+              <ItemTitle>
+                <>{t("transchat.groups.translate_mode.label")}</>
+                <Popover>
+                  <PopoverTrigger>
+                    <Info className="h-4 w-4 ml-1 text-gray-500" />
+                  </PopoverTrigger>
+                  <PopoverContent className="bg-black text-white" side="top">
+                    {t("transchat.groups.translate_mode.auto")}:默认自动翻译
+                    <br />
+                    {t("transchat.groups.translate_mode.manual")}
+                    :仅在reply某消息后，发送<Kbd>!tl</Kbd> 或
+                    <Kbd>@TransChat_Bot</Kbd>命令时翻译该消息
+                  </PopoverContent>
+                </Popover>
+              </ItemTitle>
             </ItemContent>
             <ItemActions>
               <ToggleGroup
@@ -304,10 +326,10 @@ export default function GroupPage({
                 }}
               >
                 <ToggleGroupItem value={TranslateMode.AUTO}>
-                  自动
+                  {t("transchat.groups.translate_mode.auto")}
                 </ToggleGroupItem>
                 <ToggleGroupItem value={TranslateMode.MANUAL}>
-                  手动
+                  {t("transchat.groups.translate_mode.manual")}
                 </ToggleGroupItem>
               </ToggleGroup>
             </ItemActions>

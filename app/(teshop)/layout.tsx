@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 // import "@/lib/i18n/i18n"; // i18n的翻译初始化
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { useEffect } from "react";
+import { TooltipProvider } from "@/src/ui/components/ui/tooltip";
 
 export default function RootLayout({
   children,
@@ -52,7 +53,9 @@ export default function RootLayout({
                 console.log("Telegram Web App ready.");
               });`}
           </Script>
-          <main>{children}</main>
+          <TooltipProvider>
+            <main>{children}</main>
+          </TooltipProvider>
         </I18nProvider>
 
         <Toaster />

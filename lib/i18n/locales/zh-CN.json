@@ -239,7 +239,12 @@
       "group_count": "共 {{count}} 个群聊",
       "search_placeholder": "搜索群聊",
       "no_search_results": "未找到匹配的群聊",
-      "relate_alert": "如下方未出现您的群，可尝试将机器人移出群，再次添加进群。"
+      "relate_alert": "如下方未出现您的群，可尝试将机器人移出群，再次添加进群。",
+      "translate_mode": {
+        "label": "翻译模式",
+        "auto": "自动",
+        "manual": "手动"
+      }
     },
     "plans": {
       "current_plan": "当前套餐",
