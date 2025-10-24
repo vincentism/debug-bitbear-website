@@ -7,7 +7,12 @@ import { useRouter } from "next/navigation";
 import { Unlink, Link as LinkIcon, Plus, X } from "lucide-react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Switch } from "@/src/ui/components/ui/switch";
-import { TargetConfig, UpdateTargetConfig, useTargetDetail } from "./@service";
+import {
+  TargetConfig,
+  UpdateTargetConfig,
+  useTargetDetail,
+  TranslateMode,
+} from "./@service";
 import { useAxios } from "@/src/ui/utils/useAxios";
 import ChoiceTicket from "./@choice_ticket";
 import { toast } from "@/src/ui/components/ui/use-toast";
@@ -44,7 +49,9 @@ export default function GroupPage({
   const [isUnbinding, setIsUnbinding] = useState(false);
   const { group, isLoading, error, mutate } = useTargetDetail(groupId);
   const [isEnabled, setIsEnabled] = useState(false);
-  const [translateMode, setTranslateMode] = useState<"auto" | "manual">("auto");
+  const [translateMode, setTranslateMode] = useState<TranslateMode>(
+    TranslateMode.AUTO
+  );
   const [langTargets, setLangTargets] = useState<
     { source: string; target: string }[]
   >([]);
@@ -53,7 +60,7 @@ export default function GroupPage({
     if (!group?.target?.config) return;
 
     setIsEnabled(group.target.config.enabled);
-    setTranslateMode(group.target.config.translate_mode ?? "auto");
+    setTranslateMode(group.target.config.translate_mode ?? TranslateMode.AUTO);
 
     if (group.target.config.targets) {
       setLangTargets(
@@ -128,14 +135,15 @@ export default function GroupPage({
           ? configPatch.enabled
           : isEnabled,
       targets: configPatch.targets ?? langTargets,
-      translate_mode: configPatch.translate_mode ?? translateMode ?? "auto",
+      translate_mode:
+        configPatch.translate_mode ?? translateMode ?? TranslateMode.AUTO,
     };
 
     setIsEnabled(nextConfig.enabled);
     if (configPatch.targets) {
       setLangTargets(nextConfig.targets);
     }
-    setTranslateMode(nextConfig.translate_mode ?? "auto");
+    setTranslateMode(nextConfig.translate_mode ?? TranslateMode.AUTO);
 
     try {
       await axios().then((ax) =>
@@ -290,13 +298,17 @@ export default function GroupPage({
                 value={translateMode}
                 onValueChange={(val: string) => {
                   if (!val) return;
-                  const mode = val as "auto" | "manual";
+                  const mode = val as TranslateMode;
                   if (mode === translateMode) return;
                   handleUpdateConfig({ translate_mode: mode });
                 }}
               >
-                <ToggleGroupItem value="auto">自动</ToggleGroupItem>
-                <ToggleGroupItem value="manual">手动</ToggleGroupItem>
+                <ToggleGroupItem value={TranslateMode.AUTO}>
+                  自动
+                </ToggleGroupItem>
+                <ToggleGroupItem value={TranslateMode.MANUAL}>
+                  手动
+                </ToggleGroupItem>
               </ToggleGroup>
             </ItemActions>
           </Item>
