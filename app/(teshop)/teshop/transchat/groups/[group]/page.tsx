@@ -306,7 +306,7 @@ export default function GroupPage({
                     {t("transchat.groups.translate_mode.auto")}:默认自动翻译
                     <br />
                     {t("transchat.groups.translate_mode.manual")}
-                    :仅在reply某消息后，发送<Kbd>!tl</Kbd> 或
+                    :仅在reply某消息后，发送<Kbd>.tl</Kbd> 或
                     <Kbd>@TransChat_Bot</Kbd>命令时翻译该消息
                   </PopoverContent>
                 </Popover>
