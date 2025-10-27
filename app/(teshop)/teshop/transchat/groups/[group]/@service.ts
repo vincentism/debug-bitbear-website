@@ -10,8 +10,14 @@ export const getBotName = () => {
   return "TransChat_bot";
 };
 
+export enum TranslateMode {
+  AUTO = "auto",
+  MANUAL = "manual",
+}
+
 
 export interface TargetConfig {
+  translate_mode?: TranslateMode;
   enabled: boolean;
   targets:
   {
