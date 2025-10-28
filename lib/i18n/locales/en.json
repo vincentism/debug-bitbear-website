@@ -213,7 +213,8 @@
       "empty": "Please click the \"+\" button in the bottom right corner to add a new knowledge base.",
       "delete_knowledge": "Are you sure to delete the knowledge base?",
       "summary_placeholder": "Title (only displayed, does not affect the answer)",
-      "content_placeholder": "Knowledge base content"
+      "content_placeholder": "Knowledge base content",
+      "playground_title": "Playground"
     }
   },
   "payment_conform": {
