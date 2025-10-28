@@ -218,7 +218,7 @@
       "playground_title": "模拟问答"
     },
     "groups": {
-      "my_groups": "YourCopilot 群管理",
+      "my_groups": "群管理",
       "group_count": "共 {{count}} 个群聊",
       "add_group": "添加群聊",
       "search_placeholder": "搜索已绑定的群聊",

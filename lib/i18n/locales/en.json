@@ -218,7 +218,7 @@
       "playground_title": "Playground"
     },
     "groups": {
-      "my_groups": "YourCopilot Groups",
+      "my_groups": "Groups",
       "group_count": "{{count}} groups in total",
       "add_group": "Add group",
       "search_placeholder": "Search bound groups",
