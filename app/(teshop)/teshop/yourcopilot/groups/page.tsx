@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AlertCircle,
-  ChevronRight,
+  MoreHorizontal,
   Plus,
   RefreshCw,
-  Settings,
+  Trash2,
   X,
 } from "lucide-react";
 
@@ -21,7 +20,29 @@ import { Badge } from "@/src/ui/components/ui/badge";
 import { Button } from "@/src/ui/components/ui/button";
 import { Input } from "@/src/ui/components/ui/input";
 import { Skeleton } from "@/src/ui/components/ui/skeleton";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/src/ui/components/ui/dropdown-menu";
 import { useBoundGroups } from "@/src/ui/components/product/helper";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/src/ui/components/ui/avatar";
+import { useToast } from "@/src/ui/components/ui/use-toast";
+import { useAxios } from "@/src/ui/utils/useAxios";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "@/src/ui/components/ui/item";
 
 import * as service from "./@service";
 
@@ -36,6 +57,8 @@ export default function GroupsPage() {
     mutate,
   } = useBoundGroups<service.YourCopilotGroupConfig>("YourCopilot");
   const hasError = Boolean(httpError);
+  const axios = useAxios();
+  const { toast } = useToast();
 
   const filteredGroups = useMemo(() => {
     if (!groups) {
@@ -50,6 +73,28 @@ export default function GroupsPage() {
       return normalizedName.includes(lowerCasedTerm);
     });
   }, [groups, searchTerm]);
+
+  const handleDeleteGroup = async (groupId: number) => {
+    try {
+      await axios().then((ax) =>
+        ax.delete(`/api/target/YourCopilot/${groupId}`)
+      );
+      toast({
+        title: "删除成功",
+        variant: "success",
+        duration: 2000,
+      });
+      mutate();
+    } catch (error) {
+      console.error("删除群组失败", error);
+      toast({
+        title: "删除失败",
+        description: "请稍后重试",
+        variant: "destructive",
+        duration: 2000,
+      });
+    }
+  };
 
   if (isLoading && !groups) {
     return (
@@ -163,38 +208,68 @@ export default function GroupsPage() {
             </AlertDescription>
           </Alert>
         )}
-        <ul className="space-y-3">
-          {filteredGroups.map((group) => (
-            <li key={group.id}>
-              {/* TODO: 替换为群详情页路径 */}
-              <Link
-                prefetch={false}
-                href="#"
-                className="flex items-center p-3 bg-white rounded-lg shadow hover:shadow-md transition-shadow duration-200"
-              >
-                <img
-                  src={group.avatar}
-                  alt={`${group.name} avatar`}
-                  width={30}
-                  height={30}
-                  className="rounded-full"
-                />
-                <span className="flex-grow ml-4 text-lg truncate w-32">
-                  {group.name}
-                </span>
-                <span className="lex-grow ml-4 text-sm text-gray-600">
-                  <Badge
-                    className="ml-2"
-                    variant={group.related_ticket_id ? "gold" : "destructive"}
-                  >
-                    {group.related_ticket_id ? "Paid" : "Free"}
-                  </Badge>
-                </span>
-                <ChevronRight className="h-6 w-6 inline" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {filteredGroups.length > 0 && (
+          <ItemGroup className="rounded-lg border bg-white shadow-sm overflow-hidden">
+            {filteredGroups.map((group, index) => {
+              const groupInitial =
+                (group.name ?? "").trim().charAt(0).toUpperCase() || "?";
+
+              return (
+                <Fragment key={group.id}>
+                  <Item size="sm">
+                    <ItemMedia variant="image">
+                      <Avatar>
+                        <AvatarImage
+                          src={group.avatar}
+                          alt={`${group.name} avatar`}
+                          className="grayscale"
+                        />
+                        <AvatarFallback>{groupInitial}</AvatarFallback>
+                      </Avatar>
+                    </ItemMedia>
+                    <ItemContent className="gap-0">
+                      <ItemTitle className="text-base font-medium">
+                        {group.name}
+                      </ItemTitle>
+                    </ItemContent>
+                    <ItemActions>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="rounded-full"
+                          >
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem
+                            className="cursor-pointer text-destructive focus:text-destructive"
+                            onClick={async () => {
+                              if (
+                                !window.confirm(
+                                  "确定要删除该群组吗？此操作不可撤销。"
+                                )
+                              ) {
+                                return;
+                              }
+                              await handleDeleteGroup(group.id);
+                            }}
+                          >
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            <span>删除</span>
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </ItemActions>
+                  </Item>
+                  {index !== filteredGroups.length - 1 && <ItemSeparator />}
+                </Fragment>
+              );
+            })}
+          </ItemGroup>
+        )}
         {!isLoading &&
           totalGroups.length > 0 &&
           filteredGroups.length === 0 && (
