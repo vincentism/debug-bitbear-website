@@ -85,7 +85,8 @@
     "submit": "Submit",
     "add": "Add",
     "update": "Update",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "reset": "Reset"
   },
   "platform": {
     "telegram-group": "Telegram Group",

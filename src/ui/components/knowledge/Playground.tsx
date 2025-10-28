@@ -154,6 +154,11 @@ export function Playground() {
 
         <DrawerFooter>
           <div className="flex w-full items-center justify-between gap-2">
+            <DrawerClose asChild>
+              <Button variant="outline" disabled={isSubmitting}>
+                {t("confirm.cancel")}
+              </Button>
+            </DrawerClose>
             <Button
               variant="ghost"
               onClick={() => {
@@ -161,21 +166,14 @@ export function Playground() {
               }}
               disabled={isSubmitting}
             >
-              {t("confirm.reset", { defaultValue: "重置" })}
+              {t("confirm.reset")}
             </Button>
-            <div className="flex gap-2">
-              <DrawerClose asChild>
-                <Button variant="outline" disabled={isSubmitting}>
-                  {t("confirm.cancel", { defaultValue: "取消" })}
-                </Button>
-              </DrawerClose>
-              <Button onClick={handleSubmit} disabled={isSubmitting}>
-                {isSubmitting && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                )}
-                {t("confirm.submit", { defaultValue: "提交" })}
-              </Button>
-            </div>
+            <Button onClick={handleSubmit} disabled={isSubmitting}>
+              {isSubmitting && (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              )}
+              {t("confirm.submit")}
+            </Button>
           </div>
         </DrawerFooter>
       </DrawerContent>
