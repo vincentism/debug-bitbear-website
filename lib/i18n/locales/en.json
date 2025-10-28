@@ -216,6 +216,17 @@
       "summary_placeholder": "Title (only displayed, does not affect the answer)",
       "content_placeholder": "Knowledge base content",
       "playground_title": "Playground"
+    },
+    "groups": {
+      "my_groups": "YourCopilot Groups",
+      "group_count": "{{count}} groups in total",
+      "add_group": "Add group",
+      "search_placeholder": "Search bound groups",
+      "no_group": "No groups are connected yet. Invite the bot to a group first.",
+      "no_search_results": "No matching groups found",
+      "relate_alert": "If your group does not appear below, try inviting the bot to the group again.",
+      "refresh_group": "Refresh list",
+      "load_failed": "Failed to load the group list. Please try again later."
     }
   },
   "payment_conform": {
