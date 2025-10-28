@@ -216,6 +216,17 @@
       "summary_placeholder": "标题（仅展示，不影响问答结果）",
       "content_placeholder": "知识库内容",
       "playground_title": "模拟问答"
+    },
+    "groups": {
+      "my_groups": "YourCopilot 群管理",
+      "group_count": "共 {{count}} 个群聊",
+      "add_group": "添加群聊",
+      "search_placeholder": "搜索已绑定的群聊",
+      "no_group": "暂未绑定任何群聊，请先邀请机器人加入群聊。",
+      "no_search_results": "未找到匹配的群聊",
+      "relate_alert": "若下方未出现您的群，请尝试将机器人重新邀请进群。",
+      "refresh_group": "刷新列表",
+      "load_failed": "群列表加载失败，请稍后重试。"
     }
   },
   "payment_conform": {
