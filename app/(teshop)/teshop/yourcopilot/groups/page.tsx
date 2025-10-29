@@ -126,7 +126,7 @@ export default function GroupsPage() {
         <h2 className="text-lg font-semibold">
           {t("yourcopilot.groups.my_groups")}
           {totalGroups.length > 0 && (
-            <Badge variant="secondary" className="text-sm font-medium">
+            <Badge variant="secondary" className="text-sm font-medium ml-2">
               {t("yourcopilot.groups.group_count", {
                 count: totalGroups.length,
               })}
