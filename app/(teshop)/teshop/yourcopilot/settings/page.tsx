@@ -72,8 +72,9 @@ export default function SettingsPage() {
   const [personalSettings, setPersonalSettings] = useState<PersonalSettings>(
     DEFAULT_PERSONAL_SETTINGS
   );
-  const [groupSettings, setGroupSettings] =
-    useState<GroupSettings>(DEFAULT_GROUP_SETTINGS);
+  const [groupSettings, setGroupSettings] = useState<GroupSettings>(
+    DEFAULT_GROUP_SETTINGS
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -103,12 +104,6 @@ export default function SettingsPage() {
       controller.abort();
     };
   }, []);
-
-  const connectionStatus = useMemo(() => {
-    return personalSettings.connectedToTelegram
-      ? { label: "已连接", variant: "default" as const }
-      : { label: "未连接", variant: "secondary" as const };
-  }, [personalSettings.connectedToTelegram]);
 
   const handleSavePersonal = async () => {
     setIsSavingPersonal(true);
@@ -197,24 +192,24 @@ export default function SettingsPage() {
                 />
               </div>
 
-              <div className="flex flex-col gap-3 rounded-lg border p-4 bg-muted/30">
+              <div>
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-base font-medium">Telegram Business</p>
-                    <p className="text-sm text-muted-foreground">
-                      {personalSettings.connectedToTelegram
-                        ? "已连接到 chatbots，可在指定时间段内提供服务。"
-                        : "尚未连接 chatbots，请先完成授权。"}
-                    </p>
                   </div>
-                  <Badge variant={connectionStatus.variant}>
-                    {connectionStatus.label}
-                  </Badge>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <p className="text-sm text-muted-foreground mt-2 mb-2">
+                      {personalSettings.connectedToTelegram
+                        ? "✅已连接到 Chatbots，可在指定时间段内提供服务。"
+                        : "❌尚未连接 Chatbots，请先完成授权。"}
+                    </p>
+                  </div>
+
                   <div className="sm:col-span-2 space-y-2">
-                    <Label htmlFor="timezone">chatbots 时区</Label>
+                    <Label htmlFor="timezone">Chatbots 时区</Label>
                     <Select
                       value={personalSettings.timezone}
                       onValueChange={(value) =>
@@ -230,15 +225,18 @@ export default function SettingsPage() {
                       </SelectTrigger>
                       <SelectContent>
                         {timezones.map((timezone) => (
-                          <SelectItem key={timezone.value} value={timezone.value}>
+                          <SelectItem
+                            key={timezone.value}
+                            value={timezone.value}
+                          >
                             {timezone.label}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground">
-                      根据客户所在地区设置 chatbots 的服务时段，
-                      Copilot 会自动换算为本地时间。
+                      根据客户所在地区设置 Chatbots 的服务时段， Copilot
+                      会自动换算为本地时间。
                     </p>
                   </div>
 
@@ -336,7 +334,10 @@ export default function SettingsPage() {
               </div>
 
               <div className="flex justify-end">
-                <Button onClick={handleSaveGroup} disabled={isLoading || isSavingGroup}>
+                <Button
+                  onClick={handleSaveGroup}
+                  disabled={isLoading || isSavingGroup}
+                >
                   {isSavingGroup ? "保存中..." : "保存群聊设置"}
                 </Button>
               </div>
