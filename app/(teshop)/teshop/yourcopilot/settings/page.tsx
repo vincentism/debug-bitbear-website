@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Badge } from "@/src/ui/components/ui/badge";
 import { Button } from "@/src/ui/components/ui/button";
@@ -27,6 +27,23 @@ import {
   TabsTrigger,
 } from "@/src/ui/components/ui/tabs";
 import { useToast } from "@/src/ui/components/ui/use-toast";
+import { Result, useAxios } from "@/src/ui/utils/useAxios";
+import * as service from "../common";
+
+const GOODS_LABEL = service.ProductLabel;
+const PERSONAL_SETTINGS_OPTION = "personal_settings";
+const GROUP_SETTINGS_OPTION = "group_settings";
+
+interface OptionItem {
+  name: string;
+  value: unknown;
+  created_at: number;
+  updated_at: number;
+}
+
+interface ListOptionsResponse {
+  options: OptionItem[];
+}
 
 interface PersonalSettings {
   isEnabled: boolean;
@@ -66,6 +83,7 @@ const timeOptions = Array.from({ length: 24 }, (_, index) => {
 
 export default function SettingsPage() {
   const { toast } = useToast();
+  const axios = useAxios();
   const [isLoading, setIsLoading] = useState(true);
   const [isSavingPersonal, setIsSavingPersonal] = useState(false);
   const [isSavingGroup, setIsSavingGroup] = useState(false);
@@ -79,17 +97,78 @@ export default function SettingsPage() {
   useEffect(() => {
     const controller = new AbortController();
 
+    const mergeSettings = <T extends object>(
+      defaults: T,
+      option?: OptionItem
+    ): T => {
+      if (!option || option.value == null) {
+        return defaults;
+      }
+
+      const rawValue = option.value;
+      let parsed: unknown = rawValue;
+
+      if (typeof rawValue === "string") {
+        try {
+          parsed = JSON.parse(rawValue);
+        } catch (error) {
+          console.warn("解析配置失败，将使用默认值", error);
+          return defaults;
+        }
+      }
+
+      if (
+        typeof parsed === "object" &&
+        parsed !== null &&
+        !Array.isArray(parsed)
+      ) {
+        return { ...defaults, ...(parsed as Partial<T>) };
+      }
+
+      return defaults;
+    };
+
     async function fetchSettings() {
       setIsLoading(true);
       try {
-        await new Promise((resolve) => setTimeout(resolve, 500));
-        const data = {
-          personal: DEFAULT_PERSONAL_SETTINGS,
-          group: DEFAULT_GROUP_SETTINGS,
-        };
+        const { data } = await axios().then((ax) =>
+          ax.get<Result<ListOptionsResponse>>(
+            `/api/option/${GOODS_LABEL}/options`,
+            {
+              signal: controller.signal,
+            }
+          )
+        );
+
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        const options = data?.data?.options ?? [];
+        const personalOption = options.find(
+          (item) => item.name === PERSONAL_SETTINGS_OPTION
+        );
+        const groupOption = options.find(
+          (item) => item.name === GROUP_SETTINGS_OPTION
+        );
+
+        setPersonalSettings((prev) =>
+          mergeSettings(
+            { ...DEFAULT_PERSONAL_SETTINGS, ...prev },
+            personalOption
+          )
+        );
+        setGroupSettings((prev) =>
+          mergeSettings({ ...DEFAULT_GROUP_SETTINGS, ...prev }, groupOption)
+        );
+      } catch (error) {
         if (!controller.signal.aborted) {
-          setPersonalSettings(data.personal);
-          setGroupSettings(data.group);
+          console.error("获取设置失败", error);
+          toast({
+            title: "获取设置失败",
+            description: "请稍后重试",
+            variant: "destructive",
+          });
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -103,12 +182,18 @@ export default function SettingsPage() {
     return () => {
       controller.abort();
     };
-  }, []);
+  }, [axios, toast]);
 
   const handleSavePersonal = async () => {
     setIsSavingPersonal(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await axios().then((ax) =>
+        ax.patch(`/api/option/${GOODS_LABEL}/options`, {
+          options: {
+            [PERSONAL_SETTINGS_OPTION]: personalSettings,
+          },
+        })
+      );
       toast({
         title: "个人设置已保存",
         variant: "success",
@@ -130,7 +215,13 @@ export default function SettingsPage() {
   const handleSaveGroup = async () => {
     setIsSavingGroup(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await axios().then((ax) =>
+        ax.patch(`/api/option/${GOODS_LABEL}/options`, {
+          options: {
+            [GROUP_SETTINGS_OPTION]: groupSettings,
+          },
+        })
+      );
       toast({
         title: "群聊设置已保存",
         variant: "success",

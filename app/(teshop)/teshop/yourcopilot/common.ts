@@ -8,6 +8,5 @@ export interface YourCopilotGroupConfig {
   // }
 }
 
-export const getBotName = () => {
-  return "YourCopilotBot";
-};
+export const BotName = "YourCopilotBot"
+export const ProductLabel = "YourCopilot"

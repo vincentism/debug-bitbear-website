@@ -44,7 +44,7 @@ import {
   ItemTitle,
 } from "@/src/ui/components/ui/item";
 
-import * as service from "./@service";
+import * as service from "../common";
 
 export default function GroupsPage() {
   const { t } = useTranslation();
@@ -137,7 +137,7 @@ export default function GroupsPage() {
           variant="default"
           size="sm"
           onClick={() => {
-            const botName = service.getBotName();
+            const botName = service.BotName;
             window.Telegram.WebApp.openTelegramLink(
               `https://t.me/${botName}?startgroup`
             );
