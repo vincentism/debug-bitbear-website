@@ -55,7 +55,7 @@ export default function GroupsPage() {
     isLoading,
     error: httpError,
     mutate,
-  } = useBoundGroups<service.YourCopilotGroupConfig>("YourCopilot");
+  } = useBoundGroups<service.YourCopilotGroupConfig>(service.ProductLabel);
   const hasError = Boolean(httpError);
   const axios = useAxios();
   const { toast } = useToast();

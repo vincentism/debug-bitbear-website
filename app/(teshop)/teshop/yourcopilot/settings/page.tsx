@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import useSWR from "swr";
 
 import { Badge } from "@/src/ui/components/ui/badge";
 import { Button } from "@/src/ui/components/ui/button";
@@ -81,10 +82,33 @@ const timeOptions = Array.from({ length: 24 }, (_, index) => {
   return `${hour}:00`;
 });
 
+function mergeSettings<T extends object>(defaults: T, option?: OptionItem): T {
+  if (!option || option.value == null) {
+    return defaults;
+  }
+
+  const rawValue = option.value;
+  let parsed: unknown = rawValue;
+
+  if (typeof rawValue === "string") {
+    try {
+      parsed = JSON.parse(rawValue);
+    } catch (error) {
+      console.warn("解析配置失败，将使用默认值", error);
+      return defaults;
+    }
+  }
+
+  if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
+    return { ...defaults, ...(parsed as Partial<T>) };
+  }
+
+  return defaults;
+}
+
 export default function SettingsPage() {
   const { toast } = useToast();
   const axios = useAxios();
-  const [isLoading, setIsLoading] = useState(true);
   const [isSavingPersonal, setIsSavingPersonal] = useState(false);
   const [isSavingGroup, setIsSavingGroup] = useState(false);
   const [personalSettings, setPersonalSettings] = useState<PersonalSettings>(
@@ -93,96 +117,56 @@ export default function SettingsPage() {
   const [groupSettings, setGroupSettings] = useState<GroupSettings>(
     DEFAULT_GROUP_SETTINGS
   );
+  const fetchSettings = useCallback(
+    async (url: string) => {
+      const client = await axios();
+      const { data } = await client.get<Result<ListOptionsResponse>>(url);
+      return data?.data?.options ?? [];
+    },
+    [axios]
+  );
+
+  const {
+    data: optionsData,
+    error,
+    isLoading: swrIsLoading,
+    mutate,
+  } = useSWR<OptionItem[]>(`/api/option/${GOODS_LABEL}/options`, fetchSettings);
+
+  const isLoading = swrIsLoading && !optionsData;
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    const mergeSettings = <T extends object>(
-      defaults: T,
-      option?: OptionItem
-    ): T => {
-      if (!option || option.value == null) {
-        return defaults;
-      }
-
-      const rawValue = option.value;
-      let parsed: unknown = rawValue;
-
-      if (typeof rawValue === "string") {
-        try {
-          parsed = JSON.parse(rawValue);
-        } catch (error) {
-          console.warn("解析配置失败，将使用默认值", error);
-          return defaults;
-        }
-      }
-
-      if (
-        typeof parsed === "object" &&
-        parsed !== null &&
-        !Array.isArray(parsed)
-      ) {
-        return { ...defaults, ...(parsed as Partial<T>) };
-      }
-
-      return defaults;
-    };
-
-    async function fetchSettings() {
-      setIsLoading(true);
-      try {
-        const { data } = await axios().then((ax) =>
-          ax.get<Result<ListOptionsResponse>>(
-            `/api/option/${GOODS_LABEL}/options`,
-            {
-              signal: controller.signal,
-            }
-          )
-        );
-
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        const options = data?.data?.options ?? [];
-        const personalOption = options.find(
-          (item) => item.name === PERSONAL_SETTINGS_OPTION
-        );
-        const groupOption = options.find(
-          (item) => item.name === GROUP_SETTINGS_OPTION
-        );
-
-        setPersonalSettings((prev) =>
-          mergeSettings(
-            { ...DEFAULT_PERSONAL_SETTINGS, ...prev },
-            personalOption
-          )
-        );
-        setGroupSettings((prev) =>
-          mergeSettings({ ...DEFAULT_GROUP_SETTINGS, ...prev }, groupOption)
-        );
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          console.error("获取设置失败", error);
-          toast({
-            title: "获取设置失败",
-            description: "请稍后重试",
-            variant: "destructive",
-          });
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
+    if (!optionsData) {
+      return;
     }
 
-    void fetchSettings();
+    const personalOption = optionsData.find(
+      (item) => item.name === PERSONAL_SETTINGS_OPTION
+    );
+    const groupOption = optionsData.find(
+      (item) => item.name === GROUP_SETTINGS_OPTION
+    );
 
-    return () => {
-      controller.abort();
-    };
-  }, [axios, toast]);
+    setPersonalSettings((prev) =>
+      mergeSettings({ ...DEFAULT_PERSONAL_SETTINGS, ...prev }, personalOption)
+    );
+    setGroupSettings((prev) =>
+      mergeSettings({ ...DEFAULT_GROUP_SETTINGS, ...prev }, groupOption)
+    );
+  }, [optionsData]);
+
+  // useEffect(() => {
+  //   if (!error) {
+  //     return;
+  //   }
+
+  //   console.error("获取设置失败", error);
+  //   toast({
+  //     title: "获取设置失败",
+  //     description: "请稍后重试",
+  //     variant: "destructive",
+  //   });
+  // }, [error, toast]);
 
   const handleSavePersonal = async () => {
     setIsSavingPersonal(true);
@@ -194,6 +178,7 @@ export default function SettingsPage() {
           },
         })
       );
+      void mutate();
       toast({
         title: "个人设置已保存",
         variant: "success",
@@ -222,6 +207,7 @@ export default function SettingsPage() {
           },
         })
       );
+      void mutate();
       toast({
         title: "群聊设置已保存",
         variant: "success",
