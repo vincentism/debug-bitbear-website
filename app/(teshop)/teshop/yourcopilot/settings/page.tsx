@@ -59,8 +59,8 @@ interface GroupSettings {
 }
 
 const DEFAULT_PERSONAL_SETTINGS: PersonalSettings = {
-  isEnabled: true,
-  connectedToTelegram: true,
+  isEnabled: false,
+  connectedToTelegram: false,
   timezone: "Asia/Shanghai",
   activeStart: "09:00",
   activeEnd: "18:00",
