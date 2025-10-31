@@ -47,27 +47,27 @@ interface ListOptionsResponse {
 }
 
 interface PersonalSettings {
-  isEnabled: boolean;
-  connectedToTelegram: boolean;
+  is_enabled: boolean;
+  connected_to_telegram: boolean;
   timezone: string;
-  activeStart: string;
-  activeEnd: string;
+  active_start: string;
+  active_end: string;
 }
 
 interface GroupSettings {
-  isEnabled: boolean;
+  is_enabled: boolean;
 }
 
 const DEFAULT_PERSONAL_SETTINGS: PersonalSettings = {
-  isEnabled: false,
-  connectedToTelegram: false,
+  is_enabled: false,
+  connected_to_telegram: false,
   timezone: "Asia/Shanghai",
-  activeStart: "09:00",
-  activeEnd: "18:00",
+  active_start: "09:00",
+  active_end: "18:00",
 };
 
 const DEFAULT_GROUP_SETTINGS: GroupSettings = {
-  isEnabled: false,
+  is_enabled: false,
 };
 
 const timezones = [
@@ -258,11 +258,11 @@ export default function SettingsPage() {
                   </p>
                 </div>
                 <Switch
-                  checked={personalSettings.isEnabled}
+                  checked={personalSettings.is_enabled}
                   onCheckedChange={(checked) =>
                     setPersonalSettings((prev) => ({
                       ...prev,
-                      isEnabled: checked,
+                      is_enabled: checked,
                     }))
                   }
                   disabled={isLoading}
@@ -279,7 +279,7 @@ export default function SettingsPage() {
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
                     <p className="text-sm text-muted-foreground mt-2 mb-2">
-                      {personalSettings.connectedToTelegram
+                      {personalSettings.connected_to_telegram
                         ? "✅已连接到 Chatbots，可在指定时间段内提供服务。"
                         : "❌尚未连接 Chatbots，请先完成授权。"}
                     </p>
@@ -321,11 +321,11 @@ export default function SettingsPage() {
                     <Label>启用时间段</Label>
                     <div className="grid grid-cols-2 gap-2">
                       <Select
-                        value={personalSettings.activeStart}
+                        value={personalSettings.active_start}
                         onValueChange={(value) =>
                           setPersonalSettings((prev) => ({
                             ...prev,
-                            activeStart: value,
+                            active_start: value,
                           }))
                         }
                         disabled={isLoading}
@@ -342,11 +342,11 @@ export default function SettingsPage() {
                         </SelectContent>
                       </Select>
                       <Select
-                        value={personalSettings.activeEnd}
+                        value={personalSettings.active_end}
                         onValueChange={(value) =>
                           setPersonalSettings((prev) => ({
                             ...prev,
-                            activeEnd: value,
+                            active_end: value,
                           }))
                         }
                         disabled={isLoading}
@@ -399,11 +399,11 @@ export default function SettingsPage() {
                   </p>
                 </div>
                 <Switch
-                  checked={groupSettings.isEnabled}
+                  checked={groupSettings.is_enabled}
                   onCheckedChange={(checked) =>
                     setGroupSettings((prev) => ({
                       ...prev,
-                      isEnabled: checked,
+                      is_enabled: checked,
                     }))
                   }
                   disabled={isLoading}
