@@ -227,6 +227,54 @@
       "relate_alert": "若下方未出现您的群，请尝试将机器人重新邀请进群。",
       "refresh_group": "刷新",
       "load_failed": "群列表加载失败，请稍后重试。"
+    },
+    "settings": {
+      "merge_error": "解析配置失败，将使用默认值",
+      "title": "设置",
+      "description": "配置 Copilot 在不同场景中的工作方式。",
+      "tabs": {
+        "personal": "个人设置",
+        "group": "群聊设置"
+      },
+      "personal": {
+        "card_title": "个人助手",
+        "card_description": "控制 Copilot 是否接管你的对话，并在需要时调整可用时间。",
+        "enable_label": "启用个人助手",
+        "enable_description": "关闭后，Copilot 将不会自动响应你的私聊消息。",
+        "telegram_business": "Telegram Business",
+        "connected": "✅已连接到 Chatbots，可在指定时间段内提供服务。",
+        "disconnected": "❌尚未连接 Chatbots，请先完成授权。",
+        "timezone_label": "Chatbots 时区",
+        "timezone_placeholder": "选择时区",
+        "timezone_helper": "根据客户所在地区设置 Chatbots 的服务时段，Copilot 会自动换算为本地时间。",
+        "active_period_label": "启用时间段",
+        "active_start_placeholder": "开始",
+        "active_end_placeholder": "结束",
+        "active_period_helper": "超出该时段的消息会在下一个启用时段统一回复。",
+        "save_button": "保存个人设置",
+        "saving": "保存中..."
+      },
+      "group": {
+        "card_title": "群聊助手",
+        "card_description": "控制 Copilot 在群聊中的行为，保持自动回复与人工服务的平衡。",
+        "enable_label": "启用群聊助手",
+        "enable_description": "开启后，群聊中的提问会自动匹配知识库并给出答案。",
+        "save_button": "保存群聊设置",
+        "saving": "保存中..."
+      },
+      "toast": {
+        "personal_saved": "个人设置已保存",
+        "group_saved": "群聊设置已保存",
+        "save_failed_title": "保存失败",
+        "save_failed_description": "请稍后重试"
+      },
+      "timezones": {
+        "asia_shanghai": "GMT+8 · 中国标准时间",
+        "europe_berlin": "GMT+1 · 中欧时间",
+        "america_new_york": "GMT-5 · 纽约时间",
+        "asia_tokyo": "GMT+9 · 日本时间"
+      },
+      "footer_note": "当在知识库中找到内容时自动回答。"
     }
   },
   "payment_conform": {

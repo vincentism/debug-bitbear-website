@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import useSWR from "swr";
 
-import { Badge } from "@/src/ui/components/ui/badge";
 import { Button } from "@/src/ui/components/ui/button";
 import {
   Card,
@@ -71,42 +71,19 @@ const DEFAULT_GROUP_SETTINGS: GroupSettings = {
 };
 
 const timezones = [
-  { value: "Asia/Shanghai", label: "GMT+8 · 中国标准时间" },
-  { value: "Europe/Berlin", label: "GMT+1 · 中欧时间" },
-  { value: "America/New_York", label: "GMT-5 · 纽约时间" },
-  { value: "Asia/Tokyo", label: "GMT+9 · 日本时间" },
-];
+  { value: "Asia/Shanghai", translationKey: "asia_shanghai" },
+  { value: "Europe/Berlin", translationKey: "europe_berlin" },
+  { value: "America/New_York", translationKey: "america_new_york" },
+  { value: "Asia/Tokyo", translationKey: "asia_tokyo" },
+] as const;
 
 const timeOptions = Array.from({ length: 24 }, (_, index) => {
   const hour = `${index}`.padStart(2, "0");
   return `${hour}:00`;
 });
 
-function mergeSettings<T extends object>(defaults: T, option?: OptionItem): T {
-  if (!option || option.value == null) {
-    return defaults;
-  }
-
-  const rawValue = option.value;
-  let parsed: unknown = rawValue;
-
-  if (typeof rawValue === "string") {
-    try {
-      parsed = JSON.parse(rawValue);
-    } catch (error) {
-      console.warn("解析配置失败，将使用默认值", error);
-      return defaults;
-    }
-  }
-
-  if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
-    return { ...defaults, ...(parsed as Partial<T>) };
-  }
-
-  return defaults;
-}
-
 export default function SettingsPage() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const axios = useAxios();
   const [isSavingPersonal, setIsSavingPersonal] = useState(false);
@@ -116,6 +93,36 @@ export default function SettingsPage() {
   );
   const [groupSettings, setGroupSettings] = useState<GroupSettings>(
     DEFAULT_GROUP_SETTINGS
+  );
+  const mergeSettings = useCallback(
+    <T extends object>(defaults: T, option?: OptionItem): T => {
+      if (!option || option.value == null) {
+        return defaults;
+      }
+
+      const rawValue = option.value;
+      let parsed: unknown = rawValue;
+
+      if (typeof rawValue === "string") {
+        try {
+          parsed = JSON.parse(rawValue);
+        } catch (error) {
+          console.warn(t("yourcopilot.settings.merge_error"), error);
+          return defaults;
+        }
+      }
+
+      if (
+        typeof parsed === "object" &&
+        parsed !== null &&
+        !Array.isArray(parsed)
+      ) {
+        return { ...defaults, ...(parsed as Partial<T>) };
+      }
+
+      return defaults;
+    },
+    [t]
   );
   const fetchSettings = useCallback(
     async (url: string) => {
@@ -128,7 +135,6 @@ export default function SettingsPage() {
 
   const {
     data: optionsData,
-    error,
     isLoading: swrIsLoading,
     mutate,
   } = useSWR<OptionItem[]>(`/api/option/${GOODS_LABEL}/options`, fetchSettings);
@@ -153,20 +159,7 @@ export default function SettingsPage() {
     setGroupSettings((prev) =>
       mergeSettings({ ...DEFAULT_GROUP_SETTINGS, ...prev }, groupOption)
     );
-  }, [optionsData]);
-
-  // useEffect(() => {
-  //   if (!error) {
-  //     return;
-  //   }
-
-  //   console.error("获取设置失败", error);
-  //   toast({
-  //     title: "获取设置失败",
-  //     description: "请稍后重试",
-  //     variant: "destructive",
-  //   });
-  // }, [error, toast]);
+  }, [mergeSettings, optionsData]);
 
   const handleSavePersonal = async () => {
     setIsSavingPersonal(true);
@@ -180,15 +173,15 @@ export default function SettingsPage() {
       );
       void mutate();
       toast({
-        title: "个人设置已保存",
+        title: t("yourcopilot.settings.toast.personal_saved"),
         variant: "success",
         duration: 2000,
       });
     } catch (error) {
-      console.error("保存个人设置失败", error);
+      console.error(t("yourcopilot.settings.toast.save_failed_title"), error);
       toast({
-        title: "保存失败",
-        description: "请稍后重试",
+        title: t("yourcopilot.settings.toast.save_failed_title"),
+        description: t("yourcopilot.settings.toast.save_failed_description"),
         variant: "destructive",
         duration: 2000,
       });
@@ -209,15 +202,15 @@ export default function SettingsPage() {
       );
       void mutate();
       toast({
-        title: "群聊设置已保存",
+        title: t("yourcopilot.settings.toast.group_saved"),
         variant: "success",
         duration: 2000,
       });
     } catch (error) {
-      console.error("保存群聊设置失败", error);
+      console.error(t("yourcopilot.settings.toast.save_failed_title"), error);
       toast({
-        title: "保存失败",
-        description: "请稍后重试",
+        title: t("yourcopilot.settings.toast.save_failed_title"),
+        description: t("yourcopilot.settings.toast.save_failed_description"),
         variant: "destructive",
         duration: 2000,
       });
@@ -229,32 +222,42 @@ export default function SettingsPage() {
   return (
     <div className="pb-24">
       <div className="mb-6 mt-4">
-        <h1 className="text-2xl font-semibold">设置</h1>
+        <h1 className="text-2xl font-semibold">
+          {t("yourcopilot.settings.title")}
+        </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          配置 Copilot 在不同场景中的工作方式。
+          {t("yourcopilot.settings.description")}
         </p>
       </div>
 
       <Tabs defaultValue="personal" className="space-y-6">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="personal">个人设置</TabsTrigger>
-          <TabsTrigger value="group">群聊设置</TabsTrigger>
+          <TabsTrigger value="personal">
+            {t("yourcopilot.settings.tabs.personal")}
+          </TabsTrigger>
+          <TabsTrigger value="group">
+            {t("yourcopilot.settings.tabs.group")}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="personal" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle className="text-xl">个人助手</CardTitle>
+              <CardTitle className="text-xl">
+                {t("yourcopilot.settings.personal.card_title")}
+              </CardTitle>
               <CardDescription>
-                控制 Copilot 是否接管你的对话，并在需要时调整可用时间。
+                {t("yourcopilot.settings.personal.card_description")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-base font-medium">启用个人助手</p>
+                  <p className="text-base font-medium">
+                    {t("yourcopilot.settings.personal.enable_label")}
+                  </p>
                   <p className="text-sm text-muted-foreground">
-                    关闭后，Copilot 将不会自动响应你的私聊消息。
+                    {t("yourcopilot.settings.personal.enable_description")}
                   </p>
                 </div>
                 <Switch
@@ -272,7 +275,9 @@ export default function SettingsPage() {
               <div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-base font-medium">Telegram Business</p>
+                    <p className="text-base font-medium">
+                      {t("yourcopilot.settings.personal.telegram_business")}
+                    </p>
                   </div>
                 </div>
 
@@ -280,13 +285,15 @@ export default function SettingsPage() {
                   <div>
                     <p className="text-sm text-muted-foreground mt-2 mb-2">
                       {personalSettings.connected_to_telegram
-                        ? "✅已连接到 Chatbots，可在指定时间段内提供服务。"
-                        : "❌尚未连接 Chatbots，请先完成授权。"}
+                        ? t("yourcopilot.settings.personal.connected")
+                        : t("yourcopilot.settings.personal.disconnected")}
                     </p>
                   </div>
 
                   <div className="sm:col-span-2 space-y-2">
-                    <Label htmlFor="timezone">Chatbots 时区</Label>
+                    <Label htmlFor="timezone">
+                      {t("yourcopilot.settings.personal.timezone_label")}
+                    </Label>
                     <Select
                       value={personalSettings.timezone}
                       onValueChange={(value) =>
@@ -298,7 +305,11 @@ export default function SettingsPage() {
                       disabled={isLoading}
                     >
                       <SelectTrigger id="timezone" className="w-full">
-                        <SelectValue placeholder="选择时区" />
+                        <SelectValue
+                          placeholder={t(
+                            "yourcopilot.settings.personal.timezone_placeholder"
+                          )}
+                        />
                       </SelectTrigger>
                       <SelectContent>
                         {timezones.map((timezone) => (
@@ -306,19 +317,22 @@ export default function SettingsPage() {
                             key={timezone.value}
                             value={timezone.value}
                           >
-                            {timezone.label}
+                            {t(
+                              `yourcopilot.settings.timezones.${timezone.translationKey}`
+                            )}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground">
-                      根据客户所在地区设置 Chatbots 的服务时段， Copilot
-                      会自动换算为本地时间。
+                      {t("yourcopilot.settings.personal.timezone_helper")}
                     </p>
                   </div>
 
                   <div className="space-y-2">
-                    <Label>启用时间段</Label>
+                    <Label>
+                      {t("yourcopilot.settings.personal.active_period_label")}
+                    </Label>
                     <div className="grid grid-cols-2 gap-2">
                       <Select
                         value={personalSettings.active_start}
@@ -331,7 +345,11 @@ export default function SettingsPage() {
                         disabled={isLoading}
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="开始" />
+                          <SelectValue
+                            placeholder={t(
+                              "yourcopilot.settings.personal.active_start_placeholder"
+                            )}
+                          />
                         </SelectTrigger>
                         <SelectContent>
                           {timeOptions.map((time) => (
@@ -352,7 +370,11 @@ export default function SettingsPage() {
                         disabled={isLoading}
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="结束" />
+                          <SelectValue
+                            placeholder={t(
+                              "yourcopilot.settings.personal.active_end_placeholder"
+                            )}
+                          />
                         </SelectTrigger>
                         <SelectContent>
                           {timeOptions.map((time) => (
@@ -364,7 +386,7 @@ export default function SettingsPage() {
                       </Select>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      超出该时段的消息会在下一个启用时段统一回复。
+                      {t("yourcopilot.settings.personal.active_period_helper")}
                     </p>
                   </div>
                 </div>
@@ -375,7 +397,9 @@ export default function SettingsPage() {
                   onClick={handleSavePersonal}
                   disabled={isLoading || isSavingPersonal}
                 >
-                  {isSavingPersonal ? "保存中..." : "保存个人设置"}
+                  {isSavingPersonal
+                    ? t("yourcopilot.settings.personal.saving")
+                    : t("yourcopilot.settings.personal.save_button")}
                 </Button>
               </div>
             </CardContent>
@@ -385,17 +409,21 @@ export default function SettingsPage() {
         <TabsContent value="group" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle className="text-xl">群聊助手</CardTitle>
+              <CardTitle className="text-xl">
+                {t("yourcopilot.settings.group.card_title")}
+              </CardTitle>
               <CardDescription>
-                控制 Copilot 在群聊中的行为，保持自动回复与人工服务的平衡。
+                {t("yourcopilot.settings.group.card_description")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-base font-medium">启用群聊助手</p>
+                  <p className="text-base font-medium">
+                    {t("yourcopilot.settings.group.enable_label")}
+                  </p>
                   <p className="text-sm text-muted-foreground">
-                    开启后，群聊中的提问会自动匹配知识库并给出答案。
+                    {t("yourcopilot.settings.group.enable_description")}
                   </p>
                 </div>
                 <Switch
@@ -415,7 +443,9 @@ export default function SettingsPage() {
                   onClick={handleSaveGroup}
                   disabled={isLoading || isSavingGroup}
                 >
-                  {isSavingGroup ? "保存中..." : "保存群聊设置"}
+                  {isSavingGroup
+                    ? t("yourcopilot.settings.group.saving")
+                    : t("yourcopilot.settings.group.save_button")}
                 </Button>
               </div>
             </CardContent>
@@ -424,7 +454,7 @@ export default function SettingsPage() {
       </Tabs>
 
       <p className="text-center text-xs text-muted-foreground mt-8">
-        当在知识库中找到内容时自动回答。
+        {t("yourcopilot.settings.footer_note")}
       </p>
     </div>
   );
