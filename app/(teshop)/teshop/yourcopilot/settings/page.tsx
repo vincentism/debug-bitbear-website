@@ -30,6 +30,8 @@ import {
 import { useToast } from "@/src/ui/components/ui/use-toast";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import * as service from "../common";
+import { Alert, AlertTitle } from "@/src/ui/components/ui/alert";
+import { PopcornIcon } from "lucide-react";
 
 const GOODS_LABEL = service.ProductLabel;
 const PERSONAL_SETTINGS_OPTION = "personal_settings";
@@ -286,9 +288,14 @@ export default function SettingsPage() {
                         ? t("yourcopilot.settings.personal.connected")
                         : t("yourcopilot.settings.personal.disconnected")}
                     </p>
+                    <Alert>
+                      <AlertTitle className="text-[12px]">
+                        {t("yourcopilot.settings.telegram_business_buy_alert")}
+                      </AlertTitle>
+                    </Alert>
                   </div>
 
-                  <div className="sm:col-span-2 space-y-2">
+                  {/* <div className="sm:col-span-2 space-y-2">
                     <Label htmlFor="timezone">
                       {t("yourcopilot.settings.personal.timezone_label")}
                     </Label>
@@ -325,9 +332,9 @@ export default function SettingsPage() {
                     <p className="text-xs text-muted-foreground">
                       {t("yourcopilot.settings.personal.timezone_helper")}
                     </p>
-                  </div>
+                  </div> */}
 
-                  <div className="space-y-2">
+                  {/* <div className="space-y-2">
                     <Label>
                       {t("yourcopilot.settings.personal.active_period_label")}
                     </Label>
@@ -386,7 +393,7 @@ export default function SettingsPage() {
                     <p className="text-xs text-muted-foreground">
                       {t("yourcopilot.settings.personal.active_period_helper")}
                     </p>
-                  </div>
+                  </div> */}
                 </div>
               </div>
 
