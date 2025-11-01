@@ -248,6 +248,14 @@ export default function SettingsPage() {
               </CardTitle>
               <CardDescription>
                 {t("yourcopilot.settings.personal.card_description")}
+                {window?.Telegram?.WebApp?.initDataUnsafe?.user
+                  ?.is_premium ? null : (
+                  <Alert className="mt-2 p-2 text-[12px] text-red-500">
+                    <AlertTitle>
+                      {t("yourcopilot.settings.telegram_business_buy_alert")}
+                    </AlertTitle>
+                  </Alert>
+                )}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -288,11 +296,6 @@ export default function SettingsPage() {
                         ? t("yourcopilot.settings.personal.connected")
                         : t("yourcopilot.settings.personal.disconnected")}
                     </p>
-                    <Alert>
-                      <AlertTitle className="text-[12px]">
-                        {t("yourcopilot.settings.telegram_business_buy_alert")}
-                      </AlertTitle>
-                    </Alert>
                   </div>
 
                   {/* <div className="sm:col-span-2 space-y-2">
