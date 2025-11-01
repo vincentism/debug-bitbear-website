@@ -38,8 +38,6 @@ const GROUP_SETTINGS_OPTION = "group_settings";
 interface OptionItem {
   name: string;
   value: unknown;
-  created_at: number;
-  updated_at: number;
 }
 
 interface ListOptionsResponse {
