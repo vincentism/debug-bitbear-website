@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
 
-import { Button } from "@/src/ui/components/ui/button";
 import {
   Card,
   CardContent,
@@ -31,7 +30,6 @@ import { useToast } from "@/src/ui/components/ui/use-toast";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import * as service from "../common";
 import { Alert, AlertTitle } from "@/src/ui/components/ui/alert";
-import { PopcornIcon } from "lucide-react";
 
 const GOODS_LABEL = service.ProductLabel;
 const PERSONAL_SETTINGS_OPTION = "personal_settings";
@@ -86,8 +84,8 @@ export default function SettingsPage() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const axios = useAxios();
-  const [isSavingPersonal, setIsSavingPersonal] = useState(false);
-  const [isSavingGroup, setIsSavingGroup] = useState(false);
+  const [isUpdatingPersonal, setIsUpdatingPersonal] = useState(false);
+  const [isUpdatingGroup, setIsUpdatingGroup] = useState(false);
   const [personalSettings, setPersonalSettings] = useState<PersonalSettings>(
     DEFAULT_PERSONAL_SETTINGS
   );
@@ -161,63 +159,97 @@ export default function SettingsPage() {
     );
   }, [mergeSettings, optionsData]);
 
-  const handleSavePersonal = async () => {
-    setIsSavingPersonal(true);
-    try {
-      await axios().then((ax) =>
-        ax.patch(`/api/option/${GOODS_LABEL}/options`, {
+  const submitPersonalSettings = useCallback(
+    async (next: PersonalSettings, previous: PersonalSettings) => {
+      setIsUpdatingPersonal(true);
+      try {
+        const client = await axios();
+        await client.patch(`/api/option/${GOODS_LABEL}/options`, {
           options: {
-            [PERSONAL_SETTINGS_OPTION]: personalSettings,
+            [PERSONAL_SETTINGS_OPTION]: next,
           },
-        })
-      );
-      void mutate();
-      toast({
-        title: t("yourcopilot.settings.toast.personal_saved"),
-        variant: "success",
-        duration: 2000,
-      });
-    } catch (error) {
-      console.error(t("yourcopilot.settings.toast.save_failed_title"), error);
-      toast({
-        title: t("yourcopilot.settings.toast.save_failed_title"),
-        description: t("yourcopilot.settings.toast.save_failed_description"),
-        variant: "destructive",
-        duration: 2000,
-      });
-    } finally {
-      setIsSavingPersonal(false);
-    }
-  };
+        });
+        void mutate();
+        toast({
+          title: t("yourcopilot.settings.toast.personal_saved"),
+          variant: "success",
+          duration: 2000,
+        });
+      } catch (error) {
+        console.error(t("yourcopilot.settings.toast.save_failed_title"), error);
+        setPersonalSettings(previous);
+        toast({
+          title: t("yourcopilot.settings.toast.save_failed_title"),
+          description: t(
+            "yourcopilot.settings.toast.save_failed_description"
+          ),
+          variant: "destructive",
+          duration: 2000,
+        });
+      } finally {
+        setIsUpdatingPersonal(false);
+      }
+    },
+    [axios, mutate, t, toast]
+  );
 
-  const handleSaveGroup = async () => {
-    setIsSavingGroup(true);
-    try {
-      await axios().then((ax) =>
-        ax.patch(`/api/option/${GOODS_LABEL}/options`, {
+  const submitGroupSettings = useCallback(
+    async (next: GroupSettings, previous: GroupSettings) => {
+      setIsUpdatingGroup(true);
+      try {
+        const client = await axios();
+        await client.patch(`/api/option/${GOODS_LABEL}/options`, {
           options: {
-            [GROUP_SETTINGS_OPTION]: groupSettings,
+            [GROUP_SETTINGS_OPTION]: next,
           },
-        })
-      );
-      void mutate();
-      toast({
-        title: t("yourcopilot.settings.toast.group_saved"),
-        variant: "success",
-        duration: 2000,
+        });
+        void mutate();
+        toast({
+          title: t("yourcopilot.settings.toast.group_saved"),
+          variant: "success",
+          duration: 2000,
+        });
+      } catch (error) {
+        console.error(t("yourcopilot.settings.toast.save_failed_title"), error);
+        setGroupSettings(previous);
+        toast({
+          title: t("yourcopilot.settings.toast.save_failed_title"),
+          description: t(
+            "yourcopilot.settings.toast.save_failed_description"
+          ),
+          variant: "destructive",
+          duration: 2000,
+        });
+      } finally {
+        setIsUpdatingGroup(false);
+      }
+    },
+    [axios, mutate, t, toast]
+  );
+
+  const updatePersonalSettings = useCallback(
+    (updates: Partial<PersonalSettings>) => {
+      setPersonalSettings((prev) => {
+        const previousSnapshot = { ...prev };
+        const next = { ...prev, ...updates };
+        void submitPersonalSettings(next, previousSnapshot);
+        return next;
       });
-    } catch (error) {
-      console.error(t("yourcopilot.settings.toast.save_failed_title"), error);
-      toast({
-        title: t("yourcopilot.settings.toast.save_failed_title"),
-        description: t("yourcopilot.settings.toast.save_failed_description"),
-        variant: "destructive",
-        duration: 2000,
+    },
+    [submitPersonalSettings]
+  );
+
+  const updateGroupSettings = useCallback(
+    (updates: Partial<GroupSettings>) => {
+      setGroupSettings((prev) => {
+        const previousSnapshot = { ...prev };
+        const next = { ...prev, ...updates };
+        void submitGroupSettings(next, previousSnapshot);
+        return next;
       });
-    } finally {
-      setIsSavingGroup(false);
-    }
-  };
+    },
+    [submitGroupSettings]
+  );
 
   return (
     <div className="pb-24">
@@ -271,12 +303,11 @@ export default function SettingsPage() {
                 <Switch
                   checked={personalSettings.is_enabled}
                   onCheckedChange={(checked) =>
-                    setPersonalSettings((prev) => ({
-                      ...prev,
+                    updatePersonalSettings({
                       is_enabled: checked,
-                    }))
+                    })
                   }
-                  disabled={isLoading}
+                  disabled={isLoading || isUpdatingPersonal}
                 />
               </div>
 
@@ -305,10 +336,9 @@ export default function SettingsPage() {
                     <Select
                       value={personalSettings.timezone}
                       onValueChange={(value) =>
-                        setPersonalSettings((prev) => ({
-                          ...prev,
+                        updatePersonalSettings({
                           timezone: value,
-                        }))
+                        })
                       }
                       disabled={isLoading}
                     >
@@ -345,10 +375,9 @@ export default function SettingsPage() {
                       <Select
                         value={personalSettings.active_start}
                         onValueChange={(value) =>
-                          setPersonalSettings((prev) => ({
-                            ...prev,
+                          updatePersonalSettings({
                             active_start: value,
-                          }))
+                          })
                         }
                         disabled={isLoading}
                       >
@@ -370,10 +399,9 @@ export default function SettingsPage() {
                       <Select
                         value={personalSettings.active_end}
                         onValueChange={(value) =>
-                          setPersonalSettings((prev) => ({
-                            ...prev,
+                          updatePersonalSettings({
                             active_end: value,
-                          }))
+                          })
                         }
                         disabled={isLoading}
                       >
@@ -398,17 +426,6 @@ export default function SettingsPage() {
                     </p>
                   </div> */}
                 </div>
-              </div>
-
-              <div className="flex justify-end">
-                <Button
-                  onClick={handleSavePersonal}
-                  disabled={isLoading || isSavingPersonal}
-                >
-                  {isSavingPersonal
-                    ? t("yourcopilot.settings.personal.saving")
-                    : t("yourcopilot.settings.personal.save_button")}
-                </Button>
               </div>
             </CardContent>
           </Card>
@@ -437,24 +454,12 @@ export default function SettingsPage() {
                 <Switch
                   checked={groupSettings.is_enabled}
                   onCheckedChange={(checked) =>
-                    setGroupSettings((prev) => ({
-                      ...prev,
+                    updateGroupSettings({
                       is_enabled: checked,
-                    }))
+                    })
                   }
-                  disabled={isLoading}
+                  disabled={isLoading || isUpdatingGroup}
                 />
-              </div>
-
-              <div className="flex justify-end">
-                <Button
-                  onClick={handleSaveGroup}
-                  disabled={isLoading || isSavingGroup}
-                >
-                  {isSavingGroup
-                    ? t("yourcopilot.settings.group.saving")
-                    : t("yourcopilot.settings.group.save_button")}
-                </Button>
               </div>
             </CardContent>
           </Card>
