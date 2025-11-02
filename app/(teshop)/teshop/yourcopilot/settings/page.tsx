@@ -180,9 +180,7 @@ export default function SettingsPage() {
         setPersonalSettings(previous);
         toast({
           title: t("yourcopilot.settings.toast.save_failed_title"),
-          description: t(
-            "yourcopilot.settings.toast.save_failed_description"
-          ),
+          description: t("yourcopilot.settings.toast.save_failed_description"),
           variant: "destructive",
           duration: 2000,
         });
@@ -214,9 +212,7 @@ export default function SettingsPage() {
         setGroupSettings(previous);
         toast({
           title: t("yourcopilot.settings.toast.save_failed_title"),
-          description: t(
-            "yourcopilot.settings.toast.save_failed_description"
-          ),
+          description: t("yourcopilot.settings.toast.save_failed_description"),
           variant: "destructive",
           duration: 2000,
         });
@@ -251,6 +247,11 @@ export default function SettingsPage() {
     [submitGroupSettings]
   );
 
+  let tgUser: WebAppUser | undefined;
+  if (window !== undefined) {
+    tgUser = window.Telegram.WebApp.initDataUnsafe.user as WebAppUser;
+  }
+
   return (
     <div className="pb-24">
       <div className="mb-6 mt-4">
@@ -280,8 +281,7 @@ export default function SettingsPage() {
               </CardTitle>
               <CardDescription>
                 {t("yourcopilot.settings.personal.card_description")}
-                {window?.Telegram?.WebApp?.initDataUnsafe?.user
-                  ?.is_premium ? null : (
+                {tgUser?.is_premium ? null : (
                   <Alert className="mt-2 p-2 text-[12px] text-red-500">
                     <AlertTitle>
                       {t("yourcopilot.settings.telegram_business_buy_alert")}
