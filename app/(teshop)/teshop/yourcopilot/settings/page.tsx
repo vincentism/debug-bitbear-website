@@ -248,9 +248,9 @@ export default function SettingsPage() {
   );
 
   let tgUser: WebAppUser | undefined;
-  if (window !== undefined) {
-    tgUser = window.Telegram.WebApp.initDataUnsafe.user as WebAppUser;
-  }
+  // if (window !== undefined) {
+  //   tgUser = window?.Telegram?.WebApp?.initDataUnsafe?.user as WebAppUser;
+  // }
 
   return (
     <div className="pb-24">
