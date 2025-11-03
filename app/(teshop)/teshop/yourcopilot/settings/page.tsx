@@ -46,10 +46,13 @@ interface ListOptionsResponse {
 
 interface PersonalSettings {
   is_enabled: boolean;
-  connected_to_telegram: boolean;
   timezone: string;
   active_start: string;
   active_end: string;
+
+  connected_to_telegram: boolean;
+  can_reply: boolean;
+  can_read_messages: boolean;
 }
 
 interface GroupSettings {
@@ -58,10 +61,12 @@ interface GroupSettings {
 
 const DEFAULT_PERSONAL_SETTINGS: PersonalSettings = {
   is_enabled: false,
-  connected_to_telegram: false,
   timezone: "Asia/Shanghai",
   active_start: "09:00",
   active_end: "18:00",
+  connected_to_telegram: false,
+  can_reply: false,
+  can_read_messages: false,
 };
 
 const DEFAULT_GROUP_SETTINGS: GroupSettings = {
@@ -281,13 +286,6 @@ export default function SettingsPage() {
               </CardTitle>
               <CardDescription>
                 {t("yourcopilot.settings.personal.card_description")}
-                {tgUser?.is_premium ? null : (
-                  <Alert className="mt-2 p-2 text-[12px] text-red-500">
-                    <AlertTitle>
-                      {t("yourcopilot.settings.telegram_business_buy_alert")}
-                    </AlertTitle>
-                  </Alert>
-                )}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -317,6 +315,15 @@ export default function SettingsPage() {
                     <p className="text-base font-medium">
                       {t("yourcopilot.settings.personal.telegram_business")}
                     </p>
+                    {tgUser?.is_premium ? null : (
+                      <Alert className="mt-2 p-2 text-[12px] text-red-500">
+                        <AlertTitle>
+                          {t(
+                            "yourcopilot.settings.telegram_business_buy_alert"
+                          )}
+                        </AlertTitle>
+                      </Alert>
+                    )}
                   </div>
                 </div>
 
@@ -326,6 +333,18 @@ export default function SettingsPage() {
                       {personalSettings.connected_to_telegram
                         ? t("yourcopilot.settings.personal.connected")
                         : t("yourcopilot.settings.personal.disconnected")}
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-2 mb-2">
+                      {personalSettings.can_reply
+                        ? t("yourcopilot.settings.personal.can_reply")
+                        : t("yourcopilot.settings.personal.cannot_reply")}
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-2 mb-2">
+                      {personalSettings.can_read_messages
+                        ? t("yourcopilot.settings.personal.can_read_messages")
+                        : t(
+                            "yourcopilot.settings.personal.cannot_read_messages"
+                          )}
                     </p>
                   </div>
 
