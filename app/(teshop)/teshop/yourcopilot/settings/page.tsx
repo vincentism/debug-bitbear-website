@@ -11,14 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/ui/components/ui/card";
-import { Label } from "@/src/ui/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/src/ui/components/ui/select";
 import { Switch } from "@/src/ui/components/ui/switch";
 import {
   Tabs,
@@ -31,6 +23,7 @@ import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import * as service from "../common";
 import { Alert, AlertTitle } from "@/src/ui/components/ui/alert";
 import { cn } from "@/lib/utils";
+import { CircleCheck, CircleX } from "lucide-react";
 
 const GOODS_LABEL = service.ProductLabel;
 const PERSONAL_SETTINGS_OPTION = "personal_settings";
@@ -148,9 +141,11 @@ export default function SettingsPage() {
   const connectionStatus = useMemo(() => {
     const isConnected = personalSettings.connected_to_telegram;
     return {
-      text: isConnected
-        ? t("yourcopilot.settings.personal.connected")
-        : t("yourcopilot.settings.personal.disconnected"),
+      text: isConnected ? (
+        <>{t("yourcopilot.settings.personal.connected")}</>
+      ) : (
+        <>{t("yourcopilot.settings.personal.disconnected")}</>
+      ),
       toneClass: isConnected
         ? "text-emerald-600 dark:text-emerald-300"
         : "text-rose-600 dark:text-rose-300",
@@ -371,21 +366,8 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-dashed border-border/60 bg-background/60 p-4 shadow-sm">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                        {t("yourcopilot.settings.personal.telegram_business")}
-                      </p>
-                      <p
-                        className={cn(
-                          "mt-2 text-lg font-semibold",
-                          connectionStatus.toneClass
-                        )}
-                      >
-                        {connectionStatus.text}
-                      </p>
-                    </div>
+                <div className="mt-4">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ">
                     <span
                       className={cn(
                         "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold",
@@ -402,7 +384,7 @@ export default function SettingsPage() {
                     </span>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-2 flex flex-wrap gap-2">
                     {secondaryStatuses.map((status) => (
                       <span
                         key={status.key}
