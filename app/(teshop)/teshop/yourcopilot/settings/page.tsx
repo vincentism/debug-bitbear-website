@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
 
@@ -30,6 +30,7 @@ import { useToast } from "@/src/ui/components/ui/use-toast";
 import { Result, useAxios } from "@/src/ui/utils/useAxios";
 import * as service from "../common";
 import { Alert, AlertTitle } from "@/src/ui/components/ui/alert";
+import { cn } from "@/lib/utils";
 
 const GOODS_LABEL = service.ProductLabel;
 const PERSONAL_SETTINGS_OPTION = "personal_settings";
@@ -143,6 +144,49 @@ export default function SettingsPage() {
   } = useSWR<OptionItem[]>(`/api/option/${GOODS_LABEL}/options`, fetchSettings);
 
   const isLoading = swrIsLoading && !optionsData;
+
+  const connectionStatus = useMemo(() => {
+    const isConnected = personalSettings.connected_to_telegram;
+    return {
+      text: isConnected
+        ? t("yourcopilot.settings.personal.connected")
+        : t("yourcopilot.settings.personal.disconnected"),
+      toneClass: isConnected
+        ? "text-emerald-600 dark:text-emerald-300"
+        : "text-rose-600 dark:text-rose-300",
+      badgeClass: isConnected
+        ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200"
+        : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200",
+      dotClass: isConnected ? "bg-emerald-500" : "bg-rose-500",
+    };
+  }, [personalSettings.connected_to_telegram, t]);
+
+  const secondaryStatuses = useMemo(
+    () => [
+      {
+        key: "can_read_messages",
+        isActive: personalSettings.can_read_messages,
+        label: personalSettings.can_read_messages
+          ? t("yourcopilot.settings.personal.can_read_messages")
+          : t("yourcopilot.settings.personal.cannot_read_messages"),
+      },
+      {
+        key: "can_reply",
+        isActive: personalSettings.can_reply,
+        label: personalSettings.can_reply
+          ? t("yourcopilot.settings.personal.can_reply")
+          : t("yourcopilot.settings.personal.cannot_reply"),
+      },
+    ],
+    [personalSettings.can_read_messages, personalSettings.can_reply, t]
+  );
+
+  const secondaryBaseClass =
+    "flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors";
+  const secondaryActiveClass =
+    "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200";
+  const secondaryInactiveClass =
+    "border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200";
 
   useEffect(() => {
     if (!optionsData) {
@@ -327,123 +371,58 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <div>
-                    <p className="text-sm text-muted-foreground mt-2 mb-2">
-                      {personalSettings.connected_to_telegram
-                        ? t("yourcopilot.settings.personal.connected")
-                        : t("yourcopilot.settings.personal.disconnected")}
-                    </p>
-                    <p className="text-sm text-muted-foreground mt-2 mb-2">
-                      {personalSettings.can_reply
-                        ? t("yourcopilot.settings.personal.can_reply")
-                        : t("yourcopilot.settings.personal.cannot_reply")}
-                    </p>
-                    <p className="text-sm text-muted-foreground mt-2 mb-2">
-                      {personalSettings.can_read_messages
-                        ? t("yourcopilot.settings.personal.can_read_messages")
-                        : t(
-                            "yourcopilot.settings.personal.cannot_read_messages"
-                          )}
-                    </p>
+                <div className="mt-4 rounded-xl border border-dashed border-border/60 bg-background/60 p-4 shadow-sm">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                        {t("yourcopilot.settings.personal.telegram_business")}
+                      </p>
+                      <p
+                        className={cn(
+                          "mt-2 text-lg font-semibold",
+                          connectionStatus.toneClass
+                        )}
+                      >
+                        {connectionStatus.text}
+                      </p>
+                    </div>
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold",
+                        connectionStatus.badgeClass
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "h-2 w-2 rounded-full",
+                          connectionStatus.dotClass
+                        )}
+                      />
+                      {connectionStatus.text}
+                    </span>
                   </div>
 
-                  {/* <div className="sm:col-span-2 space-y-2">
-                    <Label htmlFor="timezone">
-                      {t("yourcopilot.settings.personal.timezone_label")}
-                    </Label>
-                    <Select
-                      value={personalSettings.timezone}
-                      onValueChange={(value) =>
-                        updatePersonalSettings({
-                          timezone: value,
-                        })
-                      }
-                      disabled={isLoading}
-                    >
-                      <SelectTrigger id="timezone" className="w-full">
-                        <SelectValue
-                          placeholder={t(
-                            "yourcopilot.settings.personal.timezone_placeholder"
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {secondaryStatuses.map((status) => (
+                      <span
+                        key={status.key}
+                        className={cn(
+                          secondaryBaseClass,
+                          status.isActive
+                            ? secondaryActiveClass
+                            : secondaryInactiveClass
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "h-1.5 w-1.5 rounded-full",
+                            status.isActive ? "bg-emerald-500" : "bg-rose-500"
                           )}
                         />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {timezones.map((timezone) => (
-                          <SelectItem
-                            key={timezone.value}
-                            value={timezone.value}
-                          >
-                            {t(
-                              `yourcopilot.settings.timezones.${timezone.translationKey}`
-                            )}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <p className="text-xs text-muted-foreground">
-                      {t("yourcopilot.settings.personal.timezone_helper")}
-                    </p>
-                  </div> */}
-
-                  {/* <div className="space-y-2">
-                    <Label>
-                      {t("yourcopilot.settings.personal.active_period_label")}
-                    </Label>
-                    <div className="grid grid-cols-2 gap-2">
-                      <Select
-                        value={personalSettings.active_start}
-                        onValueChange={(value) =>
-                          updatePersonalSettings({
-                            active_start: value,
-                          })
-                        }
-                        disabled={isLoading}
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue
-                            placeholder={t(
-                              "yourcopilot.settings.personal.active_start_placeholder"
-                            )}
-                          />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {timeOptions.map((time) => (
-                            <SelectItem key={`start-${time}`} value={time}>
-                              {time}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <Select
-                        value={personalSettings.active_end}
-                        onValueChange={(value) =>
-                          updatePersonalSettings({
-                            active_end: value,
-                          })
-                        }
-                        disabled={isLoading}
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue
-                            placeholder={t(
-                              "yourcopilot.settings.personal.active_end_placeholder"
-                            )}
-                          />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {timeOptions.map((time) => (
-                            <SelectItem key={`end-${time}`} value={time}>
-                              {time}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      {t("yourcopilot.settings.personal.active_period_helper")}
-                    </p>
-                  </div> */}
+                        {status.label}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </CardContent>
