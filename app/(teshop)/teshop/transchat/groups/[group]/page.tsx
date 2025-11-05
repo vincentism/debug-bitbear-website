@@ -24,11 +24,7 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
-  ItemFooter,
   ItemGroup,
-  ItemHeader,
-  ItemMedia,
   ItemSeparator,
   ItemTitle,
 } from "@/src/ui/components/ui/item";

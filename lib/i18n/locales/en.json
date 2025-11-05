@@ -77,10 +77,16 @@
     "close": "Close",
     "confirm": "Confirm",
     "delete": "Delete",
+    "edit": "Edit",
     "unbind": "Unbind",
     "no_group": "You have not linked any group chat yet. Click the \"Add groups\" button in the upper right corner to add a new group chat.",
     "add_group": "Add bot to group chat",
-    "refresh_group": "Refresh groups"
+    "refresh_group": "Refresh groups",
+    "submit": "Submit",
+    "add": "Add",
+    "update": "Update",
+    "cancel": "Cancel",
+    "reset": "Reset"
   },
   "platform": {
     "telegram-group": "Telegram Group",
@@ -194,6 +200,86 @@
   "user": {
     "products": {
       "bot": "Bots"
+    }
+  },
+  "yourcopilot": {
+    "add_or_update_success": "Knowledge base submitted successfully, you can view it in the knowledge base list",
+    "knowledge_state": {
+      "processing": "Processing",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "knowledge": {
+      "title": "Knowledge Base",
+      "empty": "Please click the \"+\" button in the bottom right corner to add a new knowledge base.",
+      "delete_knowledge": "Are you sure to delete the knowledge base?",
+      "summary_placeholder": "Title (only displayed, does not affect the answer)",
+      "content_placeholder": "Knowledge base content",
+      "playground_title": "Playground"
+    },
+    "groups": {
+      "my_groups": "Groups",
+      "group_count": "{{count}} groups in total",
+      "add_group": "Add group",
+      "search_placeholder": "Search bound groups",
+      "no_group": "No groups are connected yet. Invite the bot to a group first.",
+      "no_search_results": "No matching groups found",
+      "relate_alert": "If your group does not appear below, try inviting the bot to the group again.",
+      "refresh_group": "Refresh list",
+      "load_failed": "Failed to load the group list. Please try again later."
+    },
+    "settings": {
+      "merge_error": "Failed to parse settings, falling back to defaults",
+      "title": "Settings",
+      "description": "Configure how Copilot works in different scenarios.",
+      "tabs": {
+        "personal": "Personal Settings",
+        "group": "Group Settings"
+      },
+      "telegram_business_buy_alert": "You need to purchase the Telegram Premium package to use it, You can purchase it through @TinyTelegramStoreBot .",
+      "personal": {
+        "card_title": "Personal Assistant",
+        "card_description": "Control whether Copilot handles your conversations and adjust availability when needed.",
+        "enable_label": "Enable personal assistant",
+        "enable_description": "When disabled, Copilot will not automatically respond to your direct messages.",
+        "telegram_business": "Telegram Business",
+        "connected": "Connected to Chatbots.",
+        "disconnected": "Not connected to Chatbots yet. Please complete the authorization first.",
+        "can_reply": "Can reply messages",
+        "cannot_reply": "Cannot reply messages",
+        "can_read_messages": "Can read messages",
+        "cannot_read_messages": "Cannot read messages",
+        "timezone_label": "Chatbots timezone",
+        "timezone_placeholder": "Select timezone",
+        "timezone_helper": "Set the service schedule based on your customers' region. Copilot converts it to your local time automatically.",
+        "active_period_label": "Active hours",
+        "active_start_placeholder": "Start",
+        "active_end_placeholder": "End",
+        "active_period_helper": "Messages outside this schedule are answered when the assistant becomes available again.",
+        "save_button": "Save personal settings",
+        "saving": "Saving..."
+      },
+      "group": {
+        "card_title": "Group Assistant",
+        "card_description": "Control Copilot's behavior in group chats to balance automation with human support.",
+        "enable_label": "Enable group assistant",
+        "enable_description": "When enabled, questions asked with @robot in the group will automatically match the knowledge base for answers.",
+        "save_button": "Save group settings",
+        "saving": "Saving..."
+      },
+      "toast": {
+        "personal_saved": "Personal settings saved",
+        "group_saved": "Group settings saved",
+        "save_failed_title": "Save failed",
+        "save_failed_description": "Please try again later"
+      },
+      "timezones": {
+        "asia_shanghai": "GMT+8 · China Standard Time",
+        "europe_berlin": "GMT+1 · Central European Time",
+        "america_new_york": "GMT-5 · New York Time",
+        "asia_tokyo": "GMT+9 · Japan Standard Time"
+      },
+      "footer_note": "Automatically respond when related knowledge base content is found."
     }
   },
   "payment_conform": {

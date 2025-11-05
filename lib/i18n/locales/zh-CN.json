@@ -77,10 +77,16 @@
     "close": "关闭",
     "confirm": "确认",
     "delete": "删除",
+    "edit": "编辑",
     "unbind": "解除绑定",
     "no_group": "您还没有关联任何群聊。点击右上角的「关联群」按钮来添加新的群聊。",
     "add_group": "添加机器人到群组",
-    "refresh_group": "刷新群组"
+    "refresh_group": "刷新",
+    "submit": "提交",
+    "add": "添加",
+    "update": "更新",
+    "cancel": "取消",
+    "reset": "重置"
   },
   "platform": {
     "telegram-group": "Telegram 群组",
@@ -194,6 +200,86 @@
   "user": {
     "products": {
       "bot": "机器人"
+    }
+  },
+  "yourcopilot": {
+    "add_or_update_success": "知识库提交成功，可以在知识库列表中查看",
+    "knowledge_state": {
+      "processing": "处理中",
+      "completed": "完成",
+      "failed": "失败"
+    },
+    "knowledge": {
+      "title": "知识库",
+      "empty": "请点击右下角的「+」按钮，添加新的知识库。",
+      "delete_knowledge": "确定要删除该知识库吗？",
+      "summary_placeholder": "标题（仅展示，不影响问答结果）",
+      "content_placeholder": "知识库内容",
+      "playground_title": "模拟问答"
+    },
+    "groups": {
+      "my_groups": "群管理",
+      "group_count": "共 {{count}} 个群聊",
+      "add_group": "添加群聊",
+      "search_placeholder": "搜索已绑定的群聊",
+      "no_group": "暂未绑定任何群聊，请先邀请机器人加入群聊。",
+      "no_search_results": "未找到匹配的群聊",
+      "relate_alert": "若下方未出现您的群，请尝试将机器人重新邀请进群。",
+      "refresh_group": "刷新",
+      "load_failed": "群列表加载失败，请稍后重试。"
+    },
+    "settings": {
+      "merge_error": "解析配置失败，将使用默认值",
+      "title": "设置",
+      "description": "配置 Copilot 在不同场景中的工作方式。",
+      "tabs": {
+        "personal": "个人设置",
+        "group": "群聊设置"
+      },
+      "telegram_business_buy_alert": "需要购买 Telegram Premium 套餐后才能使用，可通过 @TinyTelegramStoreBot 购买。",
+      "personal": {
+        "card_title": "个人助手",
+        "card_description": "控制 Copilot 是否接管你的对话，并在需要时调整可用时间。",
+        "enable_label": "启用个人助手",
+        "enable_description": "关闭后，Copilot 将不会自动响应你的私聊消息。",
+        "telegram_business": "Telegram Business",
+        "connected": "已连接到 Chatbots",
+        "disconnected": "尚未连接 Chatbots，请先完成授权。",
+        "can_reply": "可以回复消息",
+        "cannot_reply": "无法回复消息",
+        "can_read_messages": "可以读取消息",
+        "cannot_read_messages": "无法读取消息",
+        "timezone_label": "Chatbots 时区",
+        "timezone_placeholder": "选择时区",
+        "timezone_helper": "根据客户所在地区设置 Chatbots 的服务时段，Copilot 会自动换算为本地时间。",
+        "active_period_label": "启用时间段",
+        "active_start_placeholder": "开始",
+        "active_end_placeholder": "结束",
+        "active_period_helper": "超出该时段的消息会在下一个启用时段统一回复。",
+        "save_button": "保存个人设置",
+        "saving": "保存中..."
+      },
+      "group": {
+        "card_title": "群聊助手",
+        "card_description": "控制 Copilot 在群聊中的行为，保持自动回复与人工服务的平衡。",
+        "enable_label": "启用群聊助手",
+        "enable_description": "开启后，群聊中「@机器人」的提问会自动匹配知识库并给出答案。",
+        "save_button": "保存群聊设置",
+        "saving": "保存中..."
+      },
+      "toast": {
+        "personal_saved": "个人设置已保存",
+        "group_saved": "群聊设置已保存",
+        "save_failed_title": "保存失败",
+        "save_failed_description": "请稍后重试"
+      },
+      "timezones": {
+        "asia_shanghai": "GMT+8 · 中国标准时间",
+        "europe_berlin": "GMT+1 · 中欧时间",
+        "america_new_york": "GMT-5 · 纽约时间",
+        "asia_tokyo": "GMT+9 · 日本时间"
+      },
+      "footer_note": "当在知识库中找到内容时自动回答。"
     }
   },
   "payment_conform": {
