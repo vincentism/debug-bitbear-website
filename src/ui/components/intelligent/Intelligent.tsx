@@ -16,7 +16,7 @@ export function Intelligent() {
 
   return (
     <>
-      <PlusButton onClick={() => {}} />
+      <PlusButton onClick={() => { console.log("Add new item clicked"); }} />
 
       <Tabs
         defaultValue="active"
