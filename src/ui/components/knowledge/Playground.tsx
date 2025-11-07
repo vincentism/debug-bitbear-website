@@ -88,6 +88,7 @@ export function Playground() {
       open={open}
       onOpenChange={handleOpenChange}
       shouldScaleBackground={false}
+      repositionInputs={false}
     >
       <DrawerTrigger>
         <PlayButton
