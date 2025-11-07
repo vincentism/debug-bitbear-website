@@ -84,7 +84,11 @@ export function Playground() {
   );
 
   return (
-    <Drawer open={open} onOpenChange={handleOpenChange}>
+    <Drawer
+      open={open}
+      onOpenChange={handleOpenChange}
+      shouldScaleBackground={false}
+    >
       <DrawerTrigger>
         <PlayButton
           onClick={() => {
@@ -92,8 +96,8 @@ export function Playground() {
           }}
         />
       </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader className="space-y-2">
+      <DrawerContent className="max-h-[90vh] overflow-hidden sm:mx-auto sm:max-w-lg">
+        <DrawerHeader className="shrink-0 space-y-2">
           <DrawerTitle>
             {t("yourcopilot.knowledge.playground_title")}
           </DrawerTitle>
@@ -104,7 +108,7 @@ export function Playground() {
           </DrawerDescription>
         </DrawerHeader>
 
-        <div className="px-4 pb-4 space-y-4">
+        <div className="flex-1 overflow-y-auto px-4 pb-4 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="playground-question">
               {t("yourcopilot.knowledge.playground_question", {
@@ -152,7 +156,7 @@ export function Playground() {
           </div>
         </div>
 
-        <DrawerFooter>
+        <DrawerFooter className="mt-0 shrink-0 border-t border-border">
           <div className="flex w-full items-center justify-between gap-2">
             <DrawerClose asChild>
               <Button variant="outline" disabled={isSubmitting}>
