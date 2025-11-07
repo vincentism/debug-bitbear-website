@@ -126,7 +126,12 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
   };
 
   return (
-    <Drawer open={open} onOpenChange={handleOpenChange}>
+    <Drawer 
+      open={open}
+      onOpenChange={handleOpenChange}
+      shouldScaleBackground={false}
+      repositionInputs={false}
+    >
       <DrawerTrigger>
         <PlusButton onClick={() => setOpen(true)} />
       </DrawerTrigger>
