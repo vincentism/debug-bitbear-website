@@ -142,8 +142,8 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
             {t("yourcopilot.knowledge.title")}
           </DrawerTitle>
           <DrawerDescription>
-            <div className="grid gap-4 py-2">
-              <div className="grid grid-cols-4 items-center gap-4">
+            <div className="py-2 space-y-2">
+              <div className="items-center gap-4">
                 <Input
                   id="summary"
                   className="col-span-4 text-base"
@@ -152,12 +152,12 @@ export function AddOrUpdateKnowledge(props: AddOrUpdateKnowledgeProps) {
                   onChange={(e) => setSummary(e.target.value)}
                 />
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
+              <div className="items-center gap-4">
                 <Textarea
                   id="description"
                   className="col-span-4 text-base"
                   placeholder={t("yourcopilot.knowledge.content_placeholder")}
-                  rows={10}
+                  rows={8}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
