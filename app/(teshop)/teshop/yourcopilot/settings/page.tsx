@@ -346,7 +346,7 @@ export default function SettingsPage() {
                       {t("yourcopilot.settings.personal.telegram_business")}
                     </p>
                     {tgUser?.is_premium ? null : (
-                      <Alert className="mt-2 p-2 text-[12px] text-red-500">
+                      <Alert className="mt-2 p-2 text-[12px] text-blue-500">
                         <AlertTitle>
                           {t(
                             "yourcopilot.settings.telegram_business_buy_alert"
