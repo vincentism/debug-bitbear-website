@@ -46,7 +46,6 @@ interface PersonalSettings {
 
   connected_to_telegram: boolean;
   can_reply: boolean;
-  can_read_messages: boolean;
 }
 
 interface GroupSettings {
@@ -60,7 +59,6 @@ const DEFAULT_PERSONAL_SETTINGS: PersonalSettings = {
   active_end: "18:00",
   connected_to_telegram: false,
   can_reply: false,
-  can_read_messages: false,
 };
 
 const DEFAULT_GROUP_SETTINGS: GroupSettings = {
@@ -159,13 +157,6 @@ export default function SettingsPage() {
   const secondaryStatuses = useMemo(
     () => [
       {
-        key: "can_read_messages",
-        isActive: personalSettings.can_read_messages,
-        label: personalSettings.can_read_messages
-          ? t("yourcopilot.settings.personal.can_read_messages")
-          : t("yourcopilot.settings.personal.cannot_read_messages"),
-      },
-      {
         key: "can_reply",
         isActive: personalSettings.can_reply,
         label: personalSettings.can_reply
@@ -173,7 +164,7 @@ export default function SettingsPage() {
           : t("yourcopilot.settings.personal.cannot_reply"),
       },
     ],
-    [personalSettings.can_read_messages, personalSettings.can_reply, t]
+    [personalSettings.can_reply, t]
   );
 
   const secondaryBaseClass =

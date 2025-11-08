@@ -247,7 +247,6 @@
         "disconnected": "尚未连接 Chatbots，请先完成授权。",
         "can_reply": "可以回复消息",
         "cannot_reply": "无法回复消息",
-        "can_read_messages": "可以读取消息",
         "cannot_read_messages": "无法读取消息",
         "timezone_label": "Chatbots 时区",
         "timezone_placeholder": "选择时区",

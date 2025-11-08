@@ -247,7 +247,6 @@
         "disconnected": "Not connected to Chatbots yet. Please complete the authorization first.",
         "can_reply": "Can reply messages",
         "cannot_reply": "Cannot reply messages",
-        "can_read_messages": "Can read messages",
         "cannot_read_messages": "Cannot read messages",
         "timezone_label": "Chatbots timezone",
         "timezone_placeholder": "Select timezone",
