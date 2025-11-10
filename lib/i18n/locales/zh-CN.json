@@ -262,7 +262,7 @@
         "card_title": "群聊助手",
         "card_description": "控制 Copilot 在群聊中的行为，保持自动回复与人工服务的平衡。",
         "enable_label": "启用群聊助手",
-        "enable_description": "开启后，群聊中「@机器人」的提问会自动匹配知识库并给出答案。",
+        "enable_description": "开启后，群聊中「@机器人」的提问会自动匹配知识库并给出答案。当你有多个群时，可以在这里统一开启或关闭回复",
         "save_button": "保存群聊设置",
         "saving": "保存中..."
       },

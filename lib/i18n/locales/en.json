@@ -262,7 +262,7 @@
         "card_title": "Group Assistant",
         "card_description": "Control Copilot's behavior in group chats to balance automation with human support.",
         "enable_label": "Enable group assistant",
-        "enable_description": "When enabled, questions asked with @robot in the group will automatically match the knowledge base for answers.",
+        "enable_description": "When enabled, questions asked with @robot in the group will automatically match the knowledge base for answers. you can enable or disable the reply here when you have multiple groups.",
         "save_button": "Save group settings",
         "saving": "Saving..."
       },

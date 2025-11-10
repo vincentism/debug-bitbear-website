@@ -39,7 +39,7 @@ interface ListOptionsResponse {
 }
 
 interface PersonalSettings {
-  is_enabled: boolean;
+  // is_enabled: boolean;
   timezone: string;
   active_start: string;
   active_end: string;
@@ -53,7 +53,7 @@ interface GroupSettings {
 }
 
 const DEFAULT_PERSONAL_SETTINGS: PersonalSettings = {
-  is_enabled: false,
+  // is_enabled: false,
   timezone: "Asia/Shanghai",
   active_start: "09:00",
   active_end: "18:00",
@@ -194,38 +194,6 @@ export default function SettingsPage() {
     );
   }, [mergeSettings, optionsData]);
 
-  const submitPersonalSettings = useCallback(
-    async (next: PersonalSettings, previous: PersonalSettings) => {
-      setIsUpdatingPersonal(true);
-      try {
-        const client = await axios();
-        await client.patch(`/api/option/${GOODS_LABEL}/options`, {
-          options: {
-            [PERSONAL_SETTINGS_OPTION]: next,
-          },
-        });
-        void mutate();
-        toast({
-          title: t("yourcopilot.settings.toast.personal_saved"),
-          variant: "success",
-          duration: 2000,
-        });
-      } catch (error) {
-        console.error(t("yourcopilot.settings.toast.save_failed_title"), error);
-        setPersonalSettings(previous);
-        toast({
-          title: t("yourcopilot.settings.toast.save_failed_title"),
-          description: t("yourcopilot.settings.toast.save_failed_description"),
-          variant: "destructive",
-          duration: 2000,
-        });
-      } finally {
-        setIsUpdatingPersonal(false);
-      }
-    },
-    [axios, mutate, t, toast]
-  );
-
   const submitGroupSettings = useCallback(
     async (next: GroupSettings, previous: GroupSettings) => {
       setIsUpdatingGroup(true);
@@ -256,18 +224,6 @@ export default function SettingsPage() {
       }
     },
     [axios, mutate, t, toast]
-  );
-
-  const updatePersonalSettings = useCallback(
-    (updates: Partial<PersonalSettings>) => {
-      setPersonalSettings((prev) => {
-        const previousSnapshot = { ...prev };
-        const next = { ...prev, ...updates };
-        void submitPersonalSettings(next, previousSnapshot);
-        return next;
-      });
-    },
-    [submitPersonalSettings]
   );
 
   const updateGroupSettings = useCallback(
@@ -319,26 +275,6 @@ export default function SettingsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-base font-medium">
-                    {t("yourcopilot.settings.personal.enable_label")}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {t("yourcopilot.settings.personal.enable_description")}
-                  </p>
-                </div>
-                <Switch
-                  checked={personalSettings.is_enabled}
-                  onCheckedChange={(checked) =>
-                    updatePersonalSettings({
-                      is_enabled: checked,
-                    })
-                  }
-                  disabled={isLoading || isUpdatingPersonal}
-                />
-              </div>
-
               <div>
                 <div className="flex items-center justify-between">
                   <div>
