@@ -10,16 +10,10 @@ import { useTranslation } from "react-i18next";
 
 const products = [
   {
-    name: "TinyStore",
-    href: "https://t.me/TinyTelegramStoreBot",
-    description: "将您的账户升级成 Telegram Premium 会员",
-    avatar: "/logos/bot_tinystore_avatar.jpg",
-  },
-  {
-    name: "OpenGPT",
-    href: "https://t.me/iask_chatgpt_bot",
-    description: "你的私人 ChatGPT AI 助手，解答你的所有问题",
-    avatar: "/logos/bot_opengpt_avatar.jpg",
+    name: "YourCopilot",
+    href: "https://t.me/YourCopilotBot",
+    description: "你的AI客服，也是你的AI助手",
+    avatar: "/logos/bot_YourCopilotBot_avatar.png",
   },
   {
     name: "TransChat",
@@ -28,18 +22,23 @@ const products = [
     avatar: "/logos/bot_transchat_avatar.webp",
   },
   {
+    name: "TinyStore",
+    href: "https://t.me/TinyTelegramStoreBot",
+    description: "将您的账户升级成 Telegram Premium 会员",
+    avatar: "/logos/bot_tinystore_avatar.jpg",
+  },
+  {
+    name: "SuperGrok",
+    href: "https://t.me/SupGrokBot",
+    description: "你的私人 Grok AI 助手，解答你的所有问题",
+    avatar: "/logos/bot_SupGrokBot_avatar.png",
+  },
+  {
     name: "PrintInfo",
     href: "https://t.me/WePrintInfoBot",
     description: "[小工具]获取您以及群聊的基本信息",
     avatar: "/logos/bot_printinfo_avatar.png",
   },
-  // {
-  //   name: "[App]万能计算器",
-  //   href: "https://apps.apple.com/us/app/smart-scientific-calculator/id6448260851",
-  //   description: "涵盖数学、科学、生活、编程、财务的万能计算器！",
-  //   avatar: "/logos/app_smart_calculator_avatar.png",
-  //   target: "_blank",
-  // },
 ];
 
 type Props = {
