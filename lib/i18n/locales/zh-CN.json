@@ -349,11 +349,11 @@
         "wechat": "微信"
       },
       "badge": {
-        "most_popular": "最受欢迎!!",
-        "best_value": "性价比!!",
-        "best_choice": "推荐!!",
-        "big_size": "量大管饱!!",
-        "big_bomb": "核弹容量!!"
+        "most_popular": "入门级",
+        "best_value": "性价比",
+        "best_choice": "推荐",
+        "big_size": "核弹",
+        "big_bomb": "专业"
       },
       "detail": {
         "model": "AI模型",
