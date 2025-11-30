@@ -361,7 +361,7 @@
         "model_name_normal": "快速模型",
         "bound_groups_number": "可绑定群组数",
         "max_langs": "支持语言对数",
-        "max_langs_tip": "翻译规则的数量，例「中/英」「英/中」为2对",
+        "max_langs_tip": "翻译规则的数量，例「中/英」「英/中」互译为2对。如再配置「日/中」时，「英、日」均会翻译成「中」文。",
         "translation_effect": "翻译效果",
         "unlimited_translation": "无限翻译次数",
         "no_ads": "免广告",
