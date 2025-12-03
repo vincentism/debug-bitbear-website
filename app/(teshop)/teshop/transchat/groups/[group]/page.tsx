@@ -311,7 +311,7 @@ export default function GroupPage({
             <ItemActions>
               <ToggleGroup
                 type="single"
-                variant="outline"
+                variant="default"
                 size="sm"
                 value={translateMode}
                 onValueChange={(val: string) => {
