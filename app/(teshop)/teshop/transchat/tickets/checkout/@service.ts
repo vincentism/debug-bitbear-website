@@ -25,6 +25,7 @@ export interface PurchasedTicket {
     platform: string,
     settings: {
       context_perception?: boolean,
+      thinking_mode?: boolean,
       bot_token?: string,
       translator?: {
         provider: string,

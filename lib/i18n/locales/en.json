@@ -366,7 +366,9 @@
         "custom_translator": "Custom Translator",
         "custom_translator_tip": "Use your own translator(like Google/OpenAI protocol's translator)",
         "translate_perception": "Context Awareness",
-        "translate_perception_tip": "By understanding the context, improve the accuracy of translation"
+        "translate_perception_tip": "By understanding the context, improve the accuracy of translation",
+        "thinking_mode": "Thinking Mode",
+        "thinking_mode_tip": "AI gains deeper understanding of conversation content and provides more accurate translation results."
       }
     }
   },

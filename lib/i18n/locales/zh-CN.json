@@ -371,7 +371,9 @@
         "custom_translator": "自定义翻译器",
         "custom_translator_tip": "可使用自己的翻译器(如Google/OpenAI协议的翻译服务)",
         "translate_perception": "上下文感知",
-        "translate_perception_tip": "通过理解上下文，提升翻译的准确性"
+        "translate_perception_tip": "通过理解上下文，提升翻译的准确性",
+        "thinking_mode": "思考模式",
+        "thinking_mode_tip": "AI更深入地理解对话内容，提供更准确的翻译结果"
       }
     }
   },

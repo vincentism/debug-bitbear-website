@@ -45,6 +45,7 @@ import {
   ItemContent,
   ItemDescription,
   ItemFooter,
+  ItemGroup,
   ItemHeader,
   ItemMedia,
   ItemTitle,
@@ -72,6 +73,10 @@ export default function SettingsModal({
   const [isContextPerception, setIsContextPerception] = useState(
     ticket.config?.settings?.context_perception || false
   ); // 上下文感知
+
+  const [isThinkingMode, setIsThinkingMode] = useState(
+    ticket.config?.settings?.thinking_mode || false
+  ); // 思路模式
 
   // Translator 配置
   const initialTranslator: any =
@@ -128,7 +133,7 @@ export default function SettingsModal({
     validateToken(value);
   };
 
-  const handleSave = async (perception: boolean) => {
+  const handleSave = async (perception: boolean, thinkingMode: boolean) => {
     // 若未选择 provider，则视为关闭自定义翻译器
     const payload: any =
       translatorProvider === "-"
@@ -136,10 +141,12 @@ export default function SettingsModal({
             translator: null,
             bot_token: token,
             context_perception: perception,
+            thinking_mode: thinkingMode,
           }
         : {
             bot_token: token,
             context_perception: perception,
+            thinking_mode: thinkingMode,
             translator: {
               provider: translatorProvider,
               config: {
@@ -190,29 +197,48 @@ export default function SettingsModal({
               </TabsList>
 
               <TabsContent value="general">
-                <Card className="mt-2">
-                  <CardContent className="mt-4 text-left">
-                    <Item variant="muted">
-                      <ItemContent>
-                        <ItemTitle>上下文感知</ItemTitle>
-                        <ItemDescription>
-                          根据对话上下文调整翻译结果，提升准确性和自然度。
-                        </ItemDescription>
-                      </ItemContent>
-                      <ItemActions>
-                        <Switch
-                          checked={isContextPerception}
-                          onCheckedChange={(checked) => {
-                            setIsContextPerception(checked);
-                            handleSave(checked).catch(() => {
-                              setIsContextPerception(false);
-                            });
-                          }}
-                        />
-                      </ItemActions>
-                    </Item>
-                  </CardContent>
-                </Card>
+                <ItemGroup className="flex flex-col gap-2">
+                  <Item variant="muted">
+                    <ItemContent>
+                      <ItemTitle className="text-black">上下文感知</ItemTitle>
+                      <ItemDescription className="text-left">
+                        根据对话上下文调整翻译结果，提升准确性和自然度。
+                      </ItemDescription>
+                    </ItemContent>
+                    <ItemActions>
+                      <Switch
+                        checked={isContextPerception}
+                        onCheckedChange={(checked) => {
+                          setIsContextPerception(checked);
+                          handleSave(checked, isThinkingMode).catch(() => {
+                            setIsContextPerception(false);
+                          });
+                        }}
+                      />
+                    </ItemActions>
+                  </Item>
+
+                  <Item variant="muted">
+                    <ItemContent>
+                      <ItemTitle className="text-black">思考模式</ItemTitle>
+                      <ItemDescription className="text-left">
+                        AI更深入地理解对话内容，提供更准确的翻译结果。
+                        ⚠️翻译速度会降低。
+                      </ItemDescription>
+                    </ItemContent>
+                    <ItemActions>
+                      <Switch
+                        checked={isThinkingMode}
+                        onCheckedChange={(checked) => {
+                          setIsThinkingMode(checked);
+                          handleSave(isContextPerception, checked).catch(() => {
+                            setIsThinkingMode(false);
+                          });
+                        }}
+                      />
+                    </ItemActions>
+                  </Item>
+                </ItemGroup>
               </TabsContent>
 
               <TabsContent value="bot">
@@ -273,7 +299,9 @@ export default function SettingsModal({
                   </CardContent>
                   <CardFooter className="justify-end">
                     <Button
-                      onClick={() => handleSave(isContextPerception)}
+                      onClick={() =>
+                        handleSave(isContextPerception, isThinkingMode)
+                      }
                       className="disabled:opacity-50"
                       size="sm"
                     >
@@ -400,7 +428,9 @@ export default function SettingsModal({
                   </CardContent>
                   <CardFooter className="justify-end">
                     <Button
-                      onClick={() => handleSave(isContextPerception)}
+                      onClick={() =>
+                        handleSave(isContextPerception, isThinkingMode)
+                      }
                       size="sm"
                     >
                       保存
