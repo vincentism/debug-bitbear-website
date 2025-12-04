@@ -128,7 +128,7 @@ export function PaymentModal({
   const [sku, setSku] = useState<string>(defaultSku || "monthly");
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
-  >("alipay");
+  >("usdt");
   const [uniquifier, setUniquifier] = useState<string>("");
   const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
@@ -137,17 +137,24 @@ export function PaymentModal({
 
   const open = useRef(false);
   const intervalId = useRef(null);
+  const lastPickUniquifierKey = useRef<string | null>(null);
   const skuDetail = plan.sku.find((s) => s.label === sku);
 
   useEffect(() => {
     setIsSubmitting(false);
-    if (intervalId) {
+    if (intervalId.current) {
       clearInterval(intervalId.current);
       console.info("stop order status check.. ", intervalId);
     }
-    if (paymentMethod !== "usdt") {
+    if (paymentMethod !== "usdt" || !skuDetail) {
+      lastPickUniquifierKey.current = null;
       return;
     }
+    const requestKey = `${paymentMethod}-${sku}-${skuDetail.usd}`;
+    if (lastPickUniquifierKey.current === requestKey) {
+      return;
+    }
+    lastPickUniquifierKey.current = requestKey;
     const actualAmount = skuDetail.usd;
     axios().then((ax) =>
       ax
@@ -163,7 +170,7 @@ export function PaymentModal({
           setExpiredAt(res.data.data.expired_at);
         })
     );
-  }, [paymentMethod, sku]);
+  }, [paymentMethod, sku, skuDetail?.usd]);
 
   const submitOrder = (
     plan: Plan,
