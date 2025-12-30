@@ -13,12 +13,22 @@ export default async function TransChat(props: Props) {
   const dictionary = await getDictionary(props.lang);
   const languages =
     dictionary && Object.values(dictionary?.product.bot.translate.lang);
+  const chromePreview = dictionary?.product.bot.translate.chrome_preview;
 
   return (
     <div className={""}>
+      <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold">
+            {chromePreview?.badge}
+          </span>
+          <span className="font-semibold">{chromePreview?.title}</span>
+        </div>
+        <p className="mt-2">{chromePreview?.description}</p>
+      </div>
       <div
         className={
-          "shadow-lg hover:shadow-2xl border-2 transition duration-300 ease-in-out bg-local overflow-hidden w-full md:h-96 xs:h-auto p-8 bg-white rounded-md"
+          "shadow-lg hover:shadow-2xl border-2 transition duration-300 ease-in-out bg-local overflow-hidden w-full md:h-96 xs:h-auto p-8 bg-white rounded-md mt-4"
         }
       >
         <div className="md:flex">
@@ -75,12 +85,12 @@ export default async function TransChat(props: Props) {
                 {dictionary?.product.bot.translate.voice_description}
               </div>
             </div>
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <h3 className={"font-semibold text-gray-500"}>
                 {dictionary?.product.bot.translate.display_price.monthly}{" "}
                 {dictionary?.product.bot.translate.display_price.annually}
               </h3>
-            </div>
+            </div> */}
             <div
               className={"mt-4 grid grid-cols-3 gap-3 content-end justify-end"}
             >

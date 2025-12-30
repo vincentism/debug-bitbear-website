@@ -116,6 +116,11 @@
       "translate": {
         "name": "TransChat Bot",
         "description": "Automatic translation of chat content into other languages makes your chat room more international.",
+        "chrome_preview": {
+          "badge": "Pre-release",
+          "title": "TransChat for Chrome",
+          "description": "A browser extension coming soon with real-time WhatsApp translation and web page translation."
+        },
         "voice_description": "Automatic Speech Recognition & Translation",
         "supported_languages": "Supported languages",
         "display_price": {

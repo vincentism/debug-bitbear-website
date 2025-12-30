@@ -116,6 +116,11 @@
       "translate": {
         "name": "TransChat Bot",
         "description": "自动翻译聊天内容，让你的聊天室无缝沟通，现已支持 Telegram 群聊！",
+        "chrome_preview": {
+          "badge": "预发布",
+          "title": "TransChat for Chrome",
+          "description": "即将上线的浏览器插件，支持实时翻译 WhatsApp、网页翻译等功能。"
+        },
         "voice_description": "语音消息自动识别&翻译",
         "supported_languages": "支持的语言",
         "display_price": {
