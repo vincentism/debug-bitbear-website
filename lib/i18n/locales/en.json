@@ -296,7 +296,7 @@
     "total_alipay": "Total: ¥{{amount}}",
     "total_usdt": "Total: {{amount}} U",
     "total_usd": "Total: ${{amount}}",
-    "network_address_tip": "Network address: (click to copy)",
+    "network_address_tip": "USDT address: (click to copy)",
     "usdt_notice_1": "For USDT payment, please use the exact amount (to the decimal) for automated processing.",
     "usdt_notice_2": "Valid for 30 minutes, please complete the payment within the validity period.",
     "order_expire_time": "Order valid until: {{time}}",

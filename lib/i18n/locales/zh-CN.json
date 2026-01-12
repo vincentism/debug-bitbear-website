@@ -296,7 +296,7 @@
     "total_alipay": "总计: ¥{{amount}}",
     "total_usdt": "总计: {{amount}} U",
     "total_usd": "总计: ${{amount}}",
-    "network_address_tip": "网络地址：(点击复制)",
+    "network_address_tip": "USDT地址：(点击复制)",
     "usdt_notice_1": "USDT支付请【精确到小数点】便于自动化完成购物流程。",
     "usdt_notice_2": "有效期30分钟，请在有效期内完成支付。",
     "order_expire_time": "订单有效期：{{time}}",
