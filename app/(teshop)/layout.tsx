@@ -31,6 +31,13 @@ export default function RootLayout({
     console.info("Current language:", i18n.language);
   }, [i18n]);
 
+  function initAnalytics() {
+    (window as any).telegramAnalytics.init({
+      token: "eyJhcHBfbmFtZSI6InRyYW5zY2hhdCIsImFwcF91cmwiOiJodHRwczovL3QubWUvVHJhbnNDaGF0X2JvdCIsImFwcF9kb21haW4iOiJodHRwczovL3d3dy5iaXRiZWFyLm5ldC90ZXNob3AvdHJhbnNjaGF0In0=!hDw7pAwIuRKbmxZKwJLVqoq51BLlfigLIWkr0AoXENE=", // SDK Auth token received via @DataChief_bot
+      appName: "transchat", // The analytics identifier you entered in @DataChief_bot
+    });
+  }
+
   return (
     <html lang="en">
       <meta
@@ -53,6 +60,16 @@ export default function RootLayout({
                 console.log("Telegram Web App ready.");
               });`}
           </Script>
+
+          <Script
+            src="https://tganalytics.xyz/index.js"
+            onLoad={() => {
+              console.log("tganalytics loaded");
+              initAnalytics();
+            }}
+            strategy="lazyOnload"
+          ></Script>
+
           <TooltipProvider>
             <main>{children}</main>
           </TooltipProvider>
