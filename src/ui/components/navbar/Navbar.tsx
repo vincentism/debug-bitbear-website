@@ -24,6 +24,10 @@ export default function Navbar({ params }: Props) {
       name: "TransChat Bot",
       url: "/product/transchat",
     },
+    {
+      name: "YourCopilot",
+      url: "/product/yourcopilot",
+    },
     // {
     //   name: dictionary.product.ai.reports.name,
     //   url: "/app/reports",
