@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
+import Link from "next/link";
 
 export const metadata = {
   title: {
@@ -97,21 +98,14 @@ export default function Page() {
             </p>
             <div className="pt-6">
               <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-                <a
-                  className="inline-flex items-center justify-center rounded-full text-lg font-medium bg-emerald-600 text-white hover:bg-emerald-500 h-14 px-8 shadow-lg hover:shadow-xl transition-all gap-2"
-                  href="/teshop/yourcopilot"
-                >
-                  立即体验
-                  <ArrowRight className="h-5 w-5" />
-                </a>
-                <a
+                <Link
                   className="inline-flex items-center justify-center rounded-full text-lg font-medium border border-emerald-600 text-emerald-700 hover:bg-emerald-50 h-14 px-8 shadow-sm transition-all gap-2"
                   href="https://t.me/YourCopilotBot"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   打开 Telegram Bot
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -130,15 +124,11 @@ export default function Page() {
             >
               <Card className="h-full border-none shadow-lg hover:shadow-xl bg-gradient-to-br from-background to-emerald-50">
                 <CardContent className="p-8">
-                  <div className="mb-6 text-emerald-600">
-                    {feature.icon}
-                  </div>
+                  <div className="mb-6 text-emerald-600">{feature.icon}</div>
                   <h3 className="text-xl font-semibold mb-3">
                     {feature.title}
                   </h3>
-                  <p className="text-muted-foreground">
-                    {feature.description}
-                  </p>
+                  <p className="text-muted-foreground">{feature.description}</p>
                 </CardContent>
               </Card>
             </div>
@@ -148,22 +138,15 @@ export default function Page() {
 
       <div className="bg-gradient-to-b from-background to-emerald-50 py-24">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-16">
-            上手流程
-          </h2>
+          <h2 className="text-4xl font-bold text-center mb-16">上手流程</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {steps.map((step, index) => (
-              <Card
-                key={step.title}
-                className="border-none shadow-lg bg-card"
-              >
+              <Card key={step.title} className="border-none shadow-lg bg-card">
                 <CardContent className="p-8 text-center">
                   <div className="text-5xl font-bold text-emerald-600 mb-6">
                     {index + 1}
                   </div>
-                  <h3 className="text-2xl font-semibold mb-4">
-                    {step.title}
-                  </h3>
+                  <h3 className="text-2xl font-semibold mb-4">{step.title}</h3>
                   <p className="text-lg text-muted-foreground">
                     {step.description}
                   </p>
@@ -180,23 +163,19 @@ export default function Page() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
             {scenarios.map((scenario) => (
               <div key={scenario.title} className="text-left">
-                <h3 className="text-xl font-semibold mb-2">
-                  {scenario.title}
-                </h3>
-                <p className="text-muted-foreground">
-                  {scenario.description}
-                </p>
+                <h3 className="text-xl font-semibold mb-2">{scenario.title}</h3>
+                <p className="text-muted-foreground">{scenario.description}</p>
               </div>
             ))}
           </div>
           <div className="mt-10">
-            <a
+            <Link
               className="inline-flex items-center justify-center rounded-full text-lg font-medium bg-emerald-600 text-white hover:bg-emerald-500 h-14 px-8 shadow-lg hover:shadow-xl transition-all gap-2"
               href="/teshop/yourcopilot"
             >
               打开 YourCopilot
               <ArrowRight className="h-5 w-5" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
