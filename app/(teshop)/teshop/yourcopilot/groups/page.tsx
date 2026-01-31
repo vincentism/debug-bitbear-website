@@ -77,7 +77,7 @@ export default function GroupsPage() {
   const handleDeleteGroup = async (groupId: number) => {
     try {
       await axios().then((ax) =>
-        ax.delete(`/api/target/YourCopilot/${groupId}`)
+        ax.delete(`/api/target/YourCopilot/${groupId}`),
       );
       toast({
         title: "删除成功",
@@ -139,7 +139,7 @@ export default function GroupsPage() {
           onClick={() => {
             const botName = service.BotName;
             window.Telegram.WebApp.openTelegramLink(
-              `https://t.me/${botName}?startgroup`
+              `https://t.me/${botName}?startgroup`,
             );
             setAlertWhenRelate(true);
             setTimeout(() => {
@@ -222,7 +222,7 @@ export default function GroupsPage() {
                         <AvatarImage
                           src={group.avatar}
                           alt={`${group.name} avatar`}
-                          className="grayscale"
+                          className=""
                         />
                         <AvatarFallback>{groupInitial}</AvatarFallback>
                       </Avatar>
@@ -249,7 +249,7 @@ export default function GroupsPage() {
                             onClick={async () => {
                               if (
                                 !window.confirm(
-                                  "确定要删除该群组吗？此操作不可撤销。"
+                                  "确定要删除该群组吗？此操作不可撤销。",
                                 )
                               ) {
                                 return;
