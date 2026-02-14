@@ -109,6 +109,7 @@ interface PaymentModalProps {
   onSuccess: () => void; // 支付完成后
   skuSelector: (onSkuChange: (sku: string) => void) => React.ReactNode;
   extraFields?: Record<string, any>; // 额外要提交到后端的数据
+  beforeOpen?: () => boolean | Promise<boolean>;
 }
 
 export function PaymentModal({
@@ -121,6 +122,7 @@ export function PaymentModal({
   onSuccess,
   skuSelector,
   extraFields,
+  beforeOpen,
 }: PaymentModalProps) {
   const { t } = useTranslation();
   const axios = useAxios();
@@ -129,6 +131,7 @@ export function PaymentModal({
   const [paymentMethod, setPaymentMethod] = useState<
     "usdt" | "lemonsqueezy" | "alipay"
   >("usdt");
+  const [isOpen, setIsOpen] = useState(false);
   const [uniquifier, setUniquifier] = useState<string>("");
   const [expiredAt, setExpiredAt] = useState<number>(0);
   const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
@@ -136,6 +139,8 @@ export function PaymentModal({
   const [usdtNetwork, setUsdtNetwork] = useState<UsdtAddress>(usdtNetworks[0]);
 
   const open = useRef(false);
+  const dialogContentRef = useRef<HTMLDivElement | null>(null);
+  const submitBottomRef = useRef<HTMLDivElement | null>(null);
   const intervalId = useRef(null);
   const lastPickUniquifierKey = useRef<string | null>(null);
   const skuDetail = plan.sku.find((s) => s.label === sku);
@@ -171,6 +176,33 @@ export function PaymentModal({
         })
     );
   }, [paymentMethod, sku, skuDetail?.usd]);
+
+  useEffect(() => {
+    if (!isSubmitting) {
+      return;
+    }
+    const scrollToBottom = () => {
+      const content = dialogContentRef.current;
+      if (content) {
+        content.scrollTop = content.scrollHeight;
+      }
+      submitBottomRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "end",
+      });
+    };
+
+    const rafId = window.requestAnimationFrame(scrollToBottom);
+    const timerA = window.setTimeout(scrollToBottom, 80);
+    const timerB = window.setTimeout(scrollToBottom, 180);
+    scrollToBottom();
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerA);
+      window.clearTimeout(timerB);
+    };
+  }, [isSubmitting]);
 
   const submitOrder = (
     plan: Plan,
@@ -271,15 +303,36 @@ export function PaymentModal({
     });
   };
 
+  const handleDialogOpenChange = (o: boolean) => {
+    open.current = o;
+    setIsOpen(o);
+    setIsSubmitting(false);
+  };
+
+  const handleTriggerClick = async (e: React.MouseEvent<HTMLElement>) => {
+    if (!beforeOpen) {
+      return;
+    }
+    e.preventDefault();
+    try {
+      const canOpen = await beforeOpen();
+      if (canOpen) {
+        handleDialogOpenChange(true);
+      }
+    } catch (error) {
+      console.error("beforeOpen failed", error);
+    }
+  };
+
   return (
-    <Dialog
-      onOpenChange={(o) => {
-        open.current = o;
-        setIsSubmitting(false);
-      }}
-    >
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] max-h-[80vh] overflow-y-auto">
+    <Dialog open={isOpen} onOpenChange={handleDialogOpenChange}>
+      <DialogTrigger asChild onClick={handleTriggerClick}>
+        {children}
+      </DialogTrigger>
+      <DialogContent
+        ref={dialogContentRef}
+        className="sm:max-w-[425px] max-h-[80vh] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle>{t("payment_conform.title")}</DialogTitle>
           <DialogDescription>
@@ -407,6 +460,7 @@ export function PaymentModal({
               </div>
             </>
           )}
+          <div ref={submitBottomRef} />
         </div>
         <Button
           className="w-full"

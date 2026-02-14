@@ -5,6 +5,11 @@ import React, { useEffect, useState } from "react";
 import { Button } from "@/src/ui/components/ui/button";
 import { Input } from "@/src/ui/components/ui/input";
 import { Card } from "@/src/ui/components/ui/card";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/src/ui/components/ui/avatar";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PaymentModal, usePlans } from "@/src/ui/components/payment";
@@ -22,7 +27,8 @@ import {
 } from "@/src/ui/components/ui/form";
 import { useForm } from "react-hook-form";
 import { GetReferralId } from "@/src/ui/components/product/referral";
-import { toast } from "@/src/ui/components/ui/use-toast";
+import { useAxios } from "@/src/ui/utils/useAxios";
+import { searchRecipient, TinystoreRecipient } from "./@service";
 
 type Period = "biannually" | "annually" | "quarterly";
 
@@ -45,6 +51,9 @@ const formSchema = z.object({
 
 export default function TelegramPremium() {
   const router = useRouter();
+  const axios = useAxios();
+  const [isSearchingRecipient, setIsSearchingRecipient] = useState(false);
+  const [recipient, setRecipient] = useState<TinystoreRecipient | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,9 +63,9 @@ export default function TelegramPremium() {
   });
 
   useEffect(() => {
-    const username = window.Telegram.WebApp.initDataUnsafe.user.username;
+    const username = window.Telegram.WebApp.initDataUnsafe.user?.username || "";
     form.setValue("username", username);
-  }, []);
+  }, [form]);
 
   const { plans, isLoading, error: httpError } = usePlans("TinyTelegramStore");
   if (isLoading || !!httpError) {
@@ -67,10 +76,6 @@ export default function TelegramPremium() {
   // 转成map
   const premium = plans?.data.find((plan) => plan.label === "premium");
 
-  const plan: Record<string, any> = Object.fromEntries(
-    premium.sku.map((item) => [item.label, item])
-  );
-
   const displayPlans =
     premium.sku.map((p) => ({
       name: periodMap[p.label],
@@ -78,11 +83,8 @@ export default function TelegramPremium() {
       ...p,
     })) || [];
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // console.info("values: ", values);
-  }
-
   const referralId = GetReferralId();
+  const usernameValue = form.watch("username");
 
   const PeriodSelector = ({ onSkuChange }) => {
     const [sku, setSku] = useState<Period>("annually");
@@ -93,6 +95,23 @@ export default function TelegramPremium() {
 
     return (
       <div className="space-y-4">
+        {recipient && (
+          <div className="rounded-md border border-emerald-600/40 bg-emerald-600/10 p-3 mb-4">
+            <div className="flex items-center gap-3">
+              <Avatar className="h-6 w-6">
+                <AvatarImage src={recipient.photo} alt={recipient.name} />
+                <AvatarFallback>
+                  {recipient.name.charAt(0).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div className="space-y-1">
+                <p className="text-sm font-semibold text-gray-200">
+                  赠送给 {recipient.name}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
         <span>选择周期：</span>
         <RadioGroup
           value={sku}
@@ -111,12 +130,47 @@ export default function TelegramPremium() {
     );
   };
 
+  const beforeOpen = async () => {
+    const rawUsername = form.getValues("username");
+    const username = rawUsername.trim();
+
+    if (username !== rawUsername) {
+      form.setValue("username", username, {
+        shouldDirty: true,
+        shouldTouch: true,
+      });
+    }
+
+    const isValid = await form.trigger("username");
+    if (!isValid) {
+      setRecipient(null);
+      return false;
+    }
+
+    try {
+      setIsSearchingRecipient(true);
+      const found = await axios().then((ax) => searchRecipient(ax, username));
+      setRecipient(found);
+      form.clearErrors("username");
+      return true;
+    } catch (error) {
+      setRecipient(null);
+      form.setError("username", {
+        type: "manual",
+        message: "用户名校验失败，请确认后重试",
+      });
+      return false;
+    } finally {
+      setIsSearchingRecipient(false);
+    }
+  };
+
   return (
     <div className="p-4 max-w-md mx-auto ">
       <h2 className="text-2xl font-bold text-center mb-4">Telegram Premium</h2>
       {/* 用户名输入框 */}
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <form className="space-y-8">
           <Card className="p-4 space-y-3 bg-gray-800 border-none">
             <div className="space-y-2">
               <FormField
@@ -132,6 +186,11 @@ export default function TelegramPremium() {
                         className="rounded-lg border-input/50 bg-background"
                         type="text"
                         {...field}
+                        onChange={(event) => {
+                          setRecipient(null);
+                          form.clearErrors("username");
+                          field.onChange(event);
+                        }}
                       />
                     </FormControl>
                     <FormDescription className="text-gray-300">
@@ -157,16 +216,18 @@ export default function TelegramPremium() {
             skuSelector={(onSkuChange) => (
               <PeriodSelector onSkuChange={onSkuChange} />
             )}
+            beforeOpen={beforeOpen}
             extraFields={{
-              username: form.getValues("username"),
+              username: form.getValues("username").trim(),
               ...(referralId ? { referral_id: `${referralId}` } : {}),
             }}
           >
             <Button
-              type="submit"
+              type="button"
+              disabled={!usernameValue?.trim() || isSearchingRecipient}
               className="w-full rounded-lg h-12 text-base font-medium bg-primary hover:bg-primary/90"
             >
-              提交
+              {isSearchingRecipient ? "验证中..." : "提交"}
             </Button>
           </PaymentModal>
 
