@@ -1,13 +1,10 @@
 
-export function GetReferralId(): number | undefined {
-  if (!IsGroup()) return undefined;
-
+export function GetReferralId(): string | undefined {
   const from = window.Telegram.WebApp.initDataUnsafe.start_param;
-  if (!from) return undefined;
+  if (!from || !from.startsWith("fromgroup")) return undefined;
 
-  const referralId = from.startsWith("fromgroup")
-    ? Number(from.replace("fromgroup", ""))
-    : undefined;
+  const referralId = from.slice("fromgroup".length);
+  if (!referralId) return undefined;
 
   return referralId;
 }

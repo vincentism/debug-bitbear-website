@@ -232,7 +232,7 @@ export default function TelegramStars() {
             beforeOpen={beforeOpen}
             extraFields={{
               username: form.getValues("username").trim(),
-              ...(referralId ? { referral_id: `${referralId}` } : {}),
+              ...(referralId ? { referral_id: referralId } : {}),
             }}
           >
             <Button
