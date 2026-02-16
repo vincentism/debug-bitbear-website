@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { Button } from "@/src/ui/components/ui/button";
-import { Input } from "@/src/ui/components/ui/input";
 import { Card } from "@/src/ui/components/ui/card";
 import {
   Avatar,
@@ -12,7 +11,11 @@ import {
 } from "@/src/ui/components/ui/avatar";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PaymentModal, usePlans } from "@/src/ui/components/payment";
+import {
+  PaymentModal,
+  TelegramUsernameInput,
+  usePlans,
+} from "@/src/ui/components/payment";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
 
@@ -180,16 +183,20 @@ export default function TelegramPremium() {
                   <FormItem>
                     <FormLabel className="text-gray-300">用户名</FormLabel>
                     <FormControl>
-                      <Input
+                      <TelegramUsernameInput
+                        {...field}
                         id="username"
                         placeholder="Telegram 用户名"
-                        className="rounded-lg border-input/50 bg-background"
-                        type="text"
-                        {...field}
                         onChange={(event) => {
                           setRecipient(null);
                           form.clearErrors("username");
                           field.onChange(event);
+                        }}
+                        onClear={() => {
+                          setRecipient(null);
+                          form.clearErrors("username");
+                          field.onChange("");
+                          form.setFocus("username");
                         }}
                       />
                     </FormControl>
