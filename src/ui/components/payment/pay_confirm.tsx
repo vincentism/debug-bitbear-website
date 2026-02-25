@@ -11,10 +11,7 @@ import {
   DialogTrigger,
 } from "@/src/ui/components/ui/dialog";
 import { Button } from "@/src/ui/components/ui/button";
-import {
-  Order,
-  PurchasedTicketDetail,
-} from "../../../../app/(teshop)/teshop/transchat/tickets/checkout/@service";
+import { PurchasedTicketDetail } from "../../../../app/(teshop)/teshop/transchat/tickets/checkout/@service";
 import { RadioGroup, RadioGroupItem } from "@/src/ui/components/ui/radio-group";
 import { Label } from "@/src/ui/components/ui/label";
 import { useToast } from "@/src/ui/components/ui/use-toast";
@@ -44,7 +41,29 @@ type UsdtAddress = {
   icon: string;
 };
 
+type PaymentMethod =
+  | "usdt"
+  | "lemonsqueezy"
+  | "alipay"
+  | "wise"
+  | "sepa_instant";
+
+type SubmitOrderData = {
+  redirect_url?: string;
+  out_trade_no?: string;
+};
+
 const usdtIcon = "/assets/cryptocurrency/tether.svg";
+const wiseIcon = "/assets/wise.svg";
+
+const wiseTransferInfo = {
+  wise_tag: "@38hcmyv",
+  beneficiary: "LILIANG MO",
+  iban: "BE68 9054 7793 1434",
+  bic: "TRWIBEB1XXX",
+  bank_name: "Wise",
+  address: "Rue du Trône 100, 3rd floor, Brussels, 1050, Belgium",
+};
 
 const usdtNetworks: UsdtAddress[] = [
   {
@@ -128,13 +147,11 @@ export function PaymentModal({
   const axios = useAxios();
   const { toast } = useToast();
   const [sku, setSku] = useState<string>(defaultSku || "monthly");
-  const [paymentMethod, setPaymentMethod] = useState<
-    "usdt" | "lemonsqueezy" | "alipay"
-  >("usdt");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("usdt");
   const [isOpen, setIsOpen] = useState(false);
   const [uniquifier, setUniquifier] = useState<string>("");
   const [expiredAt, setExpiredAt] = useState<number>(0);
-  const [outTradeNo, setOutTradeNo] = useState<string | null>(null); // 订单
+  const [, setOutTradeNo] = useState<string | null>(null); // 订单
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [usdtNetwork, setUsdtNetwork] = useState<UsdtAddress>(usdtNetworks[0]);
 
@@ -144,9 +161,11 @@ export function PaymentModal({
   const intervalId = useRef(null);
   const lastPickUniquifierKey = useRef<string | null>(null);
   const skuDetail = plan.sku.find((s) => s.label === sku);
+  const amountEUR = (skuDetail?.usd ? skuDetail.usd * 0.85 : 0).toPrecision(2); // 按欧元兑换美元1.1计算
 
   useEffect(() => {
     setIsSubmitting(false);
+    setOutTradeNo(null);
     if (intervalId.current) {
       clearInterval(intervalId.current);
       console.info("stop order status check.. ", intervalId);
@@ -168,12 +187,12 @@ export function PaymentModal({
           {
             product: product,
             source_amount: actualAmount,
-          }
+          },
         )
         .then((res) => {
           setUniquifier(res.data.data.amount);
           setExpiredAt(res.data.data.expired_at);
-        })
+        }),
     );
   }, [paymentMethod, sku, skuDetail?.usd]);
 
@@ -206,8 +225,8 @@ export function PaymentModal({
 
   const submitOrder = (
     plan: Plan,
-    paymentMethod: "usdt" | "lemonsqueezy" | "alipay",
-    sku: string // monthly or annually or some other
+    paymentMethod: PaymentMethod,
+    sku: string, // monthly or annually or some other
   ) => {
     const url =
       variant === "new"
@@ -223,12 +242,7 @@ export function PaymentModal({
     };
 
     return axios()
-      .then((ax) =>
-        ax.post<Result<{ redirect_url: string; out_trade_no: string }>>(
-          url,
-          params
-        )
-      )
+      .then((ax) => ax.post<Result<SubmitOrderData>>(url, params))
       .then((res) => res.data);
   };
 
@@ -240,15 +254,15 @@ export function PaymentModal({
           "check order status.. ",
           outTradeNo,
           intervalId.current,
-          open.current
+          open.current,
         );
         const { data } = await axios().then((ax) =>
           ax.get<Result<{ status: string }>>(
             `/api/goods/${product}/order_status`,
             {
               params: { out_trade_no: outTradeNo },
-            }
-          )
+            },
+          ),
         );
 
         if (!open.current) {
@@ -276,11 +290,17 @@ export function PaymentModal({
     console.log("submit order.. ", plan, paymentMethod, sku);
     try {
       const { data } = await submitOrder(plan, paymentMethod, sku);
-      if (paymentMethod === "usdt") {
-        //
-      }
-      if (data?.redirect_url.length > 0) {
-        window.Telegram.WebApp.openLink(data.redirect_url);
+
+      const hasRedirectUrl = Boolean(
+        data?.redirect_url && data.redirect_url.length > 0,
+      );
+      const isWiseTransfer =
+        paymentMethod === "wise" || paymentMethod === "sepa_instant";
+
+      if (isWiseTransfer) {
+        setIsSubmitting(true);
+      } else if (hasRedirectUrl) {
+        window.Telegram.WebApp.openLink(data.redirect_url as string);
       }
 
       // 启动订单状态轮询
@@ -304,9 +324,13 @@ export function PaymentModal({
   };
 
   const handleDialogOpenChange = (o: boolean) => {
+    if (!o && intervalId.current) {
+      clearInterval(intervalId.current);
+    }
     open.current = o;
     setIsOpen(o);
     setIsSubmitting(false);
+    setOutTradeNo(null);
   };
 
   const handleTriggerClick = async (e: React.MouseEvent<HTMLElement>) => {
@@ -353,7 +377,7 @@ export function PaymentModal({
             <RadioGroup
               value={paymentMethod}
               onValueChange={(value) =>
-                setPaymentMethod(value as "usdt" | "lemonsqueezy" | "alipay")
+                setPaymentMethod(value as PaymentMethod)
               }
             >
               <div className="flex flex-col space-y-4">
@@ -380,6 +404,23 @@ export function PaymentModal({
                     {t("payment_conform.alipay_label")}
                   </Label>
                 </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="wise" id="wise" />
+                  <Label htmlFor="wise">
+                    {/* {t("payment_conform.wise_label")} */}
+                    <img
+                      src={wiseIcon}
+                      alt="wise"
+                      className="h-3 ml-1 inline mb-1 "
+                    />
+                  </Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="sepa_instant" id="sepa_instant" />
+                  <Label htmlFor="sepa_instant">
+                    {t("payment_conform.sepa_instant_label")}
+                  </Label>
+                </div>
               </div>
             </RadioGroup>
           </div>
@@ -390,12 +431,14 @@ export function PaymentModal({
                   amount: skuDetail.rmb,
                 })}
               </span>
-            ) : paymentMethod === "usdt" ? (
-              <div>
-                <span className="text-sm font-bold">
-                  {t("payment_conform.total_usdt", { amount: uniquifier })}
-                </span>
-              </div>
+            ) : ["usdt"].includes(paymentMethod) ? (
+              <span className="text-sm font-bold">
+                {t("payment_conform.total_usdt", { amount: uniquifier })}
+              </span>
+            ) : ["sepa_instant"].includes(paymentMethod) ? (
+              <span className="text-sm font-bold">
+                {t("payment_conform.total_eur", { amount: amountEUR })}
+              </span>
             ) : (
               <span className="text-sm font-bold">
                 {t("payment_conform.total_usd", { amount: skuDetail.usd })}
@@ -459,6 +502,88 @@ export function PaymentModal({
                 </p>
               </div>
             </>
+          )}
+          {isSubmitting && paymentMethod === "wise" && (
+            <>
+              <div className="p-4 rounded-md border-4">
+                <div className="text-sm font-bold text-gray-600 mb-2">
+                  Wise tag(click to copy)
+                </div>
+                <div className="space-y-2">
+                  <p
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md text-gray-600"
+                    onClick={() => handleCopyAddress(wiseTransferInfo.wise_tag)}
+                  >
+                    {wiseTransferInfo.wise_tag}
+                  </p>
+                </div>
+              </div>
+            </>
+          )}
+          {isSubmitting && paymentMethod === "sepa_instant" && (
+            <>
+              <div className="p-4 rounded-md border-4">
+                <div className="text-sm font-bold text-gray-600 mb-2">
+                  {t("payment_conform.transfer_info_title")}
+                </div>
+                <div className="space-y-2">
+                  <p className="text-xs text-gray-600">
+                    {t("payment_conform.beneficiary_label")}
+                  </p>
+                  <p
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md text-gray-600"
+                    onClick={() =>
+                      handleCopyAddress(wiseTransferInfo.beneficiary)
+                    }
+                  >
+                    {wiseTransferInfo.beneficiary}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    {t("payment_conform.iban_label")}
+                  </p>
+                  <p
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md text-gray-600"
+                    onClick={() => handleCopyAddress(wiseTransferInfo.iban)}
+                  >
+                    {wiseTransferInfo.iban}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    {t("payment_conform.bic_label")}
+                  </p>
+                  <p
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md text-gray-600"
+                    onClick={() => handleCopyAddress(wiseTransferInfo.bic)}
+                  >
+                    {wiseTransferInfo.bic}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    {t("payment_conform.bank_name_label")}
+                  </p>
+                  <p
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md text-gray-600"
+                    onClick={() =>
+                      handleCopyAddress(wiseTransferInfo.bank_name)
+                    }
+                  >
+                    {wiseTransferInfo.bank_name}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    {t("payment_conform.address_label")}
+                  </p>
+                  <p
+                    className="font-mono text-xs break-all cursor-pointer p-1 bg-gray-100 rounded-md text-gray-600"
+                    onClick={() => handleCopyAddress(wiseTransferInfo.address)}
+                  >
+                    {wiseTransferInfo.address}
+                  </p>
+                </div>
+              </div>
+            </>
+          )}
+          {isSubmitting && ["wise", "sepa_instant"].includes(paymentMethod) && (
+            <span className=" rounded-sm border-gray-100 p-1">
+              {t("payment_conform.wise_notice")}!!
+            </span>
           )}
           <div ref={submitBottomRef} />
         </div>
