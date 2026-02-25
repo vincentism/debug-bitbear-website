@@ -31,7 +31,7 @@ export default function RootLayout({
       enableSystem
       disableTransitionOnChange
     >
-      <div className="flex min-h-[100dvh] flex-col">
+      <div className="flex min-h-dvh flex-col">
         <main className="container flex-1 py-2 pb-24">{children}</main>
         <footer className="fixed bottom-0 left-0 w-full z-50">
           <div className="mx-auto max-w-md px-3 py-3">

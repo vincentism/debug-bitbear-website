@@ -54,8 +54,7 @@ export default function RootLayout({
       return;
     }
 
-    const storedPath =
-      window.localStorage.getItem(LAST_TAB_STORAGE_KEY) ?? "";
+    const storedPath = window.localStorage.getItem(LAST_TAB_STORAGE_KEY) ?? "";
     const currentHash = window.location.hash ?? "";
     const fallbackPath = `/teshop/transchat/groups${currentHash}`;
     const targetPath = storedPath || fallbackPath;
@@ -75,7 +74,7 @@ export default function RootLayout({
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div className="min-h-dvh bg-gray-100 dark:bg-gray-900">
       <main className="pb-16">{children}</main>
       <footer className="fixed bottom-0 left-0 w-full bg-black text-white px-4 py-2 shadow-lg">
         <nav className="flex justify-around items-center">

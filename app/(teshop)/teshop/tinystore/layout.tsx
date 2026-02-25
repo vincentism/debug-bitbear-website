@@ -26,9 +26,9 @@ export default function RootLayout({
       enableSystem
       disableTransitionOnChange
     >
-      <div className="min-h-screen bg-gray-900">
-        <main className="pb-16">{children}</main>
-        <footer className="fixed bottom-0 left-0 w-full bg-black text-white px-4 py-2 shadow-lg">
+      <div className="min-h-dvh bg-gray-900">
+        <main className="pb-[calc(4rem+env(safe-area-inset-bottom))]">{children}</main>
+        <footer className="fixed bottom-0 left-0 w-full bg-black text-white px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-lg">
           <nav className="flex justify-around items-center">
             {navItems.map((item) => {
               const Icon = item.icon;

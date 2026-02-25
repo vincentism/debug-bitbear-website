@@ -9,6 +9,8 @@ body {
   overflow-y: scroll; /* 强制滚动条存在但不可见 */
   height: 100%; /* 确保内容占满视口 */
   -webkit-overflow-scrolling: touch;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow: hidden;
   overscroll-behavior: none;
 }
