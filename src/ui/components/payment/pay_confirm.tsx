@@ -161,7 +161,7 @@ export function PaymentModal({
   const intervalId = useRef(null);
   const lastPickUniquifierKey = useRef<string | null>(null);
   const skuDetail = plan.sku.find((s) => s.label === sku);
-  const amountEUR = (skuDetail?.usd ? skuDetail.usd * 0.85 : 0).toPrecision(2); // 按欧元兑换美元1.1计算
+  const amountEUR = (skuDetail?.usd ? skuDetail.usd * 0.85 : 0).toFixed(2); // 按欧元兑换美元1.1计算
 
   useEffect(() => {
     setIsSubmitting(false);
