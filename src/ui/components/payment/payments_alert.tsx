@@ -7,6 +7,8 @@ import {
 import { Badge } from "@/src/ui/components/ui/badge";
 import { useTranslation } from "react-i18next";
 
+const wiseIcon = "/assets/wise.svg";
+
 export default function PaymentsAlert() {
   const { t } = useTranslation();
   return (
@@ -25,9 +27,12 @@ export default function PaymentsAlert() {
             <Badge variant="secondary">
               {t("transchat.plans.payment_methods.alipay")}
             </Badge>
-            {/* <Badge variant="secondary">
-              {t("transchat.plans.payment_methods.wechat")}
-            </Badge> */}
+            <Badge className="bg-gray-50 hover:bg-gray-50">
+              <img src={wiseIcon} alt="wise" className="h-2 inline" />
+            </Badge>
+            <Badge variant="secondary">
+              {t("transchat.plans.payment_methods.sepa_instant")}
+            </Badge>
           </div>
         </AlertDescription>
       </Alert>

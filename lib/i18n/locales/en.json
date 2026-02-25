@@ -357,7 +357,9 @@
         "credit_card": "Credit Card",
         "usdt": "USDT",
         "alipay": "Alipay",
-        "wechat": "WeChat"
+        "wechat": "WeChat",
+        "wise": "Wise",
+        "sepa_instant": "SEPA Instant"
       },
       "badge": {
         "most_popular": "Most Popular!!",

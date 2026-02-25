@@ -362,7 +362,9 @@
         "credit_card": "信用卡",
         "usdt": "USDT",
         "alipay": "支付宝",
-        "wechat": "微信"
+        "wechat": "微信",
+        "wise": "Wise",
+        "sepa_instant": "SEPA Instant"
       },
       "badge": {
         "most_popular": "入门级",
