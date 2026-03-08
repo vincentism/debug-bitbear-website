@@ -84,7 +84,7 @@ export default function GroupsPage() {
             onClick={() => {
               const botName = getBotName();
               window.Telegram.WebApp.openTelegramLink(
-                `https://t.me/${botName}?startgroup`
+                `https://t.me/${botName}?startgroup`,
               );
               setAlertWhenRelate(true);
               setTimeout(() => {
@@ -110,6 +110,21 @@ export default function GroupsPage() {
             </a>
           </Alert>
         )}
+
+        {!isLoading && groups.targets.length === 0 && (
+          <>
+            <Alert className="mb-2">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>{t("confirm.tip")}</AlertTitle>
+              <AlertDescription>
+                ➡️{t("confirm.no_group")}
+                <br />
+                ➡️{t("confirm.relate_group")}
+              </AlertDescription>
+            </Alert>
+          </>
+        )}
+
         <div className="relative w-full md:max-w-sm">
           <Input
             value={searchTerm}
@@ -130,13 +145,6 @@ export default function GroupsPage() {
         </div>
       </div>
 
-      {!isLoading && groups.targets.length === 0 && (
-        <Alert className="mb-6">
-          <AlertCircle className="h-4 w-4" />
-          <AlertTitle>{t("confirm.tip")}</AlertTitle>
-          <AlertDescription>{t("confirm.no_group")}</AlertDescription>
-        </Alert>
-      )}
       <ul className="space-y-3">
         {filteredGroups.map((group) => (
           <li key={group.id}>
