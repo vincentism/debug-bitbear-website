@@ -158,18 +158,23 @@ export function PaymentModal({
   const open = useRef(false);
   const dialogContentRef = useRef<HTMLDivElement | null>(null);
   const submitBottomRef = useRef<HTMLDivElement | null>(null);
-  const intervalId = useRef(null);
+  const orderStatusTimerId = useRef<number | null>(null);
   const lastPickUniquifierKey = useRef<string | null>(null);
   const skuDetail = plan.sku.find((s) => s.label === sku);
   const amountEUR = (skuDetail?.usd ? skuDetail.usd * 0.85 : 0).toFixed(2); // 按欧元兑换美元1.1计算
 
+  const stopOrderStatusPolling = () => {
+    if (orderStatusTimerId.current !== null) {
+      window.clearTimeout(orderStatusTimerId.current);
+      orderStatusTimerId.current = null;
+      console.info("stop order status check.. ");
+    }
+  };
+
   useEffect(() => {
     setIsSubmitting(false);
     setOutTradeNo(null);
-    if (intervalId.current) {
-      clearInterval(intervalId.current);
-      console.info("stop order status check.. ", intervalId);
-    }
+    stopOrderStatusPolling();
     if (paymentMethod !== "usdt" || !skuDetail) {
       lastPickUniquifierKey.current = null;
       return;
@@ -223,6 +228,13 @@ export function PaymentModal({
     };
   }, [isSubmitting]);
 
+  useEffect(() => {
+    return () => {
+      open.current = false;
+      stopOrderStatusPolling();
+    };
+  }, []);
+
   const submitOrder = (
     plan: Plan,
     paymentMethod: PaymentMethod,
@@ -248,12 +260,19 @@ export function PaymentModal({
 
   // 订单轮询
   const pollOrderStatus = (outTradeNo: string) => {
-    intervalId.current = setInterval(async () => {
+    stopOrderStatusPolling();
+
+    const checkOrderStatus = async () => {
+      if (!open.current) {
+        stopOrderStatusPolling();
+        return;
+      }
+
       try {
         console.info(
           "check order status.. ",
           outTradeNo,
-          intervalId.current,
+          orderStatusTimerId.current,
           open.current,
         );
         const { data } = await axios().then((ax) =>
@@ -266,28 +285,43 @@ export function PaymentModal({
         );
 
         if (!open.current) {
-          console.info("stop order status check.. ", outTradeNo);
-          clearInterval(intervalId.current);
+          console.info("stop order status check after close.. ", outTradeNo);
+          stopOrderStatusPolling();
           return;
         }
 
         if (data.data.status === "paid") {
-          clearInterval(intervalId.current);
+          stopOrderStatusPolling();
           toast({
             description: "Successfully paid!!",
             variant: "success",
             duration: 2000,
           });
           onSuccess?.();
+          return;
         }
       } catch (error) {
+        if (!open.current) {
+          stopOrderStatusPolling();
+          return;
+        }
         console.error("检查订单状态失败", error);
       }
-    }, 3000); // 每3秒检查一次订单状态
+
+      if (!open.current) {
+        stopOrderStatusPolling();
+        return;
+      }
+
+      orderStatusTimerId.current = window.setTimeout(checkOrderStatus, 3000);
+    };
+
+    orderStatusTimerId.current = window.setTimeout(checkOrderStatus, 3000);
   };
 
   async function handleSubmitOrder() {
     console.log("submit order.. ", plan, paymentMethod, sku);
+    stopOrderStatusPolling();
     try {
       const { data } = await submitOrder(plan, paymentMethod, sku);
 
@@ -297,14 +331,14 @@ export function PaymentModal({
       const isWiseTransfer =
         paymentMethod === "wise" || paymentMethod === "sepa_instant";
 
-      if (isWiseTransfer) {
+      if (isWiseTransfer && open.current) {
         setIsSubmitting(true);
       } else if (hasRedirectUrl) {
         window.Telegram.WebApp.openLink(data.redirect_url as string);
       }
 
       // 启动订单状态轮询
-      if (data?.out_trade_no) {
+      if (data?.out_trade_no && open.current) {
         setIsSubmitting(true);
         setOutTradeNo(data.out_trade_no);
         pollOrderStatus(data.out_trade_no);
@@ -324,10 +358,10 @@ export function PaymentModal({
   };
 
   const handleDialogOpenChange = (o: boolean) => {
-    if (!o && intervalId.current) {
-      clearInterval(intervalId.current);
-    }
     open.current = o;
+    if (!o) {
+      stopOrderStatusPolling();
+    }
     setIsOpen(o);
     setIsSubmitting(false);
     setOutTradeNo(null);
