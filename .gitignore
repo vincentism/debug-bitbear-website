@@ -36,3 +36,9 @@ yarn-error.log*
 next-env.d.ts
 
 .idea
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+.env.sentry-build-plugin
